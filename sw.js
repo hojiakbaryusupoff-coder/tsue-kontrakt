@@ -1,6 +1,6 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + '445be68f6ca9765b';
-const paths = ['./index.html','./admin.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
+const cacheName = cachePrefix + 'fa7ab49bc8de90ab';
+const paths = ['./index.html','./winter.js','./admin.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
 const shell = new Set(paths.map(path => new URL(path,self.registration.scope).href));
 const indexUrl = new URL('./index.html',self.registration.scope).href;
