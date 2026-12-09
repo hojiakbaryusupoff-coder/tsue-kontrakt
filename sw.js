@@ -1,5 +1,5 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + 'd2b6da6ede44eefb';
+const cacheName = cachePrefix + '571b96cd9c67531b';
 const paths = ['./index.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
 const shell = new Set(paths.map(path => new URL(path,self.registration.scope).href));
