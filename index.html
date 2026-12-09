@@ -201,13 +201,15 @@ const clockFormat = new Intl.DateTimeFormat('uz-UZ', {
   timeZone: localTimeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
 });
 const localDateFormat = new Intl.DateTimeFormat('uz-UZ', {
-  timeZone: localTimeZone, day: 'numeric', month: 'long'
+  timeZone: localTimeZone, day: 'numeric', month: 'numeric'
 });
+const uzbekMonths = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 function renderClock() {
   const now = new Date();
   $('localClock').textContent = clockFormat.format(now);
   $('localClock').dateTime = now.toISOString();
-  $('localDate').textContent = localDateFormat.format(now);
+  const parts = Object.fromEntries(localDateFormat.formatToParts(now).map(({type, value}) => [type, value]));
+  $('localDate').textContent = parts.day + '-' + uzbekMonths[Number(parts.month) - 1];
 }
 function weatherLabel(code) {
   if (code === 0) return 'Ochiq';
