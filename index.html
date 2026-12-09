@@ -264,6 +264,7 @@ function renderDetail() {
   $('stepSearch').textContent=t(hasRate?'stepDone':'stepOne');
   $('stepSearch').classList.toggle('done',hasRate);
   $('stepSearch').setAttribute('aria-current',hasRate?'false':'step');
+  $('stepDetail').textContent=t('stepTwo');
   $('stepDetail').setAttribute('aria-current',hasRate?'step':'false');
   if(!hasRate){
     const popular=['Iqtisodiyot','Bank ishi','Menejment','Logistika'];
