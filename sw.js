@@ -1,7 +1,9 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + 'fa7ab49bc8de90ab';
-const paths = ['./index.html','./winter.js','./admin.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
+const cacheName = cachePrefix + '742a3f58aafa5e0';
+const paths = ['./index.html','./winter.js','./nav.js','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js',
+  './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./nav.js','./wizard.js','./stats.js','./sections.css','./admin.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
+const chartUrl='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js';
 const shell = new Set(paths.map(path => new URL(path,self.registration.scope).href));
 const indexUrl = new URL('./index.html',self.registration.scope).href;
 
@@ -22,6 +24,19 @@ self.addEventListener('fetch',event => {
   const {request}=event;
   if(request.method!=='GET') return;
   const target=new URL(request.url);
+  if(target.href===chartUrl) {
+    event.respondWith((async ()=>{
+      const cache=await caches.open(cacheName);
+      try {
+        const response=await fetch(request);
+        if(response.ok)await cache.put(request,response.clone());
+        return response;
+      } catch {
+        return (await cache.match(request))||Response.error();
+      }
+    })());
+    return;
+  }
   if(target.origin!==self.location.origin || !target.href.startsWith(self.registration.scope)) return;
   if(request.mode==='navigate') {
     event.respondWith(fetch(request).catch(async ()=>{

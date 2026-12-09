@@ -1,0 +1,67 @@
+(() => {
+  'use strict';
+
+  const MENU_ITEMS = [
+    {id:'kalkulyator', label:'Kalkulyator', hash:'#kalkulyator', status:'active'},
+    {id:'bosqichma-bosqich', label:'Yo‘nalish tanlovchi', hash:'#bosqichma-bosqich', status:'active'},
+    {id:'statistika', label:'Statistika', hash:'#statistika', status:'active'},
+    {id:'tolov-kuzatuvchisi', label:'To‘lov kuzatuvchisi', hash:'#tolov-kuzatuvchisi', status:'active'},
+    {id:'super-kontrakt', label:'Super-kontrakt', hash:'#super-kontrakt', status:'active'},
+    {id:'kredit-modul', label:'Kredit modul', hash:'#kredit-modul', status:'active'},
+    {id:'talim-krediti', label:'Ta’lim krediti', hash:'#talim-krediti', status:'active'},
+    {id:'soliq-imtiyozi', label:'12% soliq imtiyozi', hash:'#soliq-imtiyozi', status:'active'},
+    {id:'muddatlar-va-eslatma', label:'Muddatlar va eslatma', hash:'#muddatlar-va-eslatma', status:'disabled'},
+    {id:'yonalishlarni-taqqoslash', label:'Yo‘nalishlarni taqqoslash', hash:'#yonalishlarni-taqqoslash', status:'disabled'},
+    {id:'oqish-davri-xarajati', label:'O‘qish davri uchun jami xarajat', hash:'#oqish-davri-xarajati', status:'disabled'},
+    {id:'imtiyoz-va-chegirma', label:'Imtiyoz va chegirma hisobi', hash:'#imtiyoz-va-chegirma', status:'disabled'},
+    {id:'valyuta-konvertori', label:'Valyuta konvertori', hash:'#valyuta-konvertori', status:'disabled'},
+  ];
+  const drawer=document.getElementById('sectionDrawer');
+  const menuButton=document.getElementById('sectionMenuButton');
+  let currentHash;
+
+  for(const container of document.querySelectorAll('[data-section-menu]')){
+    for(const item of MENU_ITEMS){
+      const node=document.createElement(item.status==='active'?'a':'span');
+      node.className='section-menu-item';
+      node.textContent=item.label;
+      if(item.status==='active'){
+        node.href=item.hash;
+        node.addEventListener('click',()=>{if(drawer.open)drawer.close();});
+      }else{
+        node.setAttribute('aria-disabled','true');
+        const badge=document.createElement('small');
+        badge.textContent='Tez orada';
+        node.append(badge);
+      }
+      container.append(node);
+    }
+  }
+
+  function updateRoute(announce=false){
+    const hash=MENU_ITEMS.find(item=>item.status==='active'&&item.hash===location.hash)?.hash||MENU_ITEMS[0].hash;
+    if(hash===currentHash)return;
+    currentHash=hash;
+    document.body.dataset.section=hash.slice(1);
+    for(const view of document.querySelectorAll('[data-section-view]'))view.hidden=view.dataset.sectionView!==hash.slice(1);
+    for(const link of document.querySelectorAll('[data-section-menu] a')){
+      if(link.getAttribute('href')===hash)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    if(location.hash==='#paymentDetails'){
+      requestAnimationFrame(()=>document.getElementById('paymentDetails').scrollIntoView());
+    }else if(announce){
+      const heading=document.getElementById('section-'+hash.slice(1)).querySelector('h2');
+      heading?.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }
+
+  menuButton.addEventListener('click',()=>{drawer.showModal();menuButton.setAttribute('aria-expanded','true');});
+  document.getElementById('sectionMenuClose').addEventListener('click',()=>drawer.close());
+  drawer.addEventListener('close',()=>menuButton.setAttribute('aria-expanded','false'));
+  drawer.addEventListener('click',event=>{if(event.target===drawer)drawer.close();});
+  window.addEventListener('hashchange',()=>updateRoute(true));
+  window.addEventListener('popstate',()=>updateRoute(true));
+  updateRoute();
+})();
