@@ -2,26 +2,23 @@
   'use strict';
 
   const steps=[
-    ['degree','Ta’lim darajasi'],['form','Ta’lim shakli'],['name','Yo‘nalish'],
-    ['course','Kurs'],['faculty','Fakultet'],['group','Guruh'],['tariff','Tarif varianti']
+    ['degree','Ta’lim turi'],['faculty','Fakultet'],['form','Ta’lim shakli'],['name','Yo‘nalish'],
+    ['course','Kurs'],['group','Guruh'],['tariff','Tarif varianti']
   ];
   const collator=new Intl.Collator('uz',{numeric:true});
 
   function catalogue(rows, groups){
-    const groupLinks=new Map();
-    for(const [key, group] of Object.entries(groups)){
-      for(const profile of group.profiles||[]){
-        for(const id of profile.tariffIds){
-          if(!groupLinks.has(id))groupLinks.set(id,new Map());
-          groupLinks.get(id).set(key,{faculty:group.faculty,group:key,groupLabel:group.code});
+    const records=[];
+    for(const [group,entry] of Object.entries(groups)){
+      for(const profile of entry.profiles||[]){
+        const membership={faculty:entry.faculty,group,groupLabel:entry.code};
+        if(!profile.tariffIds.length){
+          records.push({...membership,degree:profile.degree,form:profile.form,name:profile.major,course:profile.course,id:null,tariff:null});
         }
+        for(const id of profile.tariffIds)records.push({...rows[id],...membership,id,tariff:id});
       }
     }
-    return rows.flatMap((row,id)=>{
-      const links=groupLinks.get(id);
-      const memberships=links?[...links.values()]:[{faculty:'',group:'',groupLabel:''}];
-      return memberships.map(membership=>({...row,...membership,id,tariff:id}));
-    });
+    return records;
   }
 
   function mount(root,{data,groups,openInCalculator,computeSchedule,datefmt}){
@@ -39,6 +36,7 @@
       if(key==='faculty')return value||'Fakulteti ko‘rsatilmagan';
       if(key==='group')return row.groupLabel||'Guruh bog‘lanishi yo‘q';
       if(key==='course')return value+'-kurs';
+      if(key==='tariff'&&row.id===null)return 'Tarif kiritilmagan';
       if(key==='tariff')return row.code+' · '+money(row.fee);
       return String(value);
     }
@@ -62,6 +60,11 @@
     function result(container,row){
       const card=el('div',undefined,'bento-card wizard-result');
       card.append(el('h3',row.name),el('p',[row.degree,row.form,row.faculty,row.course+'-kurs',row.groupLabel].filter(Boolean).join(' · ')));
+      if(row.id===null){
+        card.append(el('p','Bu tanlov uchun bazaviy tarif hali kiritilmagan.'),action('Boshqa tanlov',restart));
+        container.append(card);
+        return;
+      }
       card.append(el('p','Yillik bazaviy kontrakt'),el('strong',money(row.fee),'wizard-total'));
       const schedule=el('ol',undefined,'timeline');
       for(const installment of computeSchedule(row.fee)){
@@ -89,7 +92,7 @@
           continue;
         }
         const options=optionsFor(key,candidates);
-        if(options.length!==1||index===forcedStep)break;
+        if(index<4||options.length!==1||index===forcedStep)break;
         const option=options[0];
         selections[index]={...option,auto:true,skipped:(key==='group'||key==='faculty')&&!option.value||key==='tariff'};
       }
