@@ -777,9 +777,9 @@ function dateStatus(date) {
   return days===0?t('dueToday'):`${Math.abs(days)} ${t(days>0?'remaining':'past')}`;
 }
 function shareUrl(report=false) {
-  const url=new URL('https://t.me/share/url');
-  url.searchParams.set('url',location.href);
-  if(report) url.searchParams.set('text',t('reportText'));
+  const url=new URL(report?'https://t.me/nointerest':'https://t.me/share/url');
+  if(report) url.searchParams.set('text',location.href+'\n\n'+t('reportText'));
+  else url.searchParams.set('url',location.href);
   return url.href;
 }
 async function copyPageLink() {
