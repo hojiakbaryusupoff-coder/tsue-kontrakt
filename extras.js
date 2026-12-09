@@ -137,7 +137,10 @@
         <label>Qaytarish oylari <input data-months type="number" min="1" max="360" value="84"></label>
       </div>
       <p class="feature-output" aria-live="polite"></p>
-      <p class="meta">Rasmiy tartibda asosiy qarzni qaytarish o‘qish tugaganidan keyingi yettinchi oydan boshlanadi. <a href="https://gov.uz/oz/edu/news/view/214742">Ta’lim krediti tartibi</a> · <a href="https://cbu.uz/">Markaziy bank stavkasi</a></p>`;
+      <p class="meta">Rasmiy tartibda asosiy qarzni qaytarish o‘qish tugaganidan keyingi yettinchi oydan boshlanadi. <a href="https://gov.uz/oz/edu/news/view/214742">Ta’lim krediti tartibi</a> · <a href="https://cbu.uz/">Markaziy bank stavkasi</a></p>
+      <h3>Ta’lim kreditiga qanday ariza beriladi?</h3>
+      <ol><li>my.gov.uz portaliga OneID orqali kiring.</li><li>Ta’lim krediti xizmatini oching, so‘ralgan ma’lumotlarni to‘ldiring va arizani yuboring.</li><li>Ariza holatini shaxsiy kabinetingizdan kuzating. Bank so‘ragan hujjatlarni taqdim eting.</li></ol>
+      <a class="action secondary" href="https://my.gov.uz/uz/service/677" target="_blank" rel="noopener noreferrer">my.gov.uz orqali ariza berish</a>`;
     const mode=root.querySelector('[data-mode]'),rate=root.querySelector('[data-rate]');
     const years=root.querySelector('[data-years]'),months=root.querySelector('[data-months]');
     const output=root.querySelector('.feature-output');

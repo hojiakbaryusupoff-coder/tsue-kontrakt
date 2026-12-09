@@ -56,7 +56,12 @@
     const root=document.getElementById('trackerRoot');
     const home=document.getElementById('lastSelection');
     renderPaymentApps(document.getElementById('paymentApps'));
-    home.innerHTML='<details class="panel"><summary>Mening guruhim / oxirgi tanlov</summary><p class="meta"></p><button class="action secondary" type="button" hidden>Tanlovni ochish</button></details>';
+    home.innerHTML='<div class="panel"><label>Mening guruhim<select data-my-group><option value="">Guruhni tanlang</option></select></label><p class="meta"></p><button class="action secondary" type="button" hidden>Oxirgi tanlovni ochish</button></div>';
+    const picker=home.querySelector('select');
+    for(const [id,g] of Object.entries(app.groups).sort((a,b)=>a[1].code.localeCompare(b[1].code,'uz',{numeric:true}))){
+      picker.add(new Option(g.code+' · '+g.faculty,id));
+    }
+    picker.addEventListener('change',()=>{if(picker.value)app.openInCalculator({group:picker.value});});
     root.innerHTML=`
       <p class="meta">Cheklar shu brauzerda, ${year} o‘quv yili uchun saqlanadi. Qoldiq kalkulyatordagi joriy tanlovga nisbatan hisoblanadi.</p>
       <div class="tracker-metrics">
@@ -71,7 +76,7 @@
         <label>Summa (so‘m) <input name="amount" type="number" min="1" max="10000000000" step="1" inputmode="numeric" required></label>
         <label>To‘lov tizimi <select name="system"></select></label>
         <label>Chek raqami / izoh <input name="note" maxlength="180"></label>
-        <button class="action" type="submit">Chek qo‘shish</button>
+        <label>Chek rasmi (ixtiyoriy)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><p class="meta">Cheklar shu brauzer profilida saqlanadi. Umumiy profilda boshqalar ham ularni ochishi mumkin.</p><button class="action" type="submit">Chek qo‘shish</button>
       </form>
       <p class="meta" role="status" data-status></p>
       <ul class="receipt-list"></ul>
@@ -92,6 +97,7 @@
     const display=amount=>new Intl.NumberFormat('uz-UZ').format(amount)+' so‘m';
 
     function refreshSelection(state){
+      picker.value=state.groupKey||'';
       if(state.row||state.group){
         last={group:state.groupKey,label:[state.group,state.row?.name,state.row?.course&&state.row.course+'-kurs'].filter(Boolean).join(' · '),
           rate:state.row&&[state.row.code,state.row.name,state.row.course,state.row.degree,state.row.form]};
@@ -126,6 +132,11 @@
         title.textContent=[app.datefmt(receipt.date),receipt.system,display(receipt.amount)].join(' · ');
         note.textContent=receipt.note;
         detail.append(title,note);
+        if(receipt.photo){
+          const preview=document.createElement('details'),label=document.createElement('summary'),img=new Image();
+          label.textContent='Chek rasmini ochish';img.alt='To‘lov cheki';img.src=receipt.photo;
+          preview.className='receipt-photo';preview.append(label,img);detail.append(preview);
+        }
         const remove=document.createElement('button');
         remove.className='action secondary';remove.type='button';remove.textContent='O‘chirish';
         remove.addEventListener('click',()=>save(receipts.filter(item=>item.id!==receipt.id),'Chek o‘chirildi.'));
@@ -150,14 +161,32 @@
       app.openInCalculator({id,group:last.group});
       document.getElementById(id>=0&&id!==null?'paymentDetails':'group').scrollIntoView({block:'start'});
     });
-    form.addEventListener('submit',event=>{
+    form.addEventListener('submit',async event=>{
       event.preventDefault();
       const {date,amount,system,note}=Object.fromEntries(new FormData(form));
       if(!date||!Number.isSafeInteger(Number(amount))||Number(amount)<1||Number(amount)>1e10||!systems.some(([name])=>name===system))return;
       const receipt={id:crypto.randomUUID(),date,amount:Number(amount),system,note:note.trim()};
+      const file=form.elements.photo.files[0];
+      const submit=form.querySelector('[type=submit]');
+      if(submit.disabled)return;
+      if(file){
+        submit.disabled=true;
+        try{
+          const bitmap=await createImageBitmap(file);
+          const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+          canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+          const ctx=canvas.getContext('2d');
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+          receipt.photo=canvas.toDataURL('image/jpeg',0.85);
+        }catch{status.textContent='Rasmni ochib bo‘lmadi. JPG, PNG yoki WebP fayl tanlang.';return;}
+        finally{submit.disabled=false;}
+      }
       if(save([...receipts,receipt],'Chek saqlandi.')){
         form.elements.amount.value='';
-        form.elements.note.value='';
+        form.elements.note.value='';form.elements.photo.value='';
       }
     });
     find('[data-transfer]').addEventListener('click',()=>{

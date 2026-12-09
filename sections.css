@@ -52,3 +52,14 @@
 .stats-canvas { position: relative; height: 235px; width: 100%; }
 .stats-ranking button { margin-top: .35rem; }
 @media print { .feature-home { display: none !important; } }
+
+#headerMore {display:none}
+@media(max-width:780px){
+.site-header #headerMore {display:block;margin-inline-start:auto;width:40px;height:38px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px}
+.site-header:not(.tools-open) :is(.header-tools,.local-info){display:none}
+.site-header .header-inner .brand {flex:1;min-width:0;width:auto}
+.site-header .brand h1 {font-size:14px;line-height:1.15}
+.site-header .brand .university-mark {width:32px;height:32px}
+.site-header .brand .unofficial {display:none}
+}
+.receipt-photo img {max-width:min(100%,28rem);max-height:65vh;object-fit:contain}
