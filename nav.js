@@ -2,18 +2,18 @@
   'use strict';
 
   const MENU_ITEMS = [
-    {id:'kalkulyator', label:'Kalkulyator', hash:'#kalkulyator', status:'active'},
-    {id:'statistika', label:'Statistika', hash:'#statistika', status:'active'},
-    {id:'tolov-kuzatuvchisi', label:'To‘lov kuzatuvchisi', hash:'#tolov-kuzatuvchisi', status:'active'},
-    {id:'super-kontrakt', label:'Super-kontrakt', hash:'#super-kontrakt', status:'active'},
+    {id:'kalkulyator', label:'To‘lov kontrakt', hash:'#kalkulyator', status:'active'},
     {id:'kredit-modul', label:'Kredit modul', hash:'#kredit-modul', status:'active'},
+    {id:'tolov-kuzatuvchisi', label:'To‘lov kuzatuvchisi', hash:'#tolov-kuzatuvchisi', status:'active'},
     {id:'talim-krediti', label:'Ta’lim krediti', hash:'#talim-krediti', status:'active'},
+    {id:'super-kontrakt', label:'Super-kontrakt', hash:'#super-kontrakt', status:'active'},
     {id:'soliq-imtiyozi', label:'12% soliq imtiyozi', hash:'#soliq-imtiyozi', status:'active'},
+    {id:'statistika', label:'Statistika', hash:'#statistika', status:'active'},
     {id:'bosqichma-bosqich', label:'Bosqichma-bosqich tanlash', hash:'#bosqichma-bosqich', status:'active'},
     {id:'muddatlar-va-eslatma', label:'Muddatlar va eslatma', hash:'#muddatlar-va-eslatma', status:'disabled'},
+    {id:'imtiyoz-va-chegirma', label:'Imtiyoz va chegirma hisobi', hash:'#imtiyoz-va-chegirma', status:'disabled'},
     {id:'yonalishlarni-taqqoslash', label:'Yo‘nalishlarni taqqoslash', hash:'#yonalishlarni-taqqoslash', status:'disabled'},
     {id:'oqish-davri-xarajati', label:'O‘qish davri uchun jami xarajat', hash:'#oqish-davri-xarajati', status:'disabled'},
-    {id:'imtiyoz-va-chegirma', label:'Imtiyoz va chegirma hisobi', hash:'#imtiyoz-va-chegirma', status:'disabled'},
     {id:'valyuta-konvertori', label:'Valyuta konvertori', hash:'#valyuta-konvertori', status:'disabled'},
   ];
   const drawer=document.getElementById('sectionDrawer');

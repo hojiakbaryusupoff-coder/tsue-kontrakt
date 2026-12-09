@@ -3469,6 +3469,46 @@
       "name": "Iqtisodiyot (tarmoqlar va sohalar bo‘yicha)",
       "course": 5,
       "degree": "Bakalavriat",
+      "form": "Kechki",
+      "fee": 6616500
+    },
+    {
+      "code": "60410100",
+      "name": "Buxgalteriya hisobi va audit (tarmoqlar bo‘yicha)",
+      "course": 5,
+      "degree": "Bakalavriat",
+      "form": "Kechki",
+      "fee": 6616500
+    },
+    {
+      "code": "60410400",
+      "name": "Moliya va moliyaviy texnologiyalar",
+      "course": 5,
+      "degree": "Bakalavriat",
+      "form": "Kechki",
+      "fee": 6616500
+    },
+    {
+      "code": "60410500",
+      "name": "Bank ishi va auditi",
+      "course": 5,
+      "degree": "Bakalavriat",
+      "form": "Kechki",
+      "fee": 6616500
+    },
+    {
+      "code": "60610200",
+      "name": "Axborot tizimlari va texnologiyalari (moliya-bank tizimida)",
+      "course": 5,
+      "degree": "Bakalavriat",
+      "form": "Kechki",
+      "fee": 5194200
+    },
+    {
+      "code": "60310100",
+      "name": "Iqtisodiyot (tarmoqlar va sohalar bo‘yicha)",
+      "course": 5,
+      "degree": "Bakalavriat",
       "form": "Sirtqi",
       "fee": 13834500,
       "old": 12030000,
