@@ -53,18 +53,49 @@
 .stats-ranking button { margin-top: .35rem; }
 @media print { .feature-home { display: none !important; } }
 
+.site-header .header-inner { gap: 10px 14px; padding-block: 10px; }
+.site-header .brand h1 { font-family: "Montserrat", "Inter", system-ui, sans-serif; font-weight: 800; letter-spacing: 0.01em; }
+.site-header .local-info { display: flex; align-items: stretch; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.site-header .header-tools { display: flex; align-items: center; gap: 6px; margin-left: 0; }
+.site-header .header-tools button,
+.site-header .header-tools select { min-height: 38px; padding: 6px 10px; font-size: 13px; border-radius: 12px; }
+.site-header .clock-card,
+.site-header .weather-card { min-height: 44px; padding: 5px 11px; border-radius: 14px; display: flex; flex-direction: row; align-items: center; gap: 8px; box-shadow: inset 0 1px 0 #ffffff66; }
+.site-header .clock-card { background: linear-gradient(135deg, rgba(229, 240, 255, .9), rgba(242, 247, 255, .82)); border-color: var(--line); }
+.site-header .clock-card .info-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+.site-header .clock-card .info-value { font-size: 16px; font-weight: 700; }
+.site-header .weather-card { background: linear-gradient(135deg, rgba(226, 246, 240, .92), rgba(235, 245, 255, .85)); border-color: #9ed4c5; gap: 8px; padding-right: 6px; }
+.weather-icon { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, .72); color: #1969a8; border: 1px solid rgba(255, 255, 255, .85); }
+.weather-icon svg { width: 19px; height: 19px; display: block; }
+.site-header .weather-reading { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 1px 7px; line-height: 1.15; }
+.weather-place-tag { grid-column: 1 / -1; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--quiet); }
+.site-header .weather-reading .info-value { font-size: 16px; font-weight: 800; }
+.site-header .weather-reading .info-caption { font-size: 12px; font-weight: 500; color: var(--quiet); }
+.site-header .location-button { min-height: 32px; min-width: 32px; width: 32px; height: 32px; padding: 0; border-radius: 10px; background: rgba(255, 255, 255, .82); border-color: #9ec9bc; }
+.site-header .location-button svg { width: 16px; height: 16px; }
+.site-header .location-status { flex-basis: 100%; margin: 2px 0 0; font-size: 12px; }
+[data-theme="dark"] .site-header .clock-card { background: linear-gradient(135deg, rgba(30, 49, 79, .9), rgba(22, 37, 61, .85)); border-color: var(--line); }
+[data-theme="dark"] .site-header .weather-card { background: linear-gradient(135deg, rgba(22, 57, 62, .9), rgba(24, 44, 68, .85)); border-color: #3c6c70; }
+[data-theme="dark"] .weather-icon { background: rgba(16, 30, 48, .75); color: #8fd3ff; border-color: rgba(184, 214, 255, .25); }
+[data-theme="dark"] .site-header .location-button { background: rgba(16, 30, 48, .8); border-color: #3c6c70; }
+[data-theme="dark"] .weather-place-tag { color: var(--quiet); }
+
 #headerMore {display:none}
 @media(max-width:780px){
 .site-header.tools-open {position:static}
 .site-header #headerMore {display:block;margin-inline-start:auto;width:34px;height:34px;min-height:34px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:10px;padding:0;font-size:13px}
 .site-header:not(.tools-open) :is(.header-tools,.local-info){display:none}
 .site-header .header-inner .brand {flex:1;min-width:0;width:auto;gap:7px}
-.site-header .brand h1 {font-size:12.5px;line-height:1.15;letter-spacing:0}
+.site-header .brand h1 {font-size:12px;line-height:1.15;letter-spacing:0}
 .site-header .brand .university-mark {width:26px;height:26px}
 .site-header .brand .unofficial {display:none}
+.site-header.tools-open .local-info {width:100%;margin-left:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+.site-header.tools-open .header-tools {width:100%;justify-content:flex-start;flex-wrap:wrap}
 .site-header.tools-open .header-tools button,
 .site-header.tools-open .header-tools select {min-height:36px;padding:4px 8px;font-size:12px}
-.site-header.tools-open .info-card {min-height:36px;padding:4px 8px}
+.site-header.tools-open .clock-card,
+.site-header.tools-open .weather-card {min-height:38px;padding:4px 8px}
+.site-header.tools-open .weather-reading .info-caption {display:inline;font-size:11px}
 .site-header.tools-open .info-value {font-size:14px}
 }
 .receipt-photo img {max-width:min(100%,28rem);max-height:65vh;object-fit:contain;border-radius:10px;margin-top:.4rem}
