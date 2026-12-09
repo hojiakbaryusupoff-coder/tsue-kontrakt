@@ -1,0 +1,44 @@
+const cachePrefix = 'tsue-tuition-';
+const cacheName = cachePrefix + 'c23f4370b28d289e';
+const paths = ['./index.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
+  './assets/icon-192.png','./assets/icon-512.png'];
+const shell = new Set(paths.map(path => new URL(path,self.registration.scope).href));
+const indexUrl = new URL('./index.html',self.registration.scope).href;
+
+self.addEventListener('install',event => {
+  event.waitUntil(caches.open(cacheName).then(cache =>
+    cache.addAll(paths.map(path => new Request(path,{cache:'reload'})))));
+});
+
+self.addEventListener('activate',event => {
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(cachePrefix)&&key!==cacheName)
+      .map(key => caches.delete(key)))),
+    self.clients.claim()
+  ]));
+});
+
+self.addEventListener('fetch',event => {
+  const {request}=event;
+  if(request.method!=='GET') return;
+  const target=new URL(request.url);
+  if(target.origin!==self.location.origin || !target.href.startsWith(self.registration.scope)) return;
+  if(request.mode==='navigate') {
+    event.respondWith(fetch(request).catch(async ()=>(await caches.open(cacheName)).match(indexUrl)));
+    return;
+  }
+  if(!shell.has(target.href)) return;
+  event.respondWith((async ()=>{
+    const cache=await caches.open(cacheName);
+    try {
+      const response=await fetch(request);
+      if(response.ok) {
+        await cache.put(request,response.clone());
+        return response;
+      }
+      return (await cache.match(request))||response;
+    } catch {
+      return (await cache.match(request))||Response.error();
+    }
+  })());
+});

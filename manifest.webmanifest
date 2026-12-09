@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "TDIU kontrakt kalkulyatori",
+  "short_name": "TDIU kontrakt",
+  "description": "TDIU kontrakt narxlari va to‘lov jadvali",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff7ff",
+  "theme_color": "#143e70",
+  "lang": "uz",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
