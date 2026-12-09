@@ -1221,7 +1221,8 @@ function writeStorage(key,value) {
 function filterState() {
   const row=data[selected];
   return {
-    guruh:groupKey && groups[groupKey].code, yonalish:$('q').value.trim()||row?.name||'',
+    guruh:groupKey && groups[groupKey].code,
+    guruh_id:groupKey.includes('@')?groupKey:'', yonalish:$('q').value.trim()||row?.name||'',
     kurs:$('course').value, daraja:$('degree').value, shakl:$('form').value,
     tarif:row ? tariffKey(row) : '', til:language === 'uz' ? '' : language
   };
@@ -1238,7 +1239,7 @@ function syncSelection() {
 }
 function restoreSelection() {
   const params=new URL(location.href).searchParams;
-  const keys=['guruh','yonalish','kurs','daraja','shakl','tarif','til'];
+  const keys=['guruh','guruh_id','yonalish','kurs','daraja','shakl','tarif','til'];
   let state={};
   if(keys.some(key=>params.has(key))) state=Object.fromEntries(keys.map(key=>[key,params.get(key)||'']));
   else {
@@ -1247,7 +1248,9 @@ function restoreSelection() {
   restoring=true;
   language=['uz','ru','en'].includes(state.til)?state.til:'uz';
   updateLanguage();
-  const group=groupIndex.find(entry=>entry.code===normalizeGroupCode(state.guruh||''));
+  const code=normalizeGroupCode(state.guruh||'');
+  const candidates=groupIndex.filter(entry=>entry.code===code);
+  const group=candidates.find(entry=>entry.key===state.guruh_id)||candidates[0];
   if(group) selectGroup(group.key);
   for(const [key,id] of [['yonalish','q'],['kurs','course'],['daraja','degree'],['shakl','form']]) {
     if(!$(id).disabled && typeof state[key]==='string' && state[key]) $(id).value=state[key];
