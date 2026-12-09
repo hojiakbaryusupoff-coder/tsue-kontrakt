@@ -1,6 +1,6 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + '571b96cd9c67531b';
-const paths = ['./index.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
+const cacheName = cachePrefix + '445be68f6ca9765b';
+const paths = ['./index.html','./admin.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
 const shell = new Set(paths.map(path => new URL(path,self.registration.scope).href));
 const indexUrl = new URL('./index.html',self.registration.scope).href;
@@ -24,7 +24,11 @@ self.addEventListener('fetch',event => {
   const target=new URL(request.url);
   if(target.origin!==self.location.origin || !target.href.startsWith(self.registration.scope)) return;
   if(request.mode==='navigate') {
-    event.respondWith(fetch(request).catch(async ()=>(await caches.open(cacheName)).match(indexUrl)));
+    event.respondWith(fetch(request).catch(async ()=>{
+      const cache=await caches.open(cacheName);
+      const page=target.pathname.endsWith('/admin.html')?'./admin.html':indexUrl;
+      return cache.match(page);
+    }));
     return;
   }
   if(!shell.has(target.href)) return;
