@@ -133,5 +133,6 @@
     render(-1,false);
   }
 
+  window.TSUEGroupCatalogue=catalogue;
   window.addEventListener('tsue:ready',event=>mount(document.getElementById('wizardRoot'),event.detail));
 })();

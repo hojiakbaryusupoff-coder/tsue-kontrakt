@@ -52,8 +52,7 @@
   function retake(root,app){
     root.innerHTML=`
       <p class="meta">Bir kredit narxi stipendiyasiz yillik kontraktni yillik kreditlar soniga bo‘lish orqali hisoblanadi.</p>
-      <div class="feature-fields">
-        <label>Yo‘nalish <select data-tariff></select></label>
+      <div class="feature-fields" data-filters></div><div class="feature-fields">
         <label>Yillik kreditlar <input type="number" min="1" max="180" step="1" value="60"></label>
         <label>Har bir fan krediti <input type="number" min="0.5" max="180" step="0.5" value="6"></label>
         <label>Qarzdor fanlar soni <input type="number" min="1" max="100" step="1" value="1"></label>
@@ -64,9 +63,49 @@
     const fields=[...root.querySelectorAll('input')];
     const output=root.querySelector('.feature-output');
     const button=root.querySelector('button');
-    const get=tariffPicker(root,app,()=>true,render);
+    const records=window.TSUEGroupCatalogue(app.data,app.groups);
+    const mapped=new Set(records.map(record=>record.id));
+    app.data.forEach((row,id)=>{
+      if(!mapped.has(id))records.push({...row,id,faculty:'Fakulteti ko‘rsatilmagan'});
+    });
+    const columns=[['degree','Ta’lim turi'],['faculty','Fakultet'],['form','Ta’lim shakli'],
+      ['course','Kurs'],['name','Yo‘nalish'],['id','Tarif varianti']];
+    const filters=root.querySelector('[data-filters]');
+    let rate=null;
+    const selects=columns.map(([key,title],index)=>{
+      const label=document.createElement('label'), select=document.createElement('select');
+      label.append(title,select);filters.append(label);
+      select.addEventListener('change',()=>refresh(index+1));
+      return select;
+    });
+    function refresh(start){
+      let candidates=records;
+      columns.forEach(([key],index)=>{
+        const select=selects[index];
+        const options=new Map();
+        for(const row of candidates){
+          const value=String(row[key]);
+          const label=key==='id'?(row.id===null?'Tarif kiritilmagan':row.code+' · '+money(row.fee)):key==='course'?value+'-kurs':value;
+          options.set(value,label);
+        }
+        if(index>=start){
+          select.replaceChildren(new Option('Tanlang',''));
+          for(const [value,label] of [...options].sort((a,b)=>a[1].localeCompare(b[1],'uz',{numeric:true}))){
+            select.add(new Option(label,value));
+          }
+          select.disabled=!options.size;
+          if(options.size===1)select.selectedIndex=1;
+        }
+        if(key==='id')select.parentElement.hidden=options.size<2;
+        candidates=candidates.filter(row=>String(row[key])===select.value);
+      });
+      const record=candidates[0];
+      rate=record?.id!=null?{id:record.id,row:app.data[record.id]}:null;
+      render();
+      if(record&&record.id===null)output.textContent='Bu tanlov uchun bazaviy tarif hali kiritilmagan.';
+    }
     function render(){
-      const rate=get();
+
       button.disabled=!rate;
       if(!rate||fields.some(input=>!input.value||!input.validity.valid)){
         output.textContent='Tarif va kredit sonlarini kiriting.';
@@ -77,8 +116,8 @@
       output.textContent='1 kredit · '+money(unit)+' | Qayta o‘qish jami · '+money(unit*credits*subjects);
     }
     fields.forEach(input=>input.addEventListener('input',render));
-    button.addEventListener('click',()=>app.openInCalculator({id:get().id}));
-    render();
+    button.addEventListener('click',()=>app.openInCalculator({id:rate.id}));
+    refresh(0);
   }
 
   function loan(root,app){
