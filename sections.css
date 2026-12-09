@@ -55,11 +55,38 @@
 
 #headerMore {display:none}
 @media(max-width:780px){
-.site-header #headerMore {display:block;margin-inline-start:auto;width:40px;height:38px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px}
+.site-header.tools-open {position:static}
+.site-header #headerMore {display:block;margin-inline-start:auto;width:34px;height:34px;min-height:34px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:10px;padding:0;font-size:13px}
 .site-header:not(.tools-open) :is(.header-tools,.local-info){display:none}
-.site-header .header-inner .brand {flex:1;min-width:0;width:auto}
-.site-header .brand h1 {font-size:14px;line-height:1.15}
-.site-header .brand .university-mark {width:32px;height:32px}
+.site-header .header-inner .brand {flex:1;min-width:0;width:auto;gap:7px}
+.site-header .brand h1 {font-size:12.5px;line-height:1.15;letter-spacing:0}
+.site-header .brand .university-mark {width:26px;height:26px}
 .site-header .brand .unofficial {display:none}
+.site-header.tools-open .header-tools button,
+.site-header.tools-open .header-tools select {min-height:36px;padding:4px 8px;font-size:12px}
+.site-header.tools-open .info-card {min-height:36px;padding:4px 8px}
+.site-header.tools-open .info-value {font-size:14px}
 }
-.receipt-photo img {max-width:min(100%,28rem);max-height:65vh;object-fit:contain}
+.receipt-photo img {max-width:min(100%,28rem);max-height:65vh;object-fit:contain;border-radius:10px;margin-top:.4rem}
+.receipt-thumb {width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none;cursor:pointer}
+.receipt-item-main {display:flex;gap:.75rem;align-items:flex-start;min-width:0;flex:1}
+.receipt-preview-box {margin-top:.5rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.receipt-preview-box img {width:68px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.my-group-bar {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.my-group-quick {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;flex:1 1 auto}
+.my-group-picker {display:flex;align-items:center;gap:.45rem;flex:1 1 13rem;min-width:0}
+.my-group-picker select {min-height:40px;padding:6px 10px;font-size:14px}
+.calendar-box {margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;gap:10px}
+.calendar-group {display:grid;gap:6px}
+.calendar-group strong {font-size:14px}
+.calendar-group p {margin:0;font-size:13px;color:var(--quiet)}
+.loan-guide {margin-top:1.2rem;display:grid;gap:1rem}
+.loan-steps-card {padding:1rem}
+.loan-steps-card ol {margin:.5rem 0 0;padding-inline-start:1.25rem;display:grid;gap:.35rem}
+.bank-ads-grid {display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-top:.6rem}
+.bank-ad-card {padding:.9rem;display:grid;gap:.4rem;align-content:start}
+.bank-ad-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.bank-ad-badge {font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--tab);border:1px solid var(--line);color:var(--ink)}
+.bank-ad-card p {margin:0;font-size:13px;color:var(--quiet)}
+.bank-ad-card a {margin-top:.25rem;justify-self:start;min-height:36px;padding:6px 11px;font-size:13px}
+

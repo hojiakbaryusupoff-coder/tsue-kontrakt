@@ -3,21 +3,9 @@
   const uzMoney=new Intl.NumberFormat('uz-UZ');
   const money=value=>uzMoney.format(Math.round(value))+' so‘m';
 
-  function tariffPicker(root,app,eligible,change){
-    const select=root.querySelector('select[data-tariff]');
-    const rates=app.data.map((row,id)=>({row,id})).filter(({row})=>eligible(row));
-    rates.sort((a,b)=>a.row.name.localeCompare(b.row.name,'uz')||a.row.course-b.row.course||a.id-b.id);
-    for(const {row,id} of rates){
-      select.add(new Option([row.name,row.degree,row.form,row.course+'-kurs',money(row.fee)].join(' · '),id));
-    }
-    const initial=app.getSelected().id;
-    if(rates.some(({id})=>id===initial))select.value=String(initial);
-    const get=()=>select.value===''?null:{row:app.data[Number(select.value)],id:Number(select.value)};
-    select.addEventListener('change',()=>change(get()));
-    return get;
-  }
-
-  function academicFilters(root,app,firstYear,onSelect){
+  function academicFilters(root,app,config,onSelect){
+    const opts=typeof config==='boolean'?{firstYear:config}:(config||{});
+    const firstYear=Boolean(opts.firstYear);
     const records=window.TSUEGroupCatalogue(app.data,app.groups);
     const mapped=new Set(records.map(record=>record.id));
     app.data.forEach((row,id)=>{
@@ -26,7 +14,10 @@
     const columns=[['degree','Ta’lim turi'],['faculty','Fakultet'],['form','Ta’lim shakli'],
       ['course','Kurs'],['name','Yo‘nalish'],['id','Tarif varianti']];
     const filters=root.querySelector('[data-filters]');
-    const eligible=firstYear?records.filter(row=>row.course===1&&row.degree==="Bakalavriat"):records;
+    const eligible=records.filter(row=>
+      (!firstYear||(row.course===1&&row.degree==='Bakalavriat'))&&
+      (!opts.filter||opts.filter(row))
+    );
     const selects=columns.map(([key,title],index)=>{
       const label=document.createElement('label'), select=document.createElement('select');
       label.append(title,select);filters.append(label);
@@ -45,6 +36,9 @@
         }
         if(firstYear&&key==='course'){
           select.replaceChildren(new Option('1-kurs','1'));
+          select.disabled=true;
+        }else if(opts.lockedForm&&key==='form'){
+          select.replaceChildren(new Option(opts.lockedForm,opts.lockedForm));
           select.disabled=true;
         }else if(index>=start){
           select.replaceChildren(new Option('Tanlang',''));
@@ -127,40 +121,76 @@
   }
 
   function loan(root,app){
+    const banks=[
+      {name:'Agrobank',badge:'0% / 14%',desc:'Xotin-qizlar uchun 0%, standart kredit 14%. Muddat: o‘qish + 7 yil.',href:'https://agrobank.uz/'},
+      {name:'SQB (Sanoatqurilishbank)',badge:'Imtiyozli',desc:'Kunduzgi ta’lim talabalari uchun 7 yilgacha, 7-oydan qaytarish.',href:'https://sqb.uz/'},
+      {name:'Asakabank',badge:'0% / 14%',desc:'Davlat dasturi asosida barcha OTMlarning kunduzgi yo‘nalishlari uchun.',href:'https://asakabank.uz/'},
+      {name:'Xalq banki',badge:'Respublika bo‘ylab',desc:'Barcha hududiy filiallarda rasmiylashtirish va qulay grafik.',href:'https://xb.uz/'},
+      {name:'Ipoteka-bank',badge:'100% kontrakt',desc:'Kontrakt summasini to‘liq qoplash va qulay oylik to‘lovlar.',href:'https://www.ipotekabank.uz/'},
+      {name:'O‘zmilliybank (NBU)',badge:'0% / MB stavka',desc:'O‘qish davri + 6 oy imtiyozli davr, 84 oygacha qaytarish muddati.',href:'https://nbu.uz/'},
+      {name:'Hamkorbank',badge:'Tezkor ariza',desc:'Talabalar va ota-onalar uchun tezkor ko‘rib chiqish shartlari.',href:'https://hamkorbank.uz/'},
+      {name:'Turonbank',badge:'Imtiyozli',desc:'Bakalavriat va magistratura kunduzgi talabalari uchun ta’lim krediti.',href:'https://turonbank.uz/'}
+    ];
     root.innerHTML=`
       <p class="meta">Bir xil yillik summa asosida hisoblanadi. Annuitet qarz qaytarish bosqichini taxmin qiladi. O‘qish davridagi foiz va aniq jadval bank shartlariga bog‘liq.</p>
+      <div class="feature-fields" data-filters></div>
       <div class="feature-fields">
-        <label>Kunduzgi yo‘nalish <select data-tariff></select></label>
         <label>Kredit rejimi <select data-mode><option value="standard">Standart</option><option value="zero">Xotin-qizlar uchun · 0%</option></select></label>
         <label>Yillik stavka (%) <input data-rate type="number" min="0" max="100" step="any" value="14"></label>
         <label>O‘qish yillari <input data-years type="number" min="1" max="10" value="4"></label>
         <label>Qaytarish oylari <input data-months type="number" min="1" max="360" value="84"></label>
       </div>
       <p class="feature-output" aria-live="polite"></p>
-      <p class="meta">Rasmiy tartibda asosiy qarzni qaytarish o‘qish tugaganidan keyingi yettinchi oydan boshlanadi. <a href="https://gov.uz/oz/edu/news/view/214742">Ta’lim krediti tartibi</a> · <a href="https://cbu.uz/">Markaziy bank stavkasi</a></p>
-      <h3>Ta’lim kreditiga qanday ariza beriladi?</h3>
-      <ol><li>my.gov.uz portaliga OneID orqali kiring.</li><li>Ta’lim krediti xizmatini oching, so‘ralgan ma’lumotlarni to‘ldiring va arizani yuboring.</li><li>Ariza holatini shaxsiy kabinetingizdan kuzating. Bank so‘ragan hujjatlarni taqdim eting.</li></ol>
-      <a class="action secondary" href="https://my.gov.uz/uz/service/677" target="_blank" rel="noopener noreferrer">my.gov.uz orqali ariza berish</a>`;
+      <p class="meta">Rasmiy tartibda asosiy qarzni qaytarish o‘qish tugaganidan keyingi yettinchi oydan boshlanadi. <a href="https://gov.uz/oz/edu/news/view/214742" target="_blank" rel="noopener noreferrer">Ta’lim krediti tartibi</a> · <a href="https://cbu.uz/" target="_blank" rel="noopener noreferrer">Markaziy bank stavkasi</a></p>
+      <div class="loan-guide">
+        <div class="bento-card loan-steps-card">
+          <h3>Ta’lim kreditini olish bo‘yicha qisqa yo‘riqnoma</h3>
+          <ol>
+            <li><strong>Kimlar olishi mumkin:</strong> Kunduzgi ta’limda kontrakt asosida o‘qiydigan barcha kurs talabalari.</li>
+            <li><strong>Shartlari:</strong> Standart stavka — Markaziy bank asosiy stavkasi (14%); xotin-qizlar uchun — <strong>0% foizsiz</strong>. Qaytarish o‘qish tugagach 7-oydan boshlanib 7 yilga bo‘linadi.</li>
+            <li><strong>Kerakli hujjatlar:</strong> ID karta/pasport, to‘lov-kontrakt shartnomasi, birgalikda qarz oluvchi (ota-ona/kafil) daromad ma’lumotnomasi (ijtimoiy reestrdagi oilalarga kafil shart emas).</li>
+            <li><strong>Ariza yuborish:</strong> OneID orqali <code>my.gov.uz</code> ga kiring, bankni tanlang va shartnoma imzolang — mablag‘ to‘g‘ridan-to‘g‘ri TDIU hisobiga o‘tkaziladi.</li>
+          </ol>
+          <div class="section-actions">
+            <a class="action" href="https://my.gov.uz/uz/service/677" target="_blank" rel="noopener noreferrer">my.gov.uz orqali ariza berish</a>
+          </div>
+        </div>
+        <div>
+          <h3>Eng ommabop banklardagi ta’lim kreditlari</h3>
+          <div class="bank-ads-grid">
+            ${banks.map(bank=>`
+              <article class="bento-card bank-ad-card">
+                <div class="bank-ad-head">
+                  <strong>${bank.name}</strong>
+                  <span class="bank-ad-badge">${bank.badge}</span>
+                </div>
+                <p>${bank.desc}</p>
+                <a class="action secondary" href="${bank.href}" target="_blank" rel="noopener noreferrer">Batafsil / Ariza</a>
+              </article>
+            `).join('')}
+          </div>
+          <p class="meta">Eslatma: foiz stavkalari va bank shartlari o‘zgarishi mumkin, yakuniy shartlarni tanlangan bank sahifasidan tekshiring.</p>
+        </div>
+      </div>`;
     const mode=root.querySelector('[data-mode]'),rate=root.querySelector('[data-rate]');
     const years=root.querySelector('[data-years]'),months=root.querySelector('[data-months]');
     const output=root.querySelector('.feature-output');
-    const get=tariffPicker(root,app,row=>row.form==='Kunduzgi',render);
+    let selection=null;
     function render(){
       rate.disabled=mode.value==='zero';
-      const selection=get();
       if(!selection||[years,months,...(rate.disabled?[]:[rate])].some(input=>!input.value||!input.validity.valid)){
-        output.textContent='Tarifni tanlang va kredit shartlarini kiriting.';
+        output.textContent='Ta’lim turi, fakultet, kurs va yo‘nalishni tanlang.';
         return;
       }
       const principal=selection.row.fee*Number(years.value);
       const monthlyRate=rate.disabled?0:Number(rate.value)/1200;
       const term=Number(months.value);
       const payment=monthlyRate?principal*monthlyRate/(-Math.expm1(-term*Math.log1p(monthlyRate))):principal/term;
-      output.textContent='Oyiga taxminan '+money(payment)+' · Asosiy qarz '+money(principal);
+      output.textContent='1 yillik kontrakt '+money(selection.row.fee)+' · Oyiga taxminan '+money(payment)+' · Jami asosiy qarz '+money(principal);
     }
     [rate,years,months].forEach(input=>input.addEventListener('input',render));
     mode.addEventListener('change',render);
-    render();
+    academicFilters(root,app,{filter:row=>row.form==='Kunduzgi',lockedForm:'Kunduzgi'},value=>{selection=value;render();});
   }
 
   function tax(root){

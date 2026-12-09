@@ -49,21 +49,143 @@
     }
   }
 
+  async function compressReceiptImage(file){
+    const drawToDataUrl=source=>{
+      const width=source.width||source.naturalWidth;
+      const height=source.height||source.naturalHeight;
+      const scale=Math.min(1,1200/Math.max(width,height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(width*scale));
+      canvas.height=Math.max(1,Math.round(height*scale));
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(source,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL('image/jpeg',0.72);
+    };
+    try{
+      const bitmap=await createImageBitmap(file);
+      try{ return drawToDataUrl(bitmap); }
+      finally{ bitmap.close(); }
+    }catch{
+      const objectUrl=URL.createObjectURL(file);
+      try{
+        const img=await new Promise((resolve,reject)=>{
+          const el=new Image();
+          el.onload=()=>resolve(el);
+          el.onerror=reject;
+          el.src=objectUrl;
+        });
+        return drawToDataUrl(img);
+      }finally{
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+  }
+
   function mount(app){
     const year=app.rateTable.academicYear;
     const key='tsue-receipts:'+year;
     const lastKey='tsue-last-selection:'+year;
+    const myGroupKey='tsue-my-group:'+year;
     const root=document.getElementById('trackerRoot');
     const home=document.getElementById('lastSelection');
     renderPaymentApps(document.getElementById('paymentApps'));
-    home.innerHTML='<div class="panel"><label>Mening guruhim<select data-my-group><option value="">Guruhni tanlang</option></select></label><p class="meta"></p><button class="action secondary" type="button" hidden>Oxirgi tanlovni ochish</button></div>';
-    const picker=home.querySelector('select');
+
+    home.innerHTML=`
+      <div class="panel my-group-bar">
+        <div class="my-group-quick">
+          <button class="action" type="button" data-quick-group hidden></button>
+          <button class="action secondary" type="button" data-pin-group hidden></button>
+          <span class="meta" data-group-hint></span>
+        </div>
+        <label class="my-group-picker">
+          <span class="visually-hidden">Mening guruhimni tanlash</span>
+          <select data-my-group aria-label="Mening guruhim"><option value="">Mening guruhim: tanlang…</option></select>
+        </label>
+      </div>`;
+
+    const picker=home.querySelector('[data-my-group]');
+    const quickBtn=home.querySelector('[data-quick-group]');
+    const pinBtn=home.querySelector('[data-pin-group]');
+    const groupHint=home.querySelector('[data-group-hint]');
+
     for(const [id,g] of Object.entries(app.groups).sort((a,b)=>a[1].code.localeCompare(b[1].code,'uz',{numeric:true}))){
       picker.add(new Option(g.code+' · '+g.faculty,id));
     }
-    picker.addEventListener('change',()=>{if(picker.value)app.openInCalculator({group:picker.value});});
+
+    let myGroup=read(myGroupKey,'');
+    if(myGroup&&!app.groups[myGroup])myGroup='';
+    let last=read(lastKey,null);
+    if(!myGroup&&last?.group&&app.groups[last.group]){
+      myGroup=last.group;
+      write(myGroupKey,myGroup);
+    }
+
+    function openGroupInOneClick(groupId){
+      const entry=app.groups[groupId];
+      if(!entry)return;
+      const tariffIds=(entry.profiles||[]).flatMap(p=>p.tariffIds||[]);
+      const uniqueId=tariffIds.length===1?tariffIds[0]:null;
+      const savedId=last?.group===groupId&&last?.rate
+        ? app.data.findIndex(row=>[row.code,row.name,row.course,row.degree,row.form].every((v,i)=>v===last.rate[i]))
+        : null;
+      const targetId=uniqueId!==null?uniqueId:(savedId>=0?savedId:null);
+      app.openInCalculator({id:targetId,group:groupId,details:targetId!==null&&targetId>=0});
+      if(targetId===null||targetId<0){
+        document.getElementById('results')?.scrollIntoView({block:'nearest',behavior:'smooth'});
+      }
+    }
+
+    picker.addEventListener('change',()=>{
+      if(!picker.value)return;
+      myGroup=picker.value;
+      write(myGroupKey,myGroup);
+      openGroupInOneClick(myGroup);
+    });
+
+    quickBtn.addEventListener('click',()=>{
+      if(myGroup)openGroupInOneClick(myGroup);
+    });
+
+    pinBtn.addEventListener('click',()=>{
+      const active=app.getSelected();
+      if(!active.groupKey||!app.groups[active.groupKey])return;
+      myGroup=active.groupKey;
+      write(myGroupKey,myGroup);
+      renderMyGroupBar(active);
+    });
+
+    function renderMyGroupBar(state){
+      picker.value=myGroup||'';
+      const savedEntry=myGroup&&app.groups[myGroup];
+      if(savedEntry){
+        const isCurrent=state.groupKey===myGroup;
+        quickBtn.hidden=false;
+        quickBtn.textContent=(isCurrent?'✓ Mening guruhim: ':'📌 Mening guruhim: ')+savedEntry.code;
+        quickBtn.setAttribute('aria-pressed',String(isCurrent));
+        if(!isCurrent&&state.groupKey&&app.groups[state.groupKey]){
+          pinBtn.hidden=false;
+          pinBtn.textContent=state.group+' ni saqlash';
+        }else{
+          pinBtn.hidden=true;
+        }
+        groupHint.textContent=isCurrent?(state.row?state.row.name+' · '+state.row.course+'-kurs':savedEntry.faculty+' fakulteti'):'1 bosishda guruhingiz tarifini oching';
+      }else{
+        quickBtn.hidden=true;
+        if(state.groupKey&&app.groups[state.groupKey]){
+          pinBtn.hidden=false;
+          pinBtn.textContent='📌 '+state.group+' ni Mening guruhim qilish';
+          groupHint.textContent='';
+        }else{
+          pinBtn.hidden=true;
+          groupHint.textContent='Guruhingizni tanlang — keyingi safar 1 bosishda ochiladi.';
+        }
+      }
+    }
+
     root.innerHTML=`
-      <p class="meta">Cheklar shu brauzerda, ${year} o‘quv yili uchun saqlanadi. Qoldiq kalkulyatordagi joriy tanlovga nisbatan hisoblanadi.</p>
+      <p class="meta">Cheklar va rasmlar faqat shu brauzerda (${year} o‘quv yili uchun) saqlanadi — boshqa foydalanuvchilar ularni ko‘ra olmaydi. Qoldiq kalkulyatordagi joriy tanlovga nisbatan hisoblanadi.</p>
       <div class="tracker-metrics">
         <div class="bento-card">Jami to‘langan <strong data-paid></strong></div>
         <div class="bento-card">Qolgan qarz <strong data-balance></strong></div>
@@ -75,9 +197,15 @@
         <label>To‘lov sanasi <input name="date" type="date" required></label>
         <label>Summa (so‘m) <input name="amount" type="number" min="1" max="10000000000" step="1" inputmode="numeric" required></label>
         <label>To‘lov tizimi <select name="system"></select></label>
-        <label>Chek raqami / izoh <input name="note" maxlength="180"></label>
-        <label>Chek rasmi (ixtiyoriy)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><p class="meta">Cheklar shu brauzer profilida saqlanadi. Umumiy profilda boshqalar ham ularni ochishi mumkin.</p><button class="action" type="submit">Chek qo‘shish</button>
+        <label>Chek raqami / izoh <input name="note" maxlength="180" placeholder="Masalan: #12456"></label>
+        <label>Chek rasmi (ixtiyoriy) <input type="file" name="photo" accept="image/*"></label>
+        <button class="action" type="submit">Chek qo‘shish</button>
       </form>
+      <div class="receipt-preview-box" data-preview hidden>
+        <img alt="Tanlangan chek rasmi" data-preview-img>
+        <span class="meta">Rasm yuklashga tayyor</span>
+        <button class="action secondary" type="button" data-preview-clear>Rasmni olib tashlash</button>
+      </div>
       <p class="meta" role="status" data-status></p>
       <ul class="receipt-list"></ul>
       <div class="section-actions">
@@ -85,26 +213,61 @@
         <button class="action secondary" type="button" data-csv>CSV yuklab olish</button>
         <button class="action secondary" type="button" data-clear>Barcha cheklarni o‘chirish</button>
       </div>`;
+
     const find=selector=>root.querySelector(selector);
     const status=find('[data-status]');
     const form=find('form');
+    const previewBox=find('[data-preview]');
+    const previewImg=find('[data-preview-img]');
+    let pendingPhoto='';
+
     form.elements.date.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tashkent'}).format(new Date());
     for(const [name] of systems)form.elements.system.add(new Option(name,name));
     const stored=read(key,[]);
     let receipts=Array.isArray(stored)?stored.filter(item=>item&&Number.isSafeInteger(item.amount)&&item.amount>0):[];
     let sum=0;
-    let last=read(lastKey,null);
     const display=amount=>new Intl.NumberFormat('uz-UZ').format(amount)+' so‘m';
 
+    form.elements.photo.addEventListener('change',async ()=>{
+      const file=form.elements.photo.files[0];
+      if(!file){
+        pendingPhoto='';
+        previewBox.hidden=true;
+        previewImg.removeAttribute('src');
+        return;
+      }
+      status.textContent='Rasm tayyorlanmoqda…';
+      try{
+        pendingPhoto=await compressReceiptImage(file);
+        previewImg.src=pendingPhoto;
+        previewBox.hidden=false;
+        status.textContent='Rasm biriktirildi. Endi «Chek qo‘shish» tugmasini bosing.';
+      }catch{
+        pendingPhoto='';
+        form.elements.photo.value='';
+        previewBox.hidden=true;
+        status.textContent='Rasmni ochib bo‘lmadi. JPG, PNG yoki WebP rasm tanlang.';
+      }
+    });
+
+    find('[data-preview-clear]').addEventListener('click',()=>{
+      pendingPhoto='';
+      form.elements.photo.value='';
+      previewBox.hidden=true;
+      previewImg.removeAttribute('src');
+    });
+
     function refreshSelection(state){
-      picker.value=state.groupKey||'';
       if(state.row||state.group){
         last={group:state.groupKey,label:[state.group,state.row?.name,state.row?.course&&state.row.course+'-kurs'].filter(Boolean).join(' · '),
           rate:state.row&&[state.row.code,state.row.name,state.row.course,state.row.degree,state.row.form]};
         write(lastKey,last);
+        if(!myGroup&&state.groupKey&&app.groups[state.groupKey]){
+          myGroup=state.groupKey;
+          write(myGroupKey,myGroup);
+        }
       }
-      home.querySelector('p').textContent=last?.label||'Guruh yoki tarifni tanlasangiz, bu yerda chiqadi.';
-      home.querySelector('button').hidden=!last?.label;
+      renderMyGroupBar(state);
       renderTotals(state);
     }
 
@@ -127,27 +290,42 @@
         const empty=document.createElement('li');empty.textContent='Hozircha chek kiritilmadi.';list.append(empty);
       }
       for(const receipt of [...receipts].sort((a,b)=>b.date.localeCompare(a.date))){
-        const item=document.createElement('li'), detail=document.createElement('div');
+        const item=document.createElement('li');
+        const main=document.createElement('div');
+        main.className='receipt-item-main';
+        const detail=document.createElement('div');
         const title=document.createElement('strong'), note=document.createElement('p');
         title.textContent=[app.datefmt(receipt.date),receipt.system,display(receipt.amount)].join(' · ');
         note.textContent=receipt.note;
         detail.append(title,note);
         if(receipt.photo){
+          const thumb=new Image();
+          thumb.src=receipt.photo;
+          thumb.alt='Chek rasmi';
+          thumb.className='receipt-thumb';
           const preview=document.createElement('details'),label=document.createElement('summary'),img=new Image();
-          label.textContent='Chek rasmini ochish';img.alt='To‘lov cheki';img.src=receipt.photo;
-          preview.className='receipt-photo';preview.append(label,img);detail.append(preview);
+          label.textContent='Chek rasmini kattalashtirish';
+          img.alt='To‘lov cheki';
+          img.src=receipt.photo;
+          preview.className='receipt-photo';
+          preview.append(label,img);
+          thumb.addEventListener('click',()=>{ preview.open=!preview.open; });
+          detail.append(preview);
+          main.append(thumb,detail);
+        }else{
+          main.append(detail);
         }
         const remove=document.createElement('button');
         remove.className='action secondary';remove.type='button';remove.textContent='O‘chirish';
         remove.addEventListener('click',()=>save(receipts.filter(item=>item.id!==receipt.id),'Chek o‘chirildi.'));
-        item.append(detail,remove);list.append(item);
+        item.append(main,remove);list.append(item);
       }
       renderTotals(app.getSelected());
     }
 
     function save(items,message){
       if(!write(key,items)){
-        status.textContent='Brauzerga saqlab bo‘lmadi.';
+        status.textContent='Brauzer xotirasi to‘ldi. Eski cheklarni o‘chiring yoki rasmsiz saqlang.';
         return false;
       }
       receipts=items;
@@ -156,11 +334,6 @@
       return true;
     }
 
-    home.querySelector('button').addEventListener('click',()=>{
-      const id=last.rate?app.data.findIndex(row=>[row.code,row.name,row.course,row.degree,row.form].every((value,index)=>value===last.rate[index])):null;
-      app.openInCalculator({id,group:last.group});
-      document.getElementById(id>=0&&id!==null?'paymentDetails':'group').scrollIntoView({block:'start'});
-    });
     form.addEventListener('submit',async event=>{
       event.preventDefault();
       const {date,amount,system,note}=Object.fromEntries(new FormData(form));
@@ -169,24 +342,22 @@
       const file=form.elements.photo.files[0];
       const submit=form.querySelector('[type=submit]');
       if(submit.disabled)return;
-      if(file){
+      if(pendingPhoto){
+        receipt.photo=pendingPhoto;
+      }else if(file){
         submit.disabled=true;
         try{
-          const bitmap=await createImageBitmap(file);
-          const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
-          const canvas=document.createElement('canvas');
-          canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-          canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-          const ctx=canvas.getContext('2d');
-          ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
-          ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-          receipt.photo=canvas.toDataURL('image/jpeg',0.85);
+          receipt.photo=await compressReceiptImage(file);
         }catch{status.textContent='Rasmni ochib bo‘lmadi. JPG, PNG yoki WebP fayl tanlang.';return;}
         finally{submit.disabled=false;}
       }
       if(save([...receipts,receipt],'Chek saqlandi.')){
+        pendingPhoto='';
+        previewBox.hidden=true;
+        previewImg.removeAttribute('src');
         form.elements.amount.value='';
-        form.elements.note.value='';form.elements.photo.value='';
+        form.elements.note.value='';
+        form.elements.photo.value='';
       }
     });
     find('[data-transfer]').addEventListener('click',()=>{

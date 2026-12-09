@@ -288,12 +288,12 @@ button:not(:disabled):active,a.action:active{transform:scale(.97)}
 @media(max-width:780px){
  .layout{grid-template-columns:minmax(0,1fr)}
  main{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
- .site-header .header-inner{padding:7px 12px;gap:6px}
- .site-header .brand{flex:1 1 100%;gap:8px}
- .site-header .brand h1{font-size:14px}
+ .site-header .header-inner{padding:6px 10px 6px 48px;gap:6px;min-height:46px}
+ .site-header .brand{flex:1;min-width:0;gap:7px}
+ .site-header .brand h1{font-size:12.5px;line-height:1.15}
  .site-header .brand p{display:none}
- .site-header .unofficial{margin-top:0;font-size:11px}
- .site-header .university-mark{width:29px}
+ .site-header .unofficial{margin-top:0;font-size:11px;display:none}
+ .site-header .university-mark{width:26px}
  .site-header .local-info{flex:1;min-width:0;width:auto;grid-template-columns:auto auto;gap:4px}
  .site-header .weather-reading .info-caption{display:none}
  .site-header .clock-card,.site-header .weather-card{padding-inline:6px}
@@ -395,7 +395,7 @@ button:not(:disabled):active,a.action:active{transform:scale(.97)}
   <nav class="section-menu" aria-label="Sayt menyusi" data-section-menu></nav>
 </div></dialog>
 <main>
-<div id="section-kalkulyator" data-section-view="kalkulyator"><div id="lastSelection" class="feature-home" lang="uz"></div><div class="intro"><h2 data-i18n="title" tabindex="-1">Kontrakt to‘lovini hisoblash</h2><p data-i18n="intro">Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring.</p><p class="updated" data-i18n="updated"></p></div><nav class="steps" aria-label="1 / 2"><span class="step" id="stepSearch"></span><span class="step" id="stepDetail"></span></nav><p class="note" id="adminPreview" hidden>Admin sinovi. Bu o‘zgarishlar faqat shu oynada ko‘rinadi. <a href="./">Jonli tarifga qaytish</a></p><p id="dataStatus" class="status-line" role="status">Tariflar yuklanmoqda…</p><div class="layout" id="calculator" inert aria-busy="true"><section class="panel search-panel"><h3 data-i18n="filters">Guruh yoki yo‘nalish</h3><label class="label" for="group" data-i18n="group">Guruh kodi (ixtiyoriy)</label><input id="group" placeholder="Masalan: I-51/24 yoki I51" autocomplete="off" aria-describedby="groupHint"><p id="groupHint" class="group-hint" data-i18n="groupHint">Guruh kodining bir qismini yozing va ro‘yxatdan tanlang.</p><div id="groupSuggestions" class="group-suggestions" aria-label="Guruh takliflari"></div><div id="groupStatus" aria-live="polite" style="margin:8px 0 14px;font-size:13px"></div><label class="label" for="q" data-i18n="search">Yo‘nalish nomi yoki shifri</label><input id="q" placeholder="Masalan: Iqtisodiyot, 60410100" autocomplete="off"><div id="majorSuggestions" class="group-suggestions" hidden></div><div class="filters"><div><label class="label" for="degree" data-i18n="degree">Ta’lim darajasi</label><select id="degree" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Bakalavriat">Bakalavriat</option><option value="Magistratura">Magistratura</option></select><div class="form-chips" id="degreeChips"></div></div><div><label class="label" for="course" data-i18n="course">Kurs</label><select id="course" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="1">1-kurs</option><option value="2">2-kurs</option><option value="3">3-kurs</option><option value="4">4-kurs</option><option value="5">5-kurs</option></select><div class="form-chips" id="courseChips"></div></div><div class="form-filter"><label class="label" for="form" data-i18n="form">Ta’lim shakli</label><select id="form" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Kunduzgi">Kunduzgi</option><option value="Kechki">Kechki</option><option value="Masofaviy">Masofaviy</option><option value="Sirtqi">Sirtqi</option><option value="Ikkinchi oliy">Ikkinchi oliy</option><option value="Sirtqi (Tavsiyanoma)">Sirtqi (Tavsiyanoma)</option></select><div class="form-chips" id="formChips"></div></div></div><div class="toprow"><span id="count" class="count"></span><button id="clear" class="action secondary" style="padding:5px 9px;font-size:12px" data-i18n="reset">Tozalash</button></div><a id="viewTariff" class="view-tariff" href="#paymentDetails" hidden data-i18n="view">To‘lov tafsilotlarini ko‘rish</a><p id="groupTariffSummary" class="group-hint" aria-live="polite" hidden></p><button id="showAllMajors" class="action secondary all-majors" type="button" hidden data-i18n="allMajors">Barcha yo‘nalishlarni ko‘rish</button><div id="results" class="results" aria-label="Qidiruv natijalari"></div></section><section class="panel payment-panel" id="paymentDetails"><div class="toprow"><h3 data-i18n="detail">To‘lov tafsilotlari</h3><button class="action secondary" id="print" style="font-size:12px;padding:6px 10px" data-i18n="print">Chop etish / PDF</button></div><div class="print-brand"><img alt="" src="data:image/png;base64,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"><div><strong data-i18n="university"></strong><span data-i18n="updated"></span></div></div><div id="detail"></div></section></div><section id="comparison" class="panel compare-panel" hidden><h3 data-i18n="compare"></h3><div id="comparisonCards" class="metrics"></div><p id="comparisonDifference" role="status"></p></section><div class="footer"><span data-i18n="footer">Manba: TDIU universitet kengashining 26.08.2026 kungi tarif jadvali.</span> · <a href="https://open-meteo.com/">Open-Meteo</a></div><div class="report-bottom"><a id="reportLink" class="action report-action" href="https://t.me/NOINTEREST" target="_blank" rel="noopener noreferrer" data-i18n="report">Adminga murojaat</a></div><p id="installHelp" class="status-line" role="status"></p><div id="paymentApps" class="feature-home" lang="uz"></div></div>
+<div id="section-kalkulyator" data-section-view="kalkulyator"><div id="lastSelection" class="feature-home" lang="uz"></div><div class="intro"><h2 data-i18n="title" tabindex="-1">Kontrakt to‘lovini hisoblash</h2><p data-i18n="intro">Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring.</p><p class="updated" data-i18n="updated"></p></div><nav class="steps" aria-label="1 / 2"><span class="step" id="stepSearch"></span><span class="step" id="stepDetail"></span></nav><p id="dataStatus" class="status-line" role="status">Tariflar yuklanmoqda…</p><div class="layout" id="calculator" inert aria-busy="true"><section class="panel search-panel"><h3 data-i18n="filters">Guruh yoki yo‘nalish</h3><label class="label" for="group" data-i18n="group">Guruh kodi (ixtiyoriy)</label><input id="group" placeholder="Masalan: I-51/24 yoki I51" autocomplete="off" aria-describedby="groupHint"><p id="groupHint" class="group-hint" data-i18n="groupHint">Guruh kodining bir qismini yozing va ro‘yxatdan tanlang.</p><div id="groupSuggestions" class="group-suggestions" aria-label="Guruh takliflari"></div><div id="groupStatus" aria-live="polite" style="margin:8px 0 14px;font-size:13px"></div><label class="label" for="q" data-i18n="search">Yo‘nalish nomi yoki shifri</label><input id="q" placeholder="Masalan: Iqtisodiyot, 60410100" autocomplete="off"><div id="majorSuggestions" class="group-suggestions" hidden></div><div class="filters"><div><label class="label" for="degree" data-i18n="degree">Ta’lim darajasi</label><select id="degree" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Bakalavriat">Bakalavriat</option><option value="Magistratura">Magistratura</option></select><div class="form-chips" id="degreeChips"></div></div><div><label class="label" for="course" data-i18n="course">Kurs</label><select id="course" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="1">1-kurs</option><option value="2">2-kurs</option><option value="3">3-kurs</option><option value="4">4-kurs</option><option value="5">5-kurs</option></select><div class="form-chips" id="courseChips"></div></div><div class="form-filter"><label class="label" for="form" data-i18n="form">Ta’lim shakli</label><select id="form" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Kunduzgi">Kunduzgi</option><option value="Kechki">Kechki</option><option value="Masofaviy">Masofaviy</option><option value="Sirtqi">Sirtqi</option><option value="Ikkinchi oliy">Ikkinchi oliy</option><option value="Sirtqi (Tavsiyanoma)">Sirtqi (Tavsiyanoma)</option></select><div class="form-chips" id="formChips"></div></div></div><div class="toprow"><span id="count" class="count"></span><button id="clear" class="action secondary" style="padding:5px 9px;font-size:12px" data-i18n="reset">Tozalash</button></div><a id="viewTariff" class="view-tariff" href="#paymentDetails" hidden data-i18n="view">To‘lov tafsilotlarini ko‘rish</a><p id="groupTariffSummary" class="group-hint" aria-live="polite" hidden></p><button id="showAllMajors" class="action secondary all-majors" type="button" hidden data-i18n="allMajors">Barcha yo‘nalishlarni ko‘rish</button><div id="results" class="results" aria-label="Qidiruv natijalari"></div></section><section class="panel payment-panel" id="paymentDetails"><div class="toprow"><h3 data-i18n="detail">To‘lov tafsilotlari</h3><button class="action secondary" id="print" style="font-size:12px;padding:6px 10px" data-i18n="print">Chop etish / PDF</button></div><div class="print-brand"><img alt="" src="data:image/png;base64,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"><div><strong data-i18n="university"></strong><span data-i18n="updated"></span></div></div><div id="detail"></div></section></div><section id="comparison" class="panel compare-panel" hidden><h3 data-i18n="compare"></h3><div id="comparisonCards" class="metrics"></div><p id="comparisonDifference" role="status"></p></section><div class="footer"><span data-i18n="footer">Manba: TDIU universitet kengashining 26.08.2026 kungi tarif jadvali.</span> · <a href="https://open-meteo.com/">Open-Meteo</a></div><div class="report-bottom"><a id="reportLink" class="action report-action" href="https://t.me/NOINTEREST" target="_blank" rel="noopener noreferrer" data-i18n="report">Adminga murojaat</a></div><p id="installHelp" class="status-line" role="status"></p><div id="paymentApps" class="feature-home" lang="uz"></div></div>
 <section id="section-statistika" data-section-view="statistika" hidden lang="uz"><h2 tabindex="-1">Tariflar statistikasi</h2><div id="statsRoot" class="panel"><p>Tariflar yuklanmoqda…</p></div></section>
 <section id="section-bosqichma-bosqich" data-section-view="bosqichma-bosqich" hidden lang="uz"><h2 tabindex="-1">Bosqichma-bosqich tanlash</h2><div id="wizardRoot" class="panel wizard-shell"><p>Tariflar yuklanmoqda…</p></div></section>
 <section id="section-tolov-kuzatuvchisi" data-section-view="tolov-kuzatuvchisi" hidden lang="uz"><h2 tabindex="-1">To‘lov kuzatuvchisi</h2><div id="trackerRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
@@ -454,7 +454,6 @@ function tariffKey(row) {
 async function bootCalculator() {
 const [publishedRates,groups]=await Promise.all([readJson('./tariflar.json'),readJson('./guruhlar.json')]);
 let rateTable=publishedRates;
-const adminPreview=false;
 const data=rateTable.tariffs;
 if(!Array.isArray(data)||!data.length||!Array.isArray(rateTable.installments)||!rateTable.installments.length) {
   throw new Error('Missing tariffs or payment schedule');
@@ -732,9 +731,19 @@ function renderDetail() {
     </div></details>
     <div class="actions detail-actions">
       <details><summary>${t('calendar')}</summary>
-      <button type="button" class="action secondary" id="calendarBtn">Telefon kalendari · barcha muddatlar (.ics)</button>
-      <p>Google Calendar uchun muddatni tanlang va ochilgan oynada saqlang.</p>
-      <div class="section-actions" id="googleDates"></div></details>
+        <div class="calendar-box">
+          <div class="calendar-group">
+            <strong>${t('localCalendar')}</strong>
+            <p>${t('localCalendarHint')}</p>
+            <div><button type="button" class="action secondary" id="calendarBtn">${t('localCalendarBtn')}</button></div>
+          </div>
+          <div class="calendar-group">
+            <strong>${t('googleCalendar')}</strong>
+            <p>${t('googleCalendarHint')}</p>
+            <div class="section-actions" id="googleDates"></div>
+          </div>
+        </div>
+      </details>
       <button type="button" class="action secondary" id="copySummary">${t('copyCalculation')}</button>
       <button type="button" class="action secondary" id="copyBtn">${t('link')}</button>
       <a id="telegramCalculation" class="action secondary" href="${esc(shareUrl())}" target="_blank" rel="noopener noreferrer">${t('telegram')}</a>
@@ -781,8 +790,7 @@ function renderDetail() {
     }
     emitSelection();
     const telegram=new URL(shareUrl());
-    if(!adminPreview) telegram.searchParams.set('text',summary());
-    for(const id of ['telegramCalculation','copySummary','copyBtn']) $(id).hidden=adminPreview;
+    telegram.searchParams.set('text',summary());
     $('telegramCalculation').href=telegram.href;
     animatePayments(values,animate);
   }
@@ -811,11 +819,11 @@ function renderDetail() {
     const link=document.createElement('a');
     link.className='action secondary';
     link.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({
-      action:'TEMPLATE',text:'TSUE kontrakt · '+entry.percent+'%',dates:start+'/'+end,
-      details:row.name+' · To‘lov muddati '+datefmt(entry.due)
+      action:'TEMPLATE',text:'TDIU kontrakt · '+entry.percent+'% ('+fmt(entry.amount)+')',dates:start+'/'+end,
+      details:academic(row.name)+' — '+fmt(entry.amount)+' · '+datefmt(entry.due)+'\n'+t('scheduleSource')
     });
     link.target='_blank';link.rel='noopener noreferrer';
-    link.textContent=entry.percent+'% · '+datefmt(entry.due);
+    link.textContent='Google: '+entry.percent+'% · '+datefmt(entry.due);
     $('googleDates').append(link);
   }
   $('calendarBtn').addEventListener('click',()=>downloadCalendar({...row,fee:total(),discountActive}));
@@ -1060,7 +1068,6 @@ const messages = {
   weatherWidget:['O‘zbekiston vaqti va ob-havo','Время Узбекистана и погода','Uzbekistan time and weather'],
   install:['Ilovani o‘rnatish','Установить','Install app'],
   installHelp:['Brauzer menyusidan «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang.','В меню браузера выберите «Установить» или «На экран Домой».','In your browser menu, choose Install app or Add to Home Screen.'],
-  admin:['Admin','Админ','Admin'],
   annualTotal:['Yillik jami','Всего за год','Annual total'],
   paidInput:['Hozirgacha qancha to‘ladingiz?','Сколько вы уже заплатили?','How much have you paid so far?'],
   paidHelp:['Summani so‘mda kiriting yoki slayderni suring. Hisob shu oynada qoladi.','Введите сумму в сумах или передвиньте ползунок. Данные остаются в этом окне.','Enter the amount in UZS or move the slider. This stays in your tab.'],
@@ -1125,12 +1132,16 @@ const messages = {
   due:['Shu kungacha jami','Всего к этой дате','Cumulative amount due'], next:['Keyingi muddat','Следующий срок','Next deadline'],
   end:['Jadval yakunlangan','График завершён','Schedule complete'], remaining:['kun qoldi','дн. осталось','days left'], past:['kun o‘tdi','дн. прошло','days past'], dueToday:['Muddat bugun','Срок сегодня','Due today'],
   cumulative:['Jami','Накопительно','Cumulative'], pdf:['Tarif manbasi, PDF','Источник тарифа, PDF','Rate source, PDF'], page:['bet','стр.','page'], row:['qator','строка','row'],
-  calendar:['Kalendarga qo‘shish (.ics)','Добавить в календарь (.ics)','Add to calendar (.ics)'],
+  calendar:['Kalendarga qo‘shish','Добавить в календарь','Add to calendar'],
+  localCalendar:['Telefon / Lokal kalendar (.ics)','Календарь телефона / локальный (.ics)','Phone / Local calendar (.ics)'],
+  localCalendarHint:['Barcha muddatlarni telefoningiz yoki kompyuteringiz kalendariga (.ics fayl orqali) bir marta yuklab oling.','Скачайте все сроки одним файлом .ics для календаря на телефоне или компьютере.','Download all deadlines as a single .ics file for your phone or desktop calendar.'],
+  localCalendarBtn:['Barcha muddatlarni yuklab olish (.ics)','Скачать все сроки (.ics)','Download all deadlines (.ics)'],
+  googleCalendar:['Google Calendar','Google Календарь','Google Calendar'],
+  googleCalendarHint:['Har bir bosqichni alohida Google Calendar’ga qo‘shing:','Добавьте нужный этап в Google Календарь:','Add each deadline directly to your Google Calendar:'],
   calendarNote:['Eslatma: muddatdan 3 kun oldin.','Напоминание за 3 дня до срока.','Reminder 3 days before each deadline.'],
   link:['Havolani nusxalash','Скопировать ссылку','Copy link'], copied:['Havola nusxalandi.','Ссылка скопирована.','Link copied.'],
   telegram:['Telegram’da ulashish','Поделиться в Telegram','Share on Telegram'],
   report:['Adminga murojaat','Написать администратору','Contact admin'],
-  reportText:['TSUE kalkulyatorida tarifga oid xato topdim. Izoh: ','В калькуляторе ТГЭУ обнаружена ошибка тарифа. Комментарий: ','I found a tariff error in the TSUE calculator. Details: '],
   addCompare:['Solishtirishga qo‘shish','Добавить к сравнению','Add to comparison'], removeCompare:['Solishtirishdan olib tashlash','Убрать из сравнения','Remove from comparison'],
   compare:['Tariflarni solishtirish','Сравнение тарифов','Compare tariffs'],
   compareMore:['Solishtirish uchun yana bitta tarif qo‘shing.','Добавьте ещё один тариф для сравнения.','Add one more tariff to compare.'],
@@ -1244,7 +1255,7 @@ function filterState() {
   };
 }
 function syncSelection() {
-  if(restoring||adminPreview) return;
+  if(restoring) return;
   const state=filterState();
   writeStorage(storageKey, JSON.stringify(state));
   const url=new URL(location.href);
@@ -1312,10 +1323,9 @@ function dateStatus(date) {
   const days=Math.round((Date.parse(date)-Date.parse(asof))/86400000);
   return days===0?t('dueToday'):`${Math.abs(days)} ${t(days>0?'remaining':'past')}`;
 }
-function shareUrl(report=false) {
-  const url=new URL(report?'https://t.me/nointerest':'https://t.me/share/url');
-  if(report) url.searchParams.set('text',location.href+'\n\n'+t('reportText'));
-  else url.searchParams.set('url',location.href);
+function shareUrl() {
+  const url=new URL('https://t.me/share/url');
+  url.searchParams.set('url',location.href);
   return url.href;
 }
 async function copyPageLink() {

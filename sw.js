@@ -1,7 +1,7 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + 'd662d2e89cbae90';
+const cacheName = cachePrefix + '2026-12-09-v2';
 const paths = ['./index.html','./winter.js','./nav.js','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js',
-  './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./admin.html','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
+  './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
 const chartUrl='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js';
 const shell = new Set(paths.map(path => new URL(path,self.registration.scope).href));
@@ -41,8 +41,7 @@ self.addEventListener('fetch',event => {
   if(request.mode==='navigate') {
     event.respondWith(fetch(request).catch(async ()=>{
       const cache=await caches.open(cacheName);
-      const page=target.pathname.endsWith('/admin.html')?'./admin.html':indexUrl;
-      return cache.match(page);
+      return cache.match(indexUrl);
     }));
     return;
   }
