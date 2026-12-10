@@ -168,7 +168,44 @@
   secondaryNav.dataset.sectionMenu = '';
   for (const item of SECONDARY_ITEMS) secondaryNav.append(buildNavItem(item, drawer));
 
-  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav);
+  function buildAdminContact() {
+    const existing = document.getElementById('reportLink');
+    const link = document.createElement('a');
+    link.className = 'admin-contact-card';
+    link.href = existing.href;
+    link.target = existing.target;
+    link.rel = existing.rel;
+
+    const badge = document.createElement('span');
+    badge.className = 'admin-contact-icon';
+    badge.append(makeIcon('M4 4h16v12H9l-5 4z M8 9h8 M8 12h5'));
+    const copy = document.createElement('span');
+    copy.className = 'admin-contact-copy';
+    const title = document.createElement('strong');
+    const subtitle = document.createElement('span');
+    copy.append(title, subtitle);
+    link.append(badge, copy);
+
+    const translations = {
+      uz: ['Adminga murojaat', 'Taklif yoki savolingiz bo‘lsa, bemalol yozing'],
+      ru: ['Написать администратору', 'Если есть предложения или вопросы, смело пишите'],
+      en: ['Contact admin', 'Feel free to reach out with suggestions or questions']
+    };
+    function syncLanguage() {
+      const [heading, description] = translations[document.documentElement.lang] || translations.uz;
+      title.textContent = heading;
+      subtitle.textContent = description;
+      link.title = heading;
+      link.setAttribute('aria-label', heading);
+    }
+    syncLanguage();
+    new MutationObserver(syncLanguage).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['lang']
+    });
+    return link;
+  }
+
+  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav, buildAdminContact());
   drawer.before(rail);
 
   // Mobile slide-over drawer navigation (includes Super-kontrakt and Tez orada items)
@@ -189,6 +226,8 @@
       drawerMenu.append(buildNavItem(item, drawer));
     }
   }
+
+  drawer.querySelector('.section-drawer-inner').append(buildAdminContact());
 
   // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Kredit-modul, Stipendiya, Super-kontrakt, Menyu)
   const mobileBar = document.createElement('nav');
