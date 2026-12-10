@@ -121,3 +121,10 @@
 .bank-ad-card p {margin:0;font-size:13px;color:var(--quiet)}
 .bank-ad-card a {margin-top:.25rem;justify-self:start;min-height:36px;padding:6px 11px;font-size:13px}
 
+
+.primary-group-search {padding:clamp(10px,2vw,18px);margin-bottom:18px;border:1px solid var(--line);border-inline-start:3px solid var(--focus);border-radius:16px;background:var(--glass)}
+.primary-group-search > .label {font-weight:750}
+.primary-group-search #group {min-height:46px;background:var(--surface)}
+.primary-group-search .feature-home {margin:0}
+.primary-group-search .my-group-bar {box-shadow:none;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0 0;gap:6px}
+.primary-group-search .my-group-picker select {width:100%;min-width:0}

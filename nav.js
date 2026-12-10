@@ -18,6 +18,14 @@
   ];
   const drawer=document.getElementById('sectionDrawer');
   const menuButton=document.getElementById('sectionMenuButton');
+  const rail=document.createElement('aside');
+  rail.className='navigation-rail';
+  const railMenu=document.createElement('nav');
+  railMenu.setAttribute('aria-label','Bo‘limlar');
+  railMenu.dataset.sectionMenu='';
+  rail.append(railMenu);
+  drawer.before(rail);
+  const icons=['⌂','⌖','▥','▤','×','÷','◷','%'];
   let currentHash;
 
   for(const container of document.querySelectorAll('[data-section-menu]')){
@@ -33,6 +41,18 @@
         const badge=document.createElement('small');
         badge.textContent='Tez orada';
         node.append(badge);
+      }
+      if(container===railMenu && item.status==='active'){
+        const glyph=document.createElement('span');
+        glyph.className='rail-icon';
+        glyph.setAttribute('aria-hidden','true');
+        glyph.textContent=icons[MENU_ITEMS.indexOf(item)];
+        const label=document.createElement('span');
+        label.className='rail-label';
+        label.textContent=item.label;
+        node.replaceChildren(glyph,label);
+        node.title=item.label;
+        node.setAttribute('aria-label',item.label);
       }
       container.append(node);
     }
@@ -63,5 +83,13 @@
   drawer.addEventListener('click',event=>{if(event.target===drawer)drawer.close();});
   window.addEventListener('hashchange',()=>updateRoute(true));
   window.addEventListener('popstate',()=>updateRoute(true));
+  const group=document.getElementById('group');
+  const search=document.createElement('div');
+  search.className='primary-group-search';
+  const label=group.labels[0];
+  label.before(search);
+  for(const element of [label,group,...['groupHint','groupSuggestions','groupStatus','lastSelection'].map(id=>document.getElementById(id))]){
+    search.append(element);
+  }
   updateRoute();
 })();
