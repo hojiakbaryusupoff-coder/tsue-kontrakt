@@ -18,6 +18,23 @@
       (!firstYear||(row.course===1&&row.degree==='Bakalavriat'))&&
       (!opts.filter||opts.filter(row))
     );
+    const quick=document.createElement('select');
+    const quickLabel=document.createElement('label');
+    quickLabel.append('Guruh bo‘yicha hisoblash',quick);
+    const byGroup=eligible.filter(row=>row.groupId);
+    if(byGroup.length){
+      filters.append(quickLabel);
+      quick.add(new Option('Guruhni tanlang',''));
+      for(const row of byGroup.sort((a,b)=>a.code.localeCompare(b.code,'uz',{numeric:true}))){
+        quick.add(new Option([row.code,row.faculty,row.course+'-kurs',money(row.fee)].join(' · '),row.id));
+      }
+    }
+    quick.addEventListener('change',()=>{
+      if(!quick.value){refresh(0);return;}
+      const record=byGroup.find(row=>String(row.id)===quick.value);
+      for(const select of selects)select.parentElement.hidden=true;
+      onSelect({id:record.id,row:app.data[record.id]});
+    });
     const selects=columns.map(([key,title],index)=>{
       const label=document.createElement('label'), select=document.createElement('select');
       label.append(title,select);filters.append(label);
@@ -25,6 +42,7 @@
       return select;
     });
     function refresh(start){
+      for(const select of selects)select.parentElement.hidden=false;
       let candidates=eligible;
       columns.forEach(([key],index)=>{
         const select=selects[index];

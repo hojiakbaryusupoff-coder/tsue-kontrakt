@@ -65,7 +65,7 @@
         container.append(card);
         return;
       }
-      card.append(el('p','Yillik bazaviy kontrakt'),el('strong',money(row.fee),'wizard-total'));
+      card.append(el('p',row.groupId?'Guruh bo‘yicha billing reja summasi':'Yillik bazaviy kontrakt'),el('strong',money(row.fee),'wizard-total'));
       const schedule=el('ol',undefined,'timeline');
       for(const installment of computeSchedule(row.fee)){
         const item=el('li');

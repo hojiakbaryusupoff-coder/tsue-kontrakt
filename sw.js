@@ -1,5 +1,5 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + '2026-12-10-joint-q4';
+const cacheName = cachePrefix + '2026-12-10-group-billing';
 const paths = ['./index.html','./winter.js','./nav.js','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js',
   './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];

@@ -146,7 +146,7 @@
   }
 
   function mount(root,{data,openInCalculator}){
-    const entries=data.map((row,id)=>({...row,id})).filter(row=>Number.isFinite(row.fee));
+    const entries=data.map((row,id)=>({...row,id})).filter(row=>!row.groupId&&Number.isFinite(row.fee));
     const controls=el('div',undefined,'stats-controls'), results=el('div',undefined,'stats-results');
     const status=el('p',undefined,'meta');
     status.setAttribute('role','status');

@@ -454,14 +454,22 @@ function tariffKey(row) {
 async function bootCalculator() {
 const [publishedRates,groups]=await Promise.all([readJson('./tariflar.json'),readJson('./guruhlar.json')]);
 let rateTable=publishedRates;
-const data=rateTable.tariffs;
+const data=[...rateTable.tariffs];
 if(!Array.isArray(data)||!data.length||!Array.isArray(rateTable.installments)||!rateTable.installments.length) {
   throw new Error('Missing tariffs or payment schedule');
 }
 const rateIndex=new Map(data.map((row,index)=>[tariffKey(row),index]));
-for(const group of Object.values(groups)) {
+for(const [groupId,group] of Object.entries(groups)) {
   for(const profile of group.profiles||[]) {
     profile.tariffIds=profile.tariffKeys.map(key=>rateIndex.get(JSON.stringify(key))).filter(Number.isInteger);
+    if(!profile.tariffIds.length){
+      for(const fee of profile.billingFees||[]){
+        const id=data.length;
+        data.push({groupId,code:group.code,name:profile.major||group.code,course:profile.course,
+          form:profile.form,degree:profile.degree,fee});
+        profile.tariffIds.push(id);
+      }
+    }
   }
 }
 const analyticsSite=document.querySelector('meta[name="goatcounter-site"]')?.content.trim();
@@ -514,7 +522,7 @@ function matching() {
   const degree = $('degree').value;
   const form = $('form').value;
   return data.map((row, i) => ({...row, i})).filter(row =>
-    (!allowed || allowed.has(row.i)) &&
+    (allowed ? allowed.has(row.i) : !row.groupId) &&
     (allowed || query || showAllMajors || !builtInSuggestion || builtInSuggestion.test(row.name)) &&
     (!query || fuzzyWords(query,row.name+' '+academic(row.name)+' '+row.code)) &&
     (!degree || row.degree === degree) &&
@@ -617,6 +625,7 @@ function emitSelection() {
   });
 }
 function openInCalculator({id,group='',details=false}={}) {
+  group=group||data[id]?.groupId||'';
   if(group && groups[group]) {
     if(group!==groupKey) selectGroup(group);
   } else if(groupKey) {
@@ -677,7 +686,7 @@ function renderDetail() {
   if(!eligibleEstimate||discountedSelection!==selectionKey) discountedSelection='';
   const discountActive=Boolean(discountedSelection);
   const base=discountActive?row.fee-finalQuarterSaving(row.fee):row.fee;
-  const sources=candidates.map(item=>item.page!=null&&item.row!=null?`${t('page')} ${item.page}, ${t('row')} ${item.row}`:t('billingSource'));
+  const sources=candidates.map(item=>item.groupId?'Guruh bo‘yicha billing reja summasi':item.page!=null&&item.row!=null?`${t('page')} ${item.page}, ${t('row')} ${item.row}`:t('billingSource'));
 
   $('detail').innerHTML=`
     <h2>${esc(academic(major))}</h2>
