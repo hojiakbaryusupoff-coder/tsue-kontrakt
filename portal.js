@@ -18,8 +18,8 @@
     const initialRow = (current?.row && !current.row.groupId) ? { ...current.row, id: current.id } : entries[0];
 
     const STIPEND_PRESETS = [
-      { key: 'base', label: 'Bazaviy stipendiya (569 670 so‘m/oy)', monthly: 569670 },
-      { key: 'excellent', label: 'A’lo stipendiya (+20% — 683 604 so‘m/oy)', monthly: 683604 },
+      { key: 'base', label: 'Bazaviy stipendiya (609 584 so‘m/oy)', monthly: 609584 },
+      { key: 'excellent', label: 'A’lo stipendiya (+20% — 731 501 so‘m/oy)', monthly: 731501 },
       { key: 'custom', label: 'Boshqa miqdor (qo‘lda)', monthly: null }
     ];
 
@@ -67,7 +67,7 @@
           </label>
           <label class="portal-field">
             <span>Oylik stipendiya (so‘m)</span>
-            <input type="number" min="0" max="10000000" step="1000" inputmode="numeric" value="569670" data-stipend-monthly>
+            <input type="number" min="0" max="10000000" step="1" inputmode="numeric" value="609584" data-stipend-monthly>
           </label>
         </div>
 

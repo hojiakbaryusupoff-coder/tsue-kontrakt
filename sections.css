@@ -281,28 +281,181 @@
   font-variant-numeric: tabular-nums;
 }
 
+.payment-apps-shell {
+  display: grid;
+  gap: 10px;
+}
+
+.payment-apps-shell h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .payment-apps-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 0;
 }
 
 .payment-app {
-  min-height: 78px;
+  min-height: 58px;
   display: flex;
-  gap: 10px;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 16px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 700;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
-.payment-app img {
-  width: 56px;
+.payment-app:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.payment-app-click {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(0, 115, 255, 0.08));
+  border: 1px solid rgba(0, 115, 255, 0.26);
+}
+
+.payment-app-click:hover {
+  transform: translateY(-2px);
+  border-color: #0073FF;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(0, 115, 255, 0.14));
+  box-shadow: 0 10px 24px rgba(0, 115, 255, 0.14);
+}
+
+.payment-app-payme {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(0, 184, 184, 0.09));
+  border: 1px solid rgba(0, 184, 184, 0.3);
+}
+
+.payment-app-payme:hover {
+  transform: translateY(-2px);
+  border-color: #00B8B8;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(0, 184, 184, 0.15));
+  box-shadow: 0 10px 24px rgba(0, 184, 184, 0.15);
+}
+
+[data-theme="dark"] .payment-app-click {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(0, 115, 255, 0.16));
+  border-color: rgba(56, 152, 255, 0.38);
+}
+
+[data-theme="dark"] .payment-app-click:hover {
+  border-color: #3898FF;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(0, 115, 255, 0.24));
+}
+
+[data-theme="dark"] .payment-app-payme {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(0, 184, 184, 0.16));
+  border-color: rgba(45, 212, 191, 0.36);
+}
+
+[data-theme="dark"] .payment-app-payme:hover {
+  border-color: #00B8B8;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(0, 184, 184, 0.24));
+}
+
+.payment-app-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.payment-app-badge {
+  width: 48px;
   height: 36px;
-  object-fit: contain;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
   background: #ffffff;
-  border-radius: 7px;
-  padding: 3px;
+  padding: 4px 6px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.payment-app-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.payment-app-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.payment-app-text strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.payment-app-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+
+.payment-app-click .payment-app-sub {
+  color: #0073FF;
+}
+
+.payment-app-payme .payment-app-sub {
+  color: #0F766E;
+}
+
+[data-theme="dark"] .payment-app-click .payment-app-sub {
+  color: #60A5FA;
+}
+
+[data-theme="dark"] .payment-app-payme .payment-app-sub {
+  color: #5EEAD4;
+}
+
+.payment-app-arrow {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.65;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+}
+
+.payment-app:hover .payment-app-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+.payment-app-click:hover .payment-app-arrow {
+  color: #0073FF;
+}
+
+.payment-app-payme:hover .payment-app-arrow {
+  color: #00B8B8;
+}
+
+@media (max-width: 560px) {
+  .payment-apps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .receipt-list {

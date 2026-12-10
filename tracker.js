@@ -32,21 +32,35 @@
   }
 
   function renderPaymentApps(root){
-    root.innerHTML='<h3>Tezkor to‘lov ilovalari</h3><div class="payment-apps-grid"></div>';
-    for(const [name,href,asset] of systems){
-      if(!href)continue;
-      const link=document.createElement('a');
-      const image=document.createElement('img');
-      image.src='./assets/payments/'+asset;
-      image.alt='';
-      image.loading='lazy';
-      link.href=href;
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      link.className='bento-card payment-app';
-      link.append(image,name);
-      root.lastElementChild.append(link);
-    }
+    if(!root)return;
+    const arrowSvg='<svg class="payment-app-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+    root.innerHTML=`
+      <div class="payment-apps-shell">
+        <h3>Tezkor to‘lov ilovalari</h3>
+        <div class="payment-apps-grid">
+          <a class="bento-card payment-app payment-app-click" href="https://my.click.uz/" target="_blank" rel="noopener noreferrer">
+            <span class="payment-app-left">
+              <span class="payment-app-badge"><img src="./assets/payments/click.png" alt="Click" loading="lazy"></span>
+              <span class="payment-app-text">
+                <strong>Click orqali to‘lash</strong>
+                <span class="payment-app-sub">my.click.uz</span>
+              </span>
+            </span>
+            ${arrowSvg}
+          </a>
+          <a class="bento-card payment-app payment-app-payme" href="https://payme.uz/" target="_blank" rel="noopener noreferrer">
+            <span class="payment-app-left">
+              <span class="payment-app-badge"><img src="./assets/payments/payme.png" alt="Payme" loading="lazy"></span>
+              <span class="payment-app-text">
+                <strong>Payme orqali to‘lash</strong>
+                <span class="payment-app-sub">payme.uz</span>
+              </span>
+            </span>
+            ${arrowSvg}
+          </a>
+        </div>
+      </div>
+    `;
   }
 
   async function compressReceiptImage(file){

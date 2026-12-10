@@ -6,7 +6,7 @@
   const PRIMARY_ITEMS = [
     { id: 'kalkulyator', label: 'To‘lov-kontrakt', mobileLabel: 'Kontrakt', hash: '#kalkulyator', status: 'active' },
     { id: 'super-kontrakt', label: 'Super-kontrakt', mobileLabel: 'Super-kontrakt', hash: '#super-kontrakt', status: 'active' },
-    { id: 'stipendiya-taqqoslash', label: 'Stipendiya', title: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', hash: '#stipendiya-taqqoslash', status: 'active' },
+    { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', hash: '#stipendiya-taqqoslash', status: 'active' },
     { id: 'narxlar-jadvali', label: 'Kontrakt narxlari jadvali', mobileLabel: 'Narxlar', hash: '#narxlar-jadvali', status: 'active' }
   ];
 
@@ -56,8 +56,8 @@
     const node = document.createElement('a');
     node.className = 'section-menu-item';
     node.href = item.hash;
-    node.title = item.badge ? `${item.title || item.label} (${item.badge})` : (item.title || item.label);
-    node.setAttribute('aria-label', item.badge ? `${item.title || item.label} — ${item.badge}` : (item.title || item.label));
+    node.title = item.badge ? `${item.label} (${item.badge})` : item.label;
+    node.setAttribute('aria-label', item.badge ? `${item.label} — ${item.badge}` : item.label);
     node.addEventListener('click', () => {
       if (drawer && drawer.open) drawer.close();
     });
@@ -76,17 +76,38 @@
 
   const drawer = document.getElementById('sectionDrawer');
   const menuButton = document.getElementById('sectionMenuButton');
+  const headerPageTitle = document.getElementById('headerPageTitle');
+  const headerThemeBtn = document.getElementById('headerThemeBtn');
+  const headerLogoSrc = document.querySelector('.site-header .university-mark')?.src || '';
 
-  // Desktop left sidebar rail (collapsible)
+  // Full-height desktop left sidebar rail (top-0, 100dvh) with TSUE brand & collapse button
   const rail = document.createElement('aside');
   rail.className = 'navigation-rail';
   rail.setAttribute('aria-label', 'Asosiy bo‘limlar');
 
-  const railTop = document.createElement('div');
-  railTop.className = 'rail-top-row';
-  const railHead = document.createElement('span');
-  railHead.className = 'rail-section-title';
-  railHead.textContent = 'Asosiy bo‘limlar';
+  const railBrandHeader = document.createElement('div');
+  railBrandHeader.className = 'rail-brand-header';
+
+  const railBrandLink = document.createElement('a');
+  railBrandLink.className = 'rail-brand-link';
+  railBrandLink.href = '#kalkulyator';
+  railBrandLink.setAttribute('aria-label', 'Toshkent davlat iqtisodiyot universiteti — Bosh sahifa');
+
+  if (headerLogoSrc) {
+    const logoImg = document.createElement('img');
+    logoImg.className = 'university-mark rail-brand-mark';
+    logoImg.src = headerLogoSrc;
+    logoImg.width = 36;
+    logoImg.height = 36;
+    logoImg.alt = 'TDIU logotipi';
+    railBrandLink.append(logoImg);
+  }
+
+  const railBrandText = document.createElement('span');
+  railBrandText.className = 'rail-brand-title';
+  railBrandText.dataset.i18n = 'university';
+  railBrandText.textContent = 'Toshkent davlat iqtisodiyot universiteti';
+  railBrandLink.append(railBrandText);
 
   const collapseBtn = document.createElement('button');
   collapseBtn.type = 'button';
@@ -113,11 +134,15 @@
     setRailCollapsed(document.body.dataset.rail !== 'collapsed');
   });
 
-  railTop.append(railHead, collapseBtn);
+  railBrandHeader.append(railBrandLink, collapseBtn);
+
+  const primaryTitle = document.createElement('div');
+  primaryTitle.className = 'rail-section-title';
+  primaryTitle.textContent = 'Asosiy bo‘limlar';
 
   const primaryNav = document.createElement('nav');
   primaryNav.className = 'rail-group';
-  primaryNav.setAttribute('aria-label', 'Portal bo‘limlari');
+  primaryNav.setAttribute('aria-label', 'Asosiy bo‘limlar');
   primaryNav.dataset.sectionMenu = '';
   for (const item of PRIMARY_ITEMS) primaryNav.append(buildNavItem(item, drawer));
 
@@ -131,7 +156,7 @@
   secondaryNav.dataset.sectionMenu = '';
   for (const item of SECONDARY_ITEMS) secondaryNav.append(buildNavItem(item, drawer));
 
-  rail.append(railTop, primaryNav, secondaryTitle, secondaryNav);
+  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav);
   drawer.before(rail);
 
   // Mobile slide-over drawer navigation (grouped primary + secondary)
@@ -162,7 +187,7 @@
     const link = document.createElement('a');
     link.className = 'section-menu-item mobile-nav-item';
     link.href = item.hash;
-    link.setAttribute('aria-label', item.title || item.label);
+    link.setAttribute('aria-label', item.label);
     const label = document.createElement('span');
     label.className = 'mobile-nav-label';
     label.textContent = item.mobileLabel;
@@ -181,17 +206,39 @@
   mobileBar.append(moreBtn);
   document.body.append(mobileBar);
 
-  function syncDrawerQuickActions() {
+  function syncThemeControls() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    if (headerThemeBtn) {
+      headerThemeBtn.textContent = isDark ? '☀' : '☾';
+      headerThemeBtn.setAttribute('aria-label', isDark ? 'Yorug‘ rejim' : 'Qorong‘i rejim');
+      headerThemeBtn.title = isDark ? 'Yorug‘ rejim' : 'Qorong‘i rejim';
+      headerThemeBtn.setAttribute('aria-pressed', String(isDark));
+    }
     const themeBtn = drawer.querySelector('[data-drawer-theme]');
-    const winterBtn = drawer.querySelector('[data-drawer-winter]');
-    const realWinter = document.getElementById('winterToggle');
     if (themeBtn) {
-      const isDark = document.documentElement.dataset.theme === 'dark';
       themeBtn.textContent = isDark ? '☀ Yorug‘ rejim' : '☾ Qorong‘i rejim';
     }
+  }
+
+  function syncDrawerQuickActions() {
+    syncThemeControls();
+    const winterBtn = drawer.querySelector('[data-drawer-winter]');
+    const realWinter = document.getElementById('winterToggle');
     if (winterBtn && realWinter) {
       winterBtn.setAttribute('aria-pressed', realWinter.getAttribute('aria-pressed') || 'false');
     }
+  }
+
+  if (headerThemeBtn) {
+    headerThemeBtn.addEventListener('click', () => {
+      document.getElementById('theme')?.click();
+      syncThemeControls();
+    });
+    new MutationObserver(syncThemeControls).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+    syncThemeControls();
   }
 
   function openDrawer() {
@@ -217,7 +264,11 @@
   let currentHash;
   function updateRoute(announce = false) {
     const matched = ALL_ITEMS.find(item => item.status === 'active' && item.hash === location.hash);
-    const hash = matched ? matched.hash : PRIMARY_ITEMS[0].hash;
+    const activeItem = matched || PRIMARY_ITEMS[0];
+    const hash = activeItem.hash;
+    if (headerPageTitle) {
+      headerPageTitle.textContent = activeItem.label;
+    }
     if (hash === currentHash) return;
     currentHash = hash;
     document.body.dataset.section = hash.slice(1);
