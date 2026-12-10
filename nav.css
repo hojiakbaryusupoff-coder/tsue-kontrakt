@@ -1260,3 +1260,23 @@ body:not([data-section="kalkulyator"]) .mobile-summary {
     padding-inline-start: 0 !important;
   }
 }
+
+.section-pill-nav {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin:0 0 16px; padding:8px; border-radius:18px;
+  border:1px solid var(--line); background:var(--glass);
+  backdrop-filter:blur(20px) saturate(160%);
+}
+.section-pill-nav[hidden] {display:none!important}
+.section-pill-nav a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+  padding:8px 14px; border-radius:999px; color:var(--ink);
+  font-size:13px; font-weight:600; text-decoration:none; text-align:center;
+}
+.section-pill-nav a:hover {background:var(--tab)}
+.section-pill-nav a[aria-current="page"] {background:var(--blue-primary,#2563eb);color:white}
+@media(max-width:600px){
+  .section-pill-nav {gap:5px;padding:6px}
+  .section-pill-nav a {flex:1 1 auto;padding:7px 10px;font-size:12px}
+}
+@media print {.section-pill-nav{display:none!important}}

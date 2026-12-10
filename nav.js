@@ -4,24 +4,36 @@
   const RAIL_STORAGE_KEY = 'tsue-rail-collapsed';
 
   const PRIMARY_ITEMS = [
-    { id: 'kalkulyator', label: 'To‘lov-kontrakt', mobileLabel: 'Kontrakt', mobileBar: true, hash: '#kalkulyator', status: 'active' },
-    { id: 'gpa-retake', label: 'Kredit-modul (GPA va Retake)', mobileLabel: 'Kredit-modul', mobileBar: true, hash: '#gpa-retake', status: 'active' },
-    { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', mobileBar: true, hash: '#stipendiya-taqqoslash', status: 'active' },
-    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileBar: false, hash: '#super-kontrakt', status: 'active' },
-    { id: 'narxlar-jadvali', label: 'Kontrakt narxlari jadvali', mobileLabel: 'Narxlar', mobileBar: true, hash: '#narxlar-jadvali', status: 'active' }
+    { id: 'kalkulyator', label: 'To‘lov-kontrakt', mobileLabel: 'Kontrakt', mobileBar: true, hash: '#kalkulyator', tabs: [
+      { hash: '#kalkulyator', label: 'Tezkor hisob' },
+      { hash: '#bosqichma-bosqich', label: 'Bosqichma-bosqich tanlash' },
+      { hash: '#tolov-kuzatuvchisi', label: 'To‘lov kuzatuvchisi' }
+    ] },
+    { id: 'kredit-modul', label: 'Kredit-modul', mobileLabel: 'Kredit-modul', mobileBar: true, hash: '#kredit-modul-asosiy', tabs: [
+      { hash: '#kredit-modul-asosiy', label: 'Kredit-modul' },
+      { hash: '#gpa-retake', label: 'GPA va Retake' },
+      { hash: '#kredit-modul', label: 'Retake tezkor hisobi' }
+    ] },
+    { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', mobileBar: true, hash: '#stipendiya-taqqoslash' },
+    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileLabel: 'Super-kontrakt', mobileBar: true, hash: '#super-kontrakt' },
+    { id: 'narxlar-jadvali', label: 'Ma’lumotlar va Imtiyozlar', hash: '#narxlar-jadvali', tabs: [
+      { hash: '#narxlar-jadvali', label: 'Narxlar jadvali' },
+      { hash: '#soliq-imtiyozi', label: '12% soliq imtiyozi' },
+      { hash: '#talim-krediti', label: 'Ta’lim krediti' },
+      { hash: '#statistika', label: 'Statistika' }
+    ] }
   ];
 
   const SECONDARY_ITEMS = [
-    { id: 'tolov-kuzatuvchisi', label: 'To‘lov kuzatuvchisi', hash: '#tolov-kuzatuvchisi', status: 'active' },
-    { id: 'talim-krediti', label: 'Ta’lim krediti', hash: '#talim-krediti', status: 'active' },
-    { id: 'soliq-imtiyozi', label: '12% soliq imtiyozi', hash: '#soliq-imtiyozi', status: 'active' },
-    { id: 'statistika', label: 'Statistika', hash: '#statistika', status: 'active' },
-    { id: 'bosqichma-bosqich', label: 'Bosqichma-bosqich tanlash', hash: '#bosqichma-bosqich', status: 'active' },
-    { id: 'kredit-modul', label: 'Retake tezkor hisobi', hash: '#kredit-modul', status: 'active' },
-    { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada', status: 'active' }
+    { id: 'fanlar-va-kreditlar', label: 'Fanlar va kreditlar bazasi', hash: '#fanlar-va-kreditlar', badge: 'Tez orada' },
+    { id: 'dars-jadvali', label: 'Dars jadvali', hash: '#dars-jadvali', badge: 'Tez orada' },
+    { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada' }
   ];
 
   const ALL_ITEMS = [...PRIMARY_ITEMS, ...SECONDARY_ITEMS];
+  const ROUTES = ALL_ITEMS.flatMap(item =>
+    (item.tabs || [{ hash: item.hash, label: item.label }]).map(tab => ({ ...tab, parent: item }))
+  );
 
   const icons = {
     'kalkulyator': 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20 M6 15h4',
@@ -35,6 +47,8 @@
     'statistika': 'M3 3v18h18 M7 17v-5 M12 17V7 M17 17v-8',
     'bosqichma-bosqich': 'M2 8l10-5 10 5-10 5z M6 11v5q6 5 12 0v-5 M22 8v8',
     'kredit-modul': 'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10',
+    'fanlar-va-kreditlar': 'M4 3h7a3 3 0 0 1 3 3v15a4 4 0 0 0-4-2H4z M14 6a3 3 0 0 1 3-3h5v16h-5a4 4 0 0 0-3 2',
+    'dars-jadvali': 'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 14h3 M14 14h2 M8 17h3',
     'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
   };
 
@@ -146,11 +160,11 @@
 
   const secondaryTitle = document.createElement('div');
   secondaryTitle.className = 'rail-section-title rail-section-secondary';
-  secondaryTitle.textContent = 'Qo‘shimcha bo‘limlar';
+  secondaryTitle.textContent = 'Rejadagi bo‘limlar';
 
   const secondaryNav = document.createElement('nav');
   secondaryNav.className = 'rail-group';
-  secondaryNav.setAttribute('aria-label', 'Qo‘shimcha bo‘limlar');
+  secondaryNav.setAttribute('aria-label', 'Rejadagi bo‘limlar');
   secondaryNav.dataset.sectionMenu = '';
   for (const item of SECONDARY_ITEMS) secondaryNav.append(buildNavItem(item, drawer));
 
@@ -169,14 +183,14 @@
     }
     const sTitle = document.createElement('span');
     sTitle.className = 'drawer-sub-label drawer-sub-spaced';
-    sTitle.textContent = 'Qo‘shimcha bo‘limlar';
+    sTitle.textContent = 'Rejadagi bo‘limlar';
     drawerMenu.append(sTitle);
     for (const item of SECONDARY_ITEMS) {
       drawerMenu.append(buildNavItem(item, drawer));
     }
   }
 
-  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Kredit-modul, Stipendiya, Narxlar, Menyu)
+  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Kredit-modul, Stipendiya, Super-kontrakt, Menyu)
   const mobileBar = document.createElement('nav');
   mobileBar.className = 'mobile-bottom-nav';
   mobileBar.setAttribute('aria-label', 'Mobil navigatsiya');
@@ -792,23 +806,36 @@
     syncDrawerQuickActions();
   });
 
+  const pillNav = document.createElement('nav');
+  pillNav.className = 'section-pill-nav';
+  pillNav.setAttribute('aria-label', 'Ichki bo‘limlar');
+  pillNav.hidden = true;
+  document.querySelector('main').prepend(pillNav);
+
   let currentHash;
   function updateRoute(announce = false) {
-    const matched = ALL_ITEMS.find(item => item.status === 'active' && item.hash === location.hash);
-    const activeItem = matched || PRIMARY_ITEMS[0];
+    const activeItem = ROUTES.find(item => item.hash === location.hash) || ROUTES[0];
     const hash = activeItem.hash;
-    if (headerPageTitle) {
-      headerPageTitle.textContent = activeItem.label;
-    }
-    if (hash === currentHash) return;
+    const parent = activeItem.parent;
+    if (headerPageTitle) headerPageTitle.textContent = parent.label;
+    if (hash === currentHash && location.hash !== '#paymentDetails') return;
     currentHash = hash;
     document.body.dataset.section = hash.slice(1);
     for (const view of document.querySelectorAll('[data-section-view]')) {
       view.hidden = view.dataset.sectionView !== hash.slice(1);
     }
     for (const link of document.querySelectorAll('[data-section-menu] a')) {
-      if (link.getAttribute('href') === hash) link.setAttribute('aria-current', 'page');
+      if (link.getAttribute('href') === parent.hash) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
+    }
+    pillNav.replaceChildren();
+    pillNav.hidden = !parent.tabs;
+    for (const tab of parent.tabs || []) {
+      const link = document.createElement('a');
+      link.href = tab.hash;
+      link.textContent = tab.label;
+      if (tab.hash === hash) link.setAttribute('aria-current', 'page');
+      pillNav.append(link);
     }
     if (location.hash === '#paymentDetails') {
       requestAnimationFrame(() => document.getElementById('paymentDetails')?.scrollIntoView());

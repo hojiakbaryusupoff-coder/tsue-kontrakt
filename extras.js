@@ -392,13 +392,13 @@
     academicFilters(root, app, true, value => { selected = value; render(); });
   }
 
-  function retake(root, app) {
+  function retake(root, app, unitOnly = false) {
     root.innerHTML = `
       <p class="meta">Bir kredit narxi stipendiyasiz yillik kontraktni yillik kreditlar soniga bo‘lish orqali hisoblanadi.</p>
       <div class="feature-fields" data-filters></div><div class="feature-fields">
         <label>Yillik kreditlar <input type="number" min="1" max="180" step="1" value="60"></label>
-        <label>Har bir fan krediti <input type="number" min="0.5" max="180" step="0.5" value="6"></label>
-        <label>Qarzdor fanlar soni <input type="number" min="1" max="100" step="1" value="1"></label>
+        ${unitOnly ? '' : `<label>Har bir fan krediti <input type="number" min="0.5" max="180" step="0.5" value="6"></label>
+        <label>Qarzdor fanlar soni <input type="number" min="1" max="100" step="1" value="1"></label>`}
       </div>
       <p class="feature-output" aria-live="polite"></p>
       <button type="button" class="action secondary" data-open-calc>Asosiy kalkulyatorda ochish</button>
@@ -415,7 +415,7 @@
       }
       const [annual, credits, subjects] = fields.map(input => Number(input.value));
       const unit = rate.row.fee / annual;
-      output.textContent = '1 kredit · ' + money(unit) + ' | Qayta o‘qish jami · ' + money(unit * credits * subjects);
+      output.textContent = '1 kredit · ' + money(unit) + (unitOnly ? '' : ' | Qayta o‘qish jami · ' + money(unit * credits * subjects));
     }
     fields.forEach(input => input.addEventListener('input', render));
     button.addEventListener('click', () => rate && app.openInCalculator({ id: rate.id }));
@@ -512,7 +512,7 @@
   }
 
   window.addEventListener('tsue:ready', event => {
-    for (const [id, render] of [['superRoot', superContract], ['retakeRoot', retake], ['loanRoot', loan], ['taxRoot', tax]]) {
+    for (const [id, render] of [['superRoot', superContract], ['retakeRoot', retake], ['creditModuleRoot', (root, app) => retake(root, app, true)], ['loanRoot', loan], ['taxRoot', tax]]) {
       render(document.getElementById(id), event.detail);
     }
   });

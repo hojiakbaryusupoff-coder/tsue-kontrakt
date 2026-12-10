@@ -354,7 +354,7 @@
           <span class="coming-soon-sub">Ishlab chiqish jarayonida</span>
         </div>
         <h3>Tez orada ishga tushadi: 3 ta kampus va 20 ga yaqin bino xaritasi</h3>
-        <p class="meta">TDIU o‘quv korpuslari, dekanatlar, kutubxona va yaqin metro bekatlari bo‘yicha interaktiv navigator tayyorlanmoqda.</p>
+        <p class="meta">3 ta kampus va 20 ga yaqin bino bo‘yicha interaktiv sxema, dekanat va buxgalteriya manzillari.</p>
         <div class="coming-soon-grid">
           <div class="coming-soon-item">
             <strong>3 ta asosiy kampus</strong>
