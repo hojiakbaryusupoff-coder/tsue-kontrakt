@@ -585,10 +585,14 @@ function animatePayments(values, animate) {
   requestAnimationFrame(tick);
 }
 // Share the same rounding and cumulative deadlines with the guided selector.
-function paymentSchedule(total) {
+function finalQuarterSaving(fee) {
+  const finalQuarter=fee-Math.round(fee*perc[perc.length-2]/100);
+  return Math.round(finalQuarter*.30);
+}
+function paymentSchedule(total,saving=0) {
   let previous=0;
   return perc.map((percent,index)=>{
-    const cumulative=Math.round(total*percent/100);
+    const cumulative=Math.round(total*percent/100)-(index===perc.length-1?saving:0);
     const installment={percent,due:dates[index],total:cumulative,amount:cumulative-previous};
     previous=cumulative;
     return installment;
@@ -599,7 +603,7 @@ function getSelected() {
   const id=selected>=0?selected:commonIds[0];
   const row=data[id]||null;
   const group=groups[groupKey]?.code||'';
-  const base=row?(discountedSelection?Math.round(row.fee*.7):row.fee):null;
+  const base=row?(discountedSelection?row.fee-finalQuarterSaving(row.fee):row.fee):null;
   return {id:id??null,row,group,groupKey,total:base===null?null:base+stipendValue};
 }
 function emitSelection() {
@@ -672,7 +676,7 @@ function renderDetail() {
   }
   if(!eligibleEstimate||discountedSelection!==selectionKey) discountedSelection='';
   const discountActive=Boolean(discountedSelection);
-  const base=discountActive?Math.round(row.fee*.7):row.fee;
+  const base=discountActive?row.fee-finalQuarterSaving(row.fee):row.fee;
   const sources=candidates.map(item=>item.page!=null&&item.row!=null?`${t('page')} ${item.page}, ${t('row')} ${item.row}`:t('billingSource'));
 
   $('detail').innerHTML=`
@@ -754,7 +758,9 @@ function renderDetail() {
     <p class="meta">${t('pdf')} · ${esc(sources.join('; '))}</p>`;
 
   const total=()=>base+stipendValue;
-  const together=pct=>Math.round(total()*pct/100);
+  const saving=row.fee-base;
+  const schedule=()=>paymentSchedule(row.fee+stipendValue,saving);
+  const together=pct=>schedule().find(entry=>entry.percent===pct)?.total??0;
   const reached=dates.filter(date=>date<=asof).length;
   const nextIndex=dates.findIndex(date=>date>asof);
   let milestone=chosenMilestone??(nextIndex<0?dates.length-1:nextIndex);
@@ -770,7 +776,7 @@ function renderDetail() {
       annual:total(), paid:paidValue, balance:paidValue==null?null:Math.max(total()-paidValue,0),
       dueNow:paidValue==null?null:Math.max(together(perc[reached-1]||0)-paidValue,0)
     };
-    paymentSchedule(total()).forEach((installment,i)=>{
+    schedule().forEach((installment,i)=>{
       values['target'+i]=installment.total;
       values['stage'+i]=installment.amount;
       values['left'+i]=paidValue==null?null:Math.max(installment.total-paidValue,0);
@@ -788,6 +794,7 @@ function renderDetail() {
       card.classList.toggle('is-next',index===nextIndex);
       card.classList.toggle('is-target',index===milestone);
     }
+    refreshGoogleDates();
     emitSelection();
     const telegram=new URL(shareUrl());
     telegram.searchParams.set('text',summary());
@@ -810,7 +817,9 @@ function renderDetail() {
     renderDetail();
     $('discountToggle').focus({preventScroll:true});
   });
-  for(const entry of paymentSchedule(total())){
+  function refreshGoogleDates(){
+  $('googleDates').replaceChildren();
+  for(const entry of schedule()){
     const start=entry.due.replaceAll('-','');
     const next=new Date(entry.due+'T00:00:00Z');
     if(!Number.isFinite(next.getTime()))continue;
@@ -826,7 +835,8 @@ function renderDetail() {
     link.textContent='Google: '+entry.percent+'% · '+datefmt(entry.due);
     $('googleDates').append(link);
   }
-  $('calendarBtn').addEventListener('click',()=>downloadCalendar({...row,fee:total(),discountActive}));
+  }
+  $('calendarBtn').addEventListener('click',()=>downloadCalendar({...row,fee:row.fee+stipendValue,saving,discountActive}));
   $('copyBtn').addEventListener('click',copyPageLink);
   $('copySummary').addEventListener('click',async()=>{
     try {await navigator.clipboard.writeText(summary()+'\n'+location.href);$('actionStatus').textContent=t('copiedCalculation');}
@@ -1168,7 +1178,7 @@ const messages = {
   discountAnnual:['Chegirma bilan yillik summa','Годовая сумма со скидкой','Annual fee with discount'],
   discountSaving:['Tejaladi','Экономия','Savings'],
   discountEstimateNote:['Taxminiy hisob · imtiyoz shartnomada tasdiqlanishi kerak.','Предварительный расчёт · льгота подтверждается в договоре.','Estimate · the discount must be confirmed in the contract.'],
-  discountNote:['Kunduzgi bakalavriat bazaviy kontrakti uchun. Imtiyoz shartnoma rasmiylashtirilganda tasdiqlanadi; qo‘shma dasturlar va tabaqalashtirilgan kontraktlar bundan mustasno.','Для базового договора очного бакалавриата. Право подтверждается при оформлении договора; совместные программы и дифференцированные контракты исключены.','For base tuition in full-time bachelor’s programmes. Eligibility is confirmed when the contract is issued; joint programmes and differentiated contracts are excluded.'],
+  discountNote:['30% chegirma faqat oxirgi chorakning bazaviy to‘loviga qo‘llanadi. Kunduzgi bakalavriat bazaviy kontrakti uchun. Imtiyoz shartnoma rasmiylashtirilganda tasdiqlanadi; qo‘shma dasturlar va tabaqalashtirilgan kontraktlar bundan mustasno.','Скидка 30% применяется только к базовой оплате последней четверти. Для базового договора очного бакалавриата. Право подтверждается при оформлении договора; совместные программы и дифференцированные контракты исключены.','The 30% discount applies only to the final quarter of base tuition. For base tuition in full-time bachelor’s programmes. Eligibility is confirmed when the contract is issued; joint programmes and differentiated contracts are excluded.'],
   dark:['Qorong‘i rejim','Тёмная тема','Dark mode'], light:['Yorug‘ rejim','Светлая тема','Light mode'],
   stepOne:['1. Tarifni tanlang','1. Выберите тариф','1. Choose a tariff'], stepDone:['1. Tarif tanlandi ✓','1. Тариф выбран ✓','1. Tariff selected ✓'],
   stepTwo:['2. To‘lov jadvali','2. График оплаты','2. Payment schedule'],
@@ -1373,8 +1383,7 @@ function icsEscape(value) {
 function calendarText(row) {
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TSUE Tuition Calculator//Payment Schedule//EN','CALSCALE:GREGORIAN'];
-  perc.forEach((pct,i)=>{
-    const installment=Math.round(row.fee*pct/100)-Math.round(row.fee*(perc[i-1]||0)/100);
+  paymentSchedule(row.fee,row.saving).forEach(({percent:pct,amount:installment},i)=>{
     lines.push('BEGIN:VEVENT',`UID:${row.i}-${dates[i]}@tsue-tuition`,`DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${dates[i].replace(/-/g,'')}`,
       `SUMMARY:${icsEscape(t('schedule')+' · '+pct+'%')}`,
