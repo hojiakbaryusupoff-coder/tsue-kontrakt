@@ -42,3 +42,27 @@
   .site-header #sectionMenuButton {display:inline-grid}
   .site-header .header-inner {padding-inline-start:50px}
 }
+
+.navigation-rail,.section-drawer {--menu-bg:#fff;--menu-ink:#182330;--menu-hover:#e8f3fd;--menu-active:#256bd7;font:400 15px/1.4 Inter,system-ui,sans-serif;background:var(--menu-bg);color:var(--menu-ink)}
+[data-theme="dark"] :is(.navigation-rail,.section-drawer){--menu-bg:#192536;--menu-ink:#e9f1fa;--menu-hover:#233b55;--menu-active:#275faf}
+.section-drawer-inner {background:var(--menu-bg)}
+:is(.navigation-rail,.section-drawer) .section-menu-item {border:0;border-radius:10px;padding:11px 10px;gap:10px;background:transparent;color:inherit;justify-content:flex-start;box-shadow:none}
+:is(.navigation-rail,.section-drawer) a:hover {background:var(--menu-hover)}
+:is(.navigation-rail,.section-drawer) a[aria-current]{background:var(--menu-active);color:white;font-weight:600}
+.rail-icon {flex:none;width:19px;height:19px;min-width:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.section-menu-item[aria-disabled] {font-size:13px;opacity:.75}
+.section-menu-item small {margin-inline-start:auto}
+#winterToggle [data-i18n] {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#winterToggle {width:40px;justify-content:center;padding-inline:0}
+@media screen and (max-width:900px){
+  .navigation-rail a.section-menu-item {padding:0;justify-content:center}
+  .section-drawer {position:fixed;inset:0 auto 0 0;overflow:auto}
+  main,[data-section-view],.panel {min-width:0}
+  [data-section-view] :is(select,input,canvas){max-width:100%;min-width:0}
+  .mobile-summary {max-width:calc(100% - var(--rail-width) - 12px);margin-inline-start:calc(var(--rail-width) / 2)}
+}
+@media screen and (max-width:900px){
+  #mobileSummary {left:calc(var(--rail-width) + 6px);right:6px;max-width:none;margin:0;flex-wrap:wrap}
+  .section-drawer .section-menu {grid-template-columns:minmax(0,1fr)}
+  .section-drawer .section-menu-item {min-width:0;overflow-wrap:anywhere}
+}

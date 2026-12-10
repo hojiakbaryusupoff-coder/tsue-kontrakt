@@ -25,7 +25,16 @@
   railMenu.dataset.sectionMenu='';
   rail.append(railMenu);
   drawer.before(rail);
-  const icons=['⌂','⌖','▥','▤','×','÷','◷','%'];
+  const icons={
+    'kalkulyator':'M3 7h18v12H3z M3 11h18 M6 15h4',
+    'kredit-modul':'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10',
+    'tolov-kuzatuvchisi':'M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h6',
+    'talim-krediti':'M2 9l10-6 10 6z M5 11v7 M10 11v7 M15 11v7 M20 11v7 M2 21h20',
+    'super-kontrakt':'M4 3h11l4 4v6 M4 3v18h8 M15 3v5h5 M14 17h8 M18 13v8',
+    'soliq-imtiyozi':'M5 19 19 5 M8 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+    'statistika':'M3 3v18h18 M7 17v-5 M12 17V7 M17 17v-8',
+    'bosqichma-bosqich':'M2 8l10-5 10 5-10 5z M6 11v5q6 5 12 0v-5 M22 8v8'
+  };
   let currentHash;
 
   for(const container of document.querySelectorAll('[data-section-menu]')){
@@ -42,11 +51,15 @@
         badge.textContent='Tez orada';
         node.append(badge);
       }
-      if(container===railMenu && item.status==='active'){
-        const glyph=document.createElement('span');
-        glyph.className='rail-icon';
+      if(icons[item.id]){
+        const ns='http://www.w3.org/2000/svg';
+        const glyph=document.createElementNS(ns,'svg');
+        glyph.setAttribute('class','rail-icon');
+        glyph.setAttribute('viewBox','0 0 24 24');
         glyph.setAttribute('aria-hidden','true');
-        glyph.textContent=icons[MENU_ITEMS.indexOf(item)];
+        const path=document.createElementNS(ns,'path');
+        path.setAttribute('d',icons[item.id]);
+        glyph.append(path);
         const label=document.createElement('span');
         label.className='rail-label';
         label.textContent=item.label;
