@@ -1,0 +1,123 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidMyGroup(groupMap) {
+      return groupMap is map
+        && groupMap.keys().hasOnly(['groupKey', 'groupCode', 'program', 'tariffCode', 'degree', 'form', 'course', 'fee'])
+        && (!('groupKey' in groupMap) || (groupMap.groupKey is string && groupMap.groupKey.size() <= 80))
+        && (!('groupCode' in groupMap) || (groupMap.groupCode is string && groupMap.groupCode.size() <= 60))
+        && (!('program' in groupMap) || (groupMap.program is string && groupMap.program.size() <= 200))
+        && (!('tariffCode' in groupMap) || (groupMap.tariffCode is string && groupMap.tariffCode.size() <= 40))
+        && (!('degree' in groupMap) || (groupMap.degree is string && groupMap.degree.size() <= 40))
+        && (!('form' in groupMap) || (groupMap.form is string && groupMap.form.size() <= 60))
+        && (!('course' in groupMap) || (groupMap.course is int && groupMap.course >= 1 && groupMap.course <= 6))
+        && (!('fee' in groupMap) || (groupMap.fee is number && groupMap.fee >= 0 && groupMap.fee <= 500000000));
+    }
+
+    function isValidSubjectItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'name', 'credits', 'score'])
+        && item.keys().hasOnly(['id', 'name', 'credits', 'score'])
+        && item.id is string && item.id.size() >= 1 && item.id.size() <= 64
+        && item.name is string && item.name.size() <= 120
+        && item.credits is number && item.credits >= 0 && item.credits <= 240
+        && item.score is number && item.score >= 0 && item.score <= 100;
+    }
+
+    function isValidGpaRetake(gpaMap) {
+      return gpaMap is map
+        && gpaMap.keys().hasAll(['creditMode', 'presetKey', 'customCredits', 'contractAmount', 'contractManual', 'passThreshold', 'subjects'])
+        && gpaMap.keys().hasOnly(['creditMode', 'presetKey', 'customCredits', 'contractAmount', 'contractManual', 'passThreshold', 'subjects'])
+        && gpaMap.creditMode in ['preset', 'subjects', 'custom']
+        && gpaMap.presetKey is string && gpaMap.presetKey.size() >= 1 && gpaMap.presetKey.size() <= 40
+        && gpaMap.customCredits is number && gpaMap.customCredits > 0 && gpaMap.customCredits <= 300
+        && gpaMap.contractAmount is number && gpaMap.contractAmount >= 0 && gpaMap.contractAmount <= 500000000
+        && gpaMap.contractManual is bool
+        && gpaMap.passThreshold in [55, 56, 60]
+        && gpaMap.subjects is list
+        && gpaMap.subjects.size() <= 30
+        && (gpaMap.subjects.size() == 0 || isValidSubjectItem(gpaMap.subjects[0]));
+    }
+
+    function isValidReceiptItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'date', 'amount', 'system', 'note'])
+        && item.keys().hasOnly(['id', 'date', 'amount', 'system', 'note'])
+        && item.id is string && item.id.size() >= 1 && item.id.size() <= 64
+        && item.date is string && item.date.size() == 10 && item.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && item.amount is number && item.amount >= 1 && item.amount <= 10000000000
+        && item.system is string && item.system.size() >= 1 && item.system.size() <= 40
+        && item.note is string && item.note.size() <= 180;
+    }
+
+    function isValidPaymentTracker(trackerMap) {
+      return trackerMap is map
+        && trackerMap.keys().hasAll(['academicYear', 'paidAmount', 'receipts'])
+        && trackerMap.keys().hasOnly(['academicYear', 'paidAmount', 'receipts'])
+        && trackerMap.academicYear is string && trackerMap.academicYear.size() >= 4 && trackerMap.academicYear.size() <= 20
+        && trackerMap.paidAmount is number && trackerMap.paidAmount >= 0 && trackerMap.paidAmount <= 10000000000
+        && trackerMap.receipts is list
+        && trackerMap.receipts.size() <= 50
+        && (trackerMap.receipts.size() == 0 || isValidReceiptItem(trackerMap.receipts[0]));
+    }
+
+    function isValidUserSyncDoc(data, userId) {
+      return data.keys().hasAll(['uid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'createdAt', 'updatedAt', 'myGroup', 'gpaRetake', 'paymentTracker'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('myGroup' in data) || isValidMyGroup(data.myGroup))
+        && (!('gpaRetake' in data) || isValidGpaRetake(data.gpaRetake))
+        && (!('paymentTracker' in data) || isValidPaymentTracker(data.paymentTracker));
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow delete: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSyncDoc(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSyncDoc(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['myGroup', 'gpaRetake', 'paymentTracker', 'updatedAt']);
+    }
+  }
+}

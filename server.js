@@ -90,6 +90,11 @@ app.use((req, res, next) => {
     req.path === '/package.json' ||
     req.path === '/package-lock.json' ||
     req.path === '/bun.lock' ||
+    req.path === '/firestore.rules' ||
+    req.path === '/DRAFT_firestore.rules' ||
+    req.path === '/firebase-blueprint.json' ||
+    req.path === '/security_spec.md' ||
+    req.path === '/eslint.config.mjs' ||
     base.startsWith('.env')
   ) {
     return res.status(404).end();

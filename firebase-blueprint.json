@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "UserProfileSync": {
+      "title": "UserProfileSync",
+      "description": "Synced personal calculator state for an authenticated student (selected group/tariff, GPA & Retake simulator settings and subjects, and payment tracker progress).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sync document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync update."
+        },
+        "myGroup": {
+          "type": "object",
+          "description": "Pinned group code, program name, and selected tariff snapshot."
+        },
+        "gpaRetake": {
+          "type": "object",
+          "description": "Saved GPA & Retake settings and up to 30 subject rows."
+        },
+        "paymentTracker": {
+          "type": "object",
+          "description": "Saved payment tracker progress, paid amount, and up to 50 receipt records (no image blobs)."
+        }
+      },
+      "required": ["uid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfileSync"
+      },
+      "description": "Per-user private sync state document owned strictly by request.auth.uid == userId."
+    }
+  }
+}

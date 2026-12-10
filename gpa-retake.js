@@ -196,10 +196,13 @@
     };
   }
 
-  function persistState(state) {
+  function persistState(state, silent = false) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
+    if (!silent) {
+      window.dispatchEvent(new CustomEvent('tsue:gpa-change', { detail: state }));
+    }
   }
 
   function initSimulator(root) {
@@ -635,6 +638,53 @@
 
     window.addEventListener('tsue:ready', event => handleCalculatorSync(event.detail?.getSelected?.()));
     window.addEventListener('tsue:selection', event => handleCalculatorSync(event.detail));
+
+    window.TSUEGpaRetake = {
+      getState() {
+        return {
+          creditMode: state.creditMode,
+          presetKey: state.presetKey,
+          customCredits: Number(state.customCredits) > 0 ? Math.min(300, Number(state.customCredits)) : 60,
+          contractAmount: Math.max(0, Math.min(500000000, Math.round(Number(state.contractAmount) || 0))),
+          contractManual: Boolean(state.contractManual),
+          passThreshold: PASS_THRESHOLDS.includes(Number(state.passThreshold)) ? Number(state.passThreshold) : 60,
+          subjects: (state.subjects || []).slice(0, 30).map(item => ({
+            id: String(item.id || makeId()).slice(0, 64),
+            name: String(item.name || '').slice(0, 120),
+            credits: sanitizeCredits(item.credits),
+            score: clampScore(item.score)
+          }))
+        };
+      },
+      applyState(remote) {
+        if (!remote || typeof remote !== 'object') return false;
+        const creditMode = ['preset', 'subjects', 'custom'].includes(remote.creditMode) ? remote.creditMode : state.creditMode;
+        const presetKey = PRESETS.some(p => p.key === remote.presetKey) ? remote.presetKey : state.presetKey;
+        const customRaw = Number(remote.customCredits);
+        const customCredits = Number.isFinite(customRaw) && customRaw > 0 ? Math.min(300, customRaw) : state.customCredits;
+        const contractRaw = Number(remote.contractAmount);
+        const contractAmount = Number.isFinite(contractRaw) && contractRaw >= 0 ? Math.min(500000000, Math.round(contractRaw)) : state.contractAmount;
+        const contractManual = typeof remote.contractManual === 'boolean' ? remote.contractManual : state.contractManual;
+        const passThreshold = PASS_THRESHOLDS.includes(Number(remote.passThreshold)) ? Number(remote.passThreshold) : state.passThreshold;
+        const subjects = Array.isArray(remote.subjects)
+          ? remote.subjects
+              .filter(item => item && typeof item === 'object')
+              .slice(0, 30)
+              .map(item => ({
+                id: typeof item.id === 'string' && item.id ? item.id.slice(0, 64) : makeId(),
+                name: typeof item.name === 'string' ? item.name.slice(0, 120) : '',
+                credits: sanitizeCredits(item.credits),
+                score: clampScore(item.score)
+              }))
+          : state.subjects;
+
+        state = { creditMode, presetKey, customCredits, contractAmount, contractManual, passThreshold, subjects };
+        persistState(state, true);
+        syncStaticControls();
+        renderAllSubjects();
+        return true;
+      }
+    };
 
     syncStaticControls();
     renderAllSubjects();
