@@ -128,3 +128,45 @@
 .primary-group-search .feature-home {margin:0}
 .primary-group-search .my-group-bar {box-shadow:none;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0 0;gap:6px}
 .primary-group-search .my-group-picker select {width:100%;min-width:0}
+
+/* Shared screen geometry for the calculator and its companion sections. */
+@media screen {
+  :root {
+    --page-wash:#f3f1ed; --glass:rgba(255,253,249,.79); --surface:rgba(250,246,240,.89);
+    --line:rgba(111,99,84,.19); --tab:#e4edf7da;
+    --glass-edge:inset 0 1px 0 #ffffffbc,0 5px 22px #6357470c;
+    --layout-gap:clamp(12px,1.2vw,18px); --panel-pad:clamp(14px,1.6vw,24px);
+  }
+  [data-theme="dark"] {
+    --page-wash:#191b23; --glass:rgba(39,40,49,.82); --surface:rgba(50,49,58,.9);
+    --line:rgba(222,210,196,.20); --tab:#364557c9;
+    --glass-edge:inset 0 1px 0 #fff1,0 5px 22px #09090d33;
+  }
+  body,[data-theme="dark"] body {background:var(--page-wash)}
+  .mesh::before {background:radial-gradient(ellipse,#e8cdb4,transparent 70%)}
+  .mesh::after {background:radial-gradient(ellipse,#bed5d4,#e1d5cf 48%,transparent 75%)}
+  [data-theme="dark"] .mesh::before {background:radial-gradient(ellipse,#634c45,transparent 70%)}
+  [data-theme="dark"] .mesh::after {background:radial-gradient(ellipse,#324c55,#484353 48%,transparent 75%)}
+  .mesh::before,.mesh::after {opacity:.42}
+  .navigation-rail,.section-drawer,[data-theme="dark"] :is(.navigation-rail,.section-drawer) {
+    --menu-bg:var(--glass);backdrop-filter:blur(20px) saturate(145%)
+  }
+  .layout,.timeline,.bento-checkout,.stats-grid,.stats-metrics,.tracker-metrics,.payment-apps-grid {gap:var(--layout-gap)}
+  .layout>.panel,[data-section-view]>.panel,.compare-panel {padding:var(--panel-pad);border-radius:18px}
+  .bento-card,.timeline li,.stats-card {border-radius:14px;padding:clamp(12px,1.15vw,18px)}
+  .intro h2,[data-section-view]>h2 {font-size:clamp(23px,2.25vw,34px);letter-spacing:-.035em;line-height:1.2}
+  .intro p {margin-top:6px}
+  .layout>* {min-width:0}
+}
+@media screen and (min-width:1100px) {
+  .layout {grid-template-columns:repeat(2,minmax(0,1fr))}
+  main,.site-header .header-inner {max-width:1360px;padding-inline:var(--panel-pad);margin-inline:auto}
+}
+@media screen and (max-width:1099px) {
+  .layout {grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:480px) {
+  main {padding-inline:10px}
+  .timeline {grid-template-columns:minmax(0,1fr)}
+  .plan-slider {grid-template-columns:minmax(0,1fr)}
+}
