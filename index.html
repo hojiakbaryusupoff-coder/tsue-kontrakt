@@ -1,375 +1,919 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://api.open-meteo.com https://*.goatcounter.com; manifest-src 'self'; worker-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"><link rel="icon" type="image/png" href="data:image/png;base64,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"><title>TDIU kontrakt narxi 2026/2027 — kontrakt kalkulyatori</title>
-<meta name="description" content="TDIU kontrakt narxi 2026/2027. Guruh yoki yo‘nalish bo‘yicha yillik bazaviy kontrakt summasi, to‘lov muddatlari va hisob-kitob.">
-<link rel="canonical" href="https://hojiakbaryusupoff-coder.github.io/tsue-kontrakt/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="uz_UZ">
-<meta property="og:title" content="TDIU kontrakt narxi 2026/2027 — kontrakt kalkulyatori">
-<meta property="og:description" content="TDIU kontrakt narxi 2026/2027. Guruh yoki yo‘nalish bo‘yicha yillik bazaviy kontrakt summasi, to‘lov muddatlari va hisob-kitob.">
-<meta property="og:url" content="https://hojiakbaryusupoff-coder.github.io/tsue-kontrakt/">
-<meta property="og:image" content="https://hojiakbaryusupoff-coder.github.io/tsue-kontrakt/assets/telegram-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TDIU kontrakt narxi 2026/2027">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#143e70">
-<meta name="goatcounter-site" content="">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./assets/icon-192.png"><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#16273e;font:15px/1.5 system-ui,sans-serif}header{background:#102944;color:white;padding:22px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.logo{width:47px;height:47px;display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff36;border-radius:12px;font-size:19px;font-weight:800}h1{font-size:22px;margin:0;letter-spacing:-.5px}header small{color:#bbccdf}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #85b8f0;outline-offset:2px}.tag{font-size:12px;border:1px solid #ffffff40;padding:6px 10px;border-radius:30px;color:#d8e8f4}main{max-width:1220px;margin:0 auto;padding:30px 22px 44px}.intro{margin-bottom:22px}h2{margin:0 0 6px;font-size:27px;letter-spacing:-.7px}p{margin:0;color:#61718a}h3{font-size:16px;margin:0 0 14px}.layout{display:grid;grid-template-columns:minmax(270px, 0.85fr) minmax(0, 1.45fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid #dce4ee;border-radius:16px;padding:22px;box-shadow:0 3px 12px #192f4707}.label{display:block;color:#52637a;font-size:12px;font-weight:700;margin-bottom:6px}input,select{width:100%;min-width:0;background:#fff;color:#172a40;border:1px solid #cbd6e4;border-radius:9px;padding:11px 12px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}.filters>div:first-child{grid-column:1/-1}.results{max-height:460px;overflow:auto;margin-top:10px;border-top:1px solid #e5ebf1}.result{display:block;width:100%;text-align:left;border:none;background:white;padding:13px 9px;border-bottom:1px solid #e5ebf1;border-radius:0;color:#16273e}.result:hover{background:#f3f7fb}.result.active{background:#e8f2ff;border-left:3px solid #2866a7;padding-left:6px}.result strong{display:block;font-size:13px}.meta{font-size:12px;color:#67778a;display:block;margin-top:3px}.price{font-weight:700;font-size:13px;margin-top:5px;display:block;color:#164b77}.count{font-size:12px;color:#65778d}.hero{background:#143c62;color:white;padding:22px;border-radius:13px;margin:15px 0}.hero p{color:#c2d7ea;font-size:13px}.amount{font-size:clamp(26px,4vw,39px);font-weight:750;letter-spacing:-1.5px;line-height:1.35;margin-top:5px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.metric{border:1px solid #dce4ee;border-radius:12px;padding:15px}.metric span{display:block;font-size:12px;color:#62738b}.metric strong{display:block;font-size:clamp(18px,2.7vw,25px);margin:7px 0;letter-spacing:-.6px}.progress{height:10px;background:#e7edf4;border-radius:15px;overflow:hidden;margin:8px 0 20px}.progress i{display:block;height:100%;background:#268475;border-radius:15px}.note{background:#f6f3e8;border:1px solid #e6dcb9;border-radius:9px;padding:10px 12px;color:#715b24;font-size:13px;margin:14px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #e4eaf0}th{font-size:11px;color:#64758a;font-weight:700}td.num,th.num{text-align:right}.state{color:#267a65;font-weight:650}.muted{color:#69788d}.action{border:none;background:#173f68;color:white;border-radius:9px;padding:10px 15px;font-weight:650}.secondary{background:white;border:1px solid #cbd6e4;color:#244969}.schedule{margin-top:18px}summary{cursor:pointer;font-weight:700;color:#204b73}.dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.footer{font-size:12px;color:#6b7a8f;margin:24px 2px 0}.error{color:#a12424;font-size:13px;margin:9px 0}.empty{padding:30px 10px;text-align:center;color:#69788d}.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.toprow h3{margin:0}.hidden{display:none}@media(max-width:780px){.layout{grid-template-columns:1fr}.results{max-height:250px}.dates{grid-template-columns:1fr 1fr}main{padding:22px 14px}.panel{padding:16px}h2{font-size:23px}}@media print{header,.search-panel,.schedule,.footer,.actions{display:none}.layout{display:block}.panel{box-shadow:none;border:none}.hero{color:#111;background:white;border:1px solid #aaa}.hero p{color:#333}main{padding:0}}
-
-.group-hint{margin-top:6px;font-size:13px}
-.group-suggestions{display:grid;gap:5px;margin-top:8px}
-.group-suggestion{border:1px solid #dce4ee;border-radius:8px;background:#f5f8fc;text-align:left;padding:7px 10px;color:#16273e}
-.group-suggestion:hover,.group-suggestion:focus-visible{background:#e8f2ff}
-.group-suggestion span{display:block;font-size:12px;color:#52637a}
-
-:root{--brand-navy:#153f73;--brand-ink:#102d54;--brand-blue:#2275d6;--brand-line:#c9dcf2}
-body{font-family:"Fira Sans",system-ui,sans-serif;color:var(--brand-ink);background:radial-gradient(ellipse at 12% 0%,#c9e2ff 0%,transparent 44rem),radial-gradient(ellipse at 95% 30%,#e1efff 0%,transparent 38rem),#f5f8fd}
-.site-header{display:block;padding:0;color:var(--brand-navy);background:rgba(245,250,255,.75);border-bottom:1px solid var(--brand-line);backdrop-filter:blur(16px)}
-.header-inner{max-width:1220px;margin:auto;padding:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
-.brand{gap:16px}
-.university-mark{display:block;width:58px;height:auto;flex:none}
-.brand h1{font-size:clamp(17px,2.2vw,24px);font-weight:700;line-height:1.12;letter-spacing:.015em;text-transform:uppercase}
-.brand p{font-size:14px;margin-top:5px;color:#385b81}
-.local-info{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:10px}
-.info-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:102px;padding:10px 15px;background:rgba(255,255,255,.67);border:1px solid var(--brand-line);border-radius:12px}
-.info-label{font-size:13px;color:#375b81}
-.info-value{font-size:25px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums}
-.info-caption{font-size:13px;color:#335677}
-.weather-source{font-size:11px;color:#2c5e92}
-.panel{background:rgba(255,255,255,.8);border-color:var(--brand-line);box-shadow:0 10px 32px #153f730c;backdrop-filter:blur(9px)}
-.hero{background:linear-gradient(125deg,var(--brand-navy),#1d62ae);color:white}
-.action{background:var(--brand-navy)}
-.action.secondary{background:rgba(255,255,255,.8);color:var(--brand-navy)}
-.progress i{background:var(--brand-blue)}
-.result.active{background:#e6f1ff;border-left-color:var(--brand-blue)}
-@media(max-width:620px){.header-inner{padding:16px 14px;gap:14px}.local-info{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.info-card{min-height:90px;padding:8px 11px}.university-mark{width:46px}.brand{gap:11px}}
-@media print{.site-header{display:none}.hero{color:#111;background:white}.panel{background:white}}
-
-/* Compact status cards and contrasting surfaces */
-body{background:radial-gradient(ellipse at 0 0,#c7e2ff 0%,transparent 38rem),radial-gradient(ellipse at 100% 35%,#d7f0e8 0%,transparent 40rem),#f6f8fa}
-.site-header{background:rgba(248,252,255,.89)}
-.header-inner{padding-block:15px}
-.local-info{display:grid;grid-template-columns:auto auto;gap:7px;align-items:start}
-.info-card{min-height:0;border-radius:10px;padding:7px 11px;gap:1px}
-.clock-card{background:#e7f0fd;border-color:#c5d9f4}
-.weather-card{display:flex;flex-direction:row;align-items:center;gap:9px;background:#e6f4ee;border-color:#b8ddd0}
-.weather-reading{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 6px}
-.weather-reading .info-label{grid-column:1/-1;color:#305c50}
-.weather-reading .info-caption{color:#305c50}
-.info-label,.info-caption{font-size:12px}
-.info-value{font-size:19px}
-.location-button{display:inline-flex;align-items:center;gap:3px;padding:5px 7px;min-height:36px;background:#fbfffc;color:#155844;border:1px solid #9ac9b8;border-radius:8px;font-size:12px;font-weight:700}
-.location-button:disabled{opacity:.65;cursor:wait}
-.location-button span:first-child{font-size:16px}
-.location-status{grid-column:1/-1;color:#305c50;font-size:12px}
-.location-status:empty{display:none}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.search-panel{border-top:3px solid #2275d6}
-.payment-panel{border-top:3px solid #1d806b;scroll-margin-top:10px}
-.payment-panel .hero{background:linear-gradient(120deg,#153f73 10%,#155e62 100%)}
-.progress i{background:#1d806b}
-.metric{background:#f1faf6;border-color:#cce4d9}
-.note{background:#fff5df;border-color:#efdaab;color:#6c4a14}
-.view-tariff{display:none}
-@media(max-width:780px){
-  .header-inner{padding:12px 14px;gap:9px}
-  .university-mark{width:40px}
-  .brand h1{font-size:17px}
-  .brand p{font-size:13px;margin-top:3px}
-  .local-info{width:100%;grid-template-columns:auto minmax(0,1fr)}
-  .info-card{padding:5px 8px}
-  .weather-card{justify-content:space-between;gap:4px}
-  .weather-reading{gap:0 4px}
-  .info-value{font-size:17px}
-  .info-label,.info-caption{font-size:11px}
-  .location-button{min-height:42px;padding:4px 6px}
-  .search-panel input,.search-panel select,.payment-panel input{font-size:16px}
-  .results{max-height:225px}
-  .view-tariff:not([hidden]){display:block;margin-top:9px;padding:10px 12px;border-radius:8px;background:#e2f3ea;color:#125744;font-weight:700}
-  .tablewrap{max-width:100%}
-}
-@media(max-width:365px){
-  .location-button span:last-child{display:none}
-  .location-button{min-width:40px;justify-content:center}
-  .weather-reading .info-caption{grid-column:1/-1}
-}
-@media print{.payment-panel .hero{background:white;color:#111}.view-tariff{display:none!important}}
-#groupTariffSummary{font-weight:700;color:#155844;margin:8px 0}.all-majors{margin-top:8px;padding:6px 9px;font-size:13px}.all-majors[hidden]{display:none}:root{color-scheme:light;--ink:#102d54;--quiet:#3c5774;--glass:#ffffffd9;--surface:#f6faff;--line:#bfd4ec;--accent:#153f73;--mint:#156755;--field:#fff;--pin:#bf2437}
-body{font-size:16px;color:var(--ink)}
-.site-header{background:var(--glass);backdrop-filter:blur(18px) saturate(125%);border-color:var(--line)}
-.header-inner{gap:12px}
-.header-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-.header-tools button,.header-tools select{width:auto;min-height:44px;padding:7px 10px}
-.local-info{flex:0 1 auto}
-.info-card{min-height:44px}
-.location-button{min-height:44px;min-width:44px;justify-content:center;background:var(--field);color:var(--pin)}
-.location-button svg{width:22px;height:22px;fill:currentColor}
-.panel{background:var(--glass);border-color:var(--line);backdrop-filter:blur(12px)}
-.search-panel{border-top-color:#2275d6}
-.payment-panel{border-top-color:#1d806b}
-.intro p,.meta,.muted,.group-hint,.info-caption,p{color:var(--quiet)}
-.label,.count{color:var(--quiet);font-size:14px}
-input,select,.group-suggestion,.result,.action.secondary{color:var(--ink);background:var(--field);border-color:var(--line)}
-input,select,.action,.group-suggestion,.form-chips button{min-height:44px}
-.result strong,.price{font-size:16px}
-.result.active,.result:hover{background:var(--surface)}
-.amount{font-variant-numeric:tabular-nums;font-size:clamp(34px,5vw,58px);letter-spacing:-.035em;overflow-wrap:anywhere}
-.hero{margin:14px 0}
-.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.action[hidden],.view-tariff[hidden],.form-chips[hidden],.compare-panel[hidden],.discount-box[hidden]{display:none}
-.status-line{font-size:14px;color:var(--mint);min-height:1.35em;margin:8px 0}
-.steps{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0;color:var(--quiet)}
-.step{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:14px}
-.step[aria-current="step"]{color:white;background:var(--accent)}
-.step.done{color:var(--mint)}
-.updated{font-size:14px;margin-top:8px;font-weight:700}
-.form-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.form-chips button{border:1px solid var(--line);border-radius:99px;background:var(--field);color:var(--ink);padding:6px 10px}
-.form-chips button[aria-pressed="true"]{color:white;background:var(--accent)}
-.form-chips button:disabled{opacity:.7}
-.filters .form-filter{grid-column:1/-1}
-.timeline{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.timeline li{padding:12px 10px;border-radius:10px;border:1px solid var(--line);border-top:4px solid var(--mint);background:var(--surface)}
-.timeline strong,.timeline time,.timeline span{display:block}
-.timeline strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.timeline .meta{margin:5px 0}
-.timeline .deadline{font-size:13px;color:var(--mint)}
-.timeline .overdue{color:var(--quiet)}
-.detail-actions{margin-top:12px}
-.compare-panel{margin-top:16px}
-.compare-panel h3{margin:0}
-.compare-results p{margin-top:8px}
-.compare-results .metrics{margin-bottom:8px}
-.metric,.group-suggestion{background:var(--surface);border-color:var(--line)}
-.metric strong{font-variant-numeric:tabular-nums}
-.discount-box{margin-top:14px}
-.discount-box summary{min-height:44px;display:flex;align-items:center;color:var(--accent)}
-.discount-box p{margin:5px 0}
-.discount-box [href],.footer a{color:var(--accent)}
-.print-brand{display:none}
-[data-theme="dark"]{color-scheme:dark;--ink:#edf5ff;--quiet:#bccfe5;--glass:#14243add;--surface:#203651;--line:#405c7d;--accent:#274e80;--mint:#9ce3c8;--field:#182b42;--pin:#ff8793}
-[data-theme="dark"] body{background:radial-gradient(ellipse at top left,#233c64,#101a2a 68%);color:var(--ink)}
-[data-theme="dark"] .brand h1,[data-theme="dark"] .brand p,[data-theme="dark"] .price,[data-theme="dark"] .note,[data-theme="dark"] .info-label,[data-theme="dark"] .info-value,[data-theme="dark"] .info-caption,[data-theme="dark"] .discount-box summary,[data-theme="dark"] .footer a,[data-theme="dark"] .discount-box [href],[data-theme="dark"] .metric span,[data-theme="dark"] .group-suggestion span{color:var(--ink)}
-[data-theme="dark"] .clock-card,[data-theme="dark"] .weather-card,[data-theme="dark"] .note{background:var(--surface);border-color:var(--line)}
-[data-theme="dark"] #groupTariffSummary,[data-theme="dark"] .location-status{color:var(--mint)}
-@media(max-width:780px){
-  .header-tools{margin-left:0}
-  .header-inner{align-items:center}
-  .brand{flex:1 1 245px}
-  .local-info{flex:1 1 100%;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .info-value{font-size:16px}
-  .action.secondary{min-height:44px}
-}
-@media(max-width:365px){.timeline{grid-template-columns:1fr}.brand h1{font-size:15px}.clock-card .info-caption{display:none}}
-@page{size:A4;margin:16mm}
-@media print{
-  html,body{color:#101820!important;background:white!important;font-size:11pt}
-  .site-header,.intro,.search-panel,.footer,.steps,.compare-panel,.actions,.discount-box,.schedule,.asof-control,.detail-note{display:none!important}
-  .print-brand{display:flex;align-items:center;gap:12px;border-bottom:1px solid #bbb;margin-bottom:14px;padding-bottom:9px}
-  .print-brand img{width:35px;height:auto}
-  .print-brand span{display:block;font-size:10pt}
-  main{max-width:none;padding:0}
-  .payment-panel,.timeline li,.hero{background:white!important;color:#111!important;border:1px solid #888!important;box-shadow:none;backdrop-filter:none}
-  .payment-panel{padding:12px}
-  .payment-panel *{color:#111!important}
-  .payment-panel>.toprow{display:none}
-  .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .timeline li,.hero{break-inside:avoid}
-  .amount{font-size:30pt}
-}
-.group-suggestions[hidden]{display:none}.brand>div{max-width:24rem}
-.unofficial{display:inline-block;font-size:12px;font-weight:700;color:var(--quiet);margin-top:3px;letter-spacing:.02em}
-.header-inner .clock-card,.header-inner .weather-card{min-height:44px}
-.header-inner .clock-card{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
-.header-inner .weather-card{padding-block:2px}
-.header-inner .weather-reading{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.header-inner .weather-reading .info-caption{font-size:12px}
-.header-inner .location-button{min-height:40px;min-width:40px}
-.report-bottom{margin-top:14px}
-.report-action{background:#a3293e;color:white;border:1px solid #902438}
-.report-action:hover,.report-action:focus-visible{background:#861e32}
-#dataStatus:empty,#installHelp:empty,[hidden]{display:none}
-@media(max-width:780px){.header-tools #installApp{font-size:13px}.header-inner .local-info{grid-template-columns:auto minmax(0,1fr)}}
-@media print{.report-bottom,#installHelp,#dataStatus{display:none!important}}
-
-/* Translucent surfaces sit above the decorative snowfall. */
-:root{--glass:#ffffff9e}
-body{background:radial-gradient(circle at 10% 13%,#a8d4ff 0%,transparent 33rem),
-  radial-gradient(circle at 96% 48%,#a8ddcd 0%,transparent 39rem),#eaf2fa}
-[data-theme="dark"]{--glass:#14263dab}
-.site-header,.panel{backdrop-filter:blur(13px) saturate(135%);box-shadow:0 10px 32px #153f7310,inset 0 1px 0 #ffffff42}
-.site-header,main{position:relative;z-index:1}
-.payment-panel .hero{background:linear-gradient(120deg,#143c72e8 3%,#13586aeb 100%);border:1px solid #b6e3f873}
-.payment-panel .hero-discount{background:linear-gradient(120deg,#143c72ed 3%,#087054ed 100%)}
-.hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.hero-total{min-width:0}
-.discount-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:7px 11px;
-  border:1px solid #d1fae9;border-radius:11px;background:#d3feeeed;color:#124c3a;font-weight:700;text-align:left}
-.discount-toggle:hover{background:#ecfff7}
-.discount-toggle[aria-pressed="true"]{background:#ffffff24;color:#fff}
-.discount-percent{padding:3px 6px;border-radius:6px;background:#155a46;color:#fff;font-variant-numeric:tabular-nums}
-.discount-saving{display:inline-block;margin-inline-start:8px;font-weight:700;color:#d8fff0}
-.discount-conditions{font-size:13px;margin:-2px 1px 14px;color:var(--quiet)}
-.discount-conditions a{color:inherit;text-underline-offset:3px}
-@media(max-width:780px){.discount-toggle{min-height:48px}}
-@media print{.discount-toggle,.discount-conditions{display:none!important}}
-.site-header{position:sticky;top:0;z-index:5}
-#paymentDetails{scroll-margin-top:calc(var(--site-header-height, 100px) + 12px)}
-@media print{.site-header{position:static}}
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://api.open-meteo.com https://*.goatcounter.com; manifest-src 'self'; worker-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap"><link rel="icon" type="image/png" href="data:image/png;base64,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"><title>TDIU kontrakt narxi 2026/2027 — kontrakt kalkulyatori</title>
+2: <meta name="description" content="TDIU kontrakt narxi 2026/2027. Guruh yoki yo‘nalish bo‘yicha yillik bazaviy kontrakt summasi, to‘lov muddatlari va hisob-kitob.">
+3: <link rel="canonical" href="https://hojiakbaryusupoff-coder.github.io/tsue-kontrakt/">
+4: <meta property="og:type" content="website">
+5: <meta property="og:locale" content="uz_UZ">
+6: <meta property="og:title" content="TDIU kontrakt narxi 2026/2027 — kontrakt kalkulyatori">
+7: <meta property="og:description" content="TDIU kontrakt narxi 2026/2027. Guruh yoki yo‘nalish bo‘yicha yillik bazaviy kontrakt summasi, to‘lov muddatlari va hisob-kitob.">
+8: <meta property="og:url" content="https://hojiakbaryusupoff-coder.github.io/tsue-kontrakt/">
+9: <meta property="og:image" content="https://hojiakbaryusupoff-coder.github.io/tsue-kontrakt/assets/telegram-preview.jpg">
+10: <meta property="og:image:type" content="image/jpeg">
+11: <meta property="og:image:width" content="1200">
+12: <meta property="og:image:height" content="630">
+13: <meta property="og:image:alt" content="TDIU kontrakt narxi 2026/2027">
+14: <meta name="twitter:card" content="summary_large_image">
+15: <meta name="theme-color" content="#1D4ED8">
+16: <meta name="goatcounter-site" content="">
+17: <link rel="manifest" href="./manifest.webmanifest">
+18: <link rel="apple-touch-icon" href="./assets/icon-192.png"><style>
 :root {
-  --ink:#152446;--quiet:#34486e;--line:#4062943b;--glass:#fff9;--field:#ffffffa8;
-  --surface:#f5f9ffae;--accent:#243e82;--mint:#086459;--tab:#e0eafaad;
-  --focus:#2674cc;--spring:cubic-bezier(.2,.85,.3,1.18);
-  --glass-edge:inset 0 1px 0 #fffc,inset 0 0 0 1px #fff4,0 16px 55px #25448a19
-}
-[data-theme="dark"] {
-  --ink:#f0f6ff;--quiet:#b6c6e3;--line:#b8ceff3b;--glass:#121b32aa;--field:#192b448e;
-  --surface:#26375185;--accent:#315b9b;--mint:#92f3df;--tab:#344970af;
-  --focus:#a5f4e6;--glass-edge:inset 0 1px 0 #e0ecff48,inset 0 0 0 1px #deefff12,0 16px 55px #02051559
-}
-body{font-family:"Montserrat","Inter",system-ui,sans-serif;background:#ebf3ff;isolation:isolate}
-[data-theme="dark"] body{background:#0a1224}
-.mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.mesh::before,.mesh::after{content:"";position:absolute;width:72vw;height:80vh;border-radius:50%;filter:blur(72px);opacity:.62;animation:mesh-drift 22s ease-in-out infinite alternate}
-.mesh::before{top:-24%;left:-22%;background:radial-gradient(ellipse,#6da4fc 10%,#8daaf6 40%,transparent 70%)}
-.mesh::after{right:-22%;bottom:-25%;background:radial-gradient(ellipse at 35% 40%,#5bdac0,#a59aff 55%,transparent 75%);animation-delay:-12s}
-[data-theme="dark"] .mesh::before{background:radial-gradient(ellipse,#214cab,#30316d 48%,transparent 70%)}
-[data-theme="dark"] .mesh::after{background:radial-gradient(ellipse at 35% 40%,#0c776e,#482c88 56%,transparent 75%)}
-@keyframes mesh-drift{to{transform:translate(9vw,6vh) scale(1.13)}}
-.site-header,.panel,.compare-panel,.mobile-summary,.bento-card,.timeline li,.step{
- background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--glass-edge)
-}
-.site-header{border-width:0 0 1px}
-.panel,.compare-panel{border-radius:24px}
-.layout{gap:16px;grid-template-columns:minmax(0,.86fr) minmax(0,1.34fr)}
-.intro h2{font-size:clamp(29px,5.2vw,53px);letter-spacing:-.062em;line-height:1.04}
-.intro p{margin-top:9px}
-.steps .step{border-radius:999px}
-.steps .step[aria-current="step"]{background:var(--accent);color:white}
-.search-panel h3,.payment-panel h3{font-size:17px;letter-spacing:-.025em}
-.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.form-chips{gap:6px;margin:5px 0 0}
-.form-chips button,.action.secondary,.discount-toggle{border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59}
-.form-chips button{background:var(--glass);border-color:var(--line)}
-.form-chips button[aria-pressed="true"]{background:var(--tab);color:var(--ink);border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
-.native-filter{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-input,select,.result{background:var(--field);border-color:var(--line);color:var(--ink)}
-button,a.action{transition:transform .24s var(--spring),box-shadow .24s ease,background-color .25s ease}
-@media(hover:hover){button:not(:disabled):hover,a.action:hover{transform:translateY(-1px);box-shadow:0 0 16px #5c9bf648}}
-button:not(:disabled):active,a.action:active{transform:scale(.97)}
-.payment-panel .hero{border-radius:23px;background:linear-gradient(124deg,#152959e6,#23529dd6 56%,#087e74dc);border:1px solid #ffffff58;box-shadow:inset 0 1px 0 #fff5,0 12px 30px #102d6945}
-.payment-panel .hero.hero-discount{background:linear-gradient(122deg,#1b2f61ec,#117a63df)}
-.amount,.cash,.mobile-total{font-variant-numeric:tabular-nums}
-.amount{font-size:clamp(33px,5vw,56px);line-height:1.06}
-.bento-checkout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
-.bento-card{padding:12px;border-radius:17px;min-width:0}
-.bento-card strong{display:block;font-size:clamp(16px,2.8vw,24px);overflow-wrap:anywhere}
-.bento-wide{grid-column:1/-1}
-.bento-card label{font-size:14px}
-.bento-card input[type=number]{width:100%;min-height:44px;margin-top:4px;border-radius:12px}
-.bento-card input[type=range]{display:block;width:100%;min-height:34px;padding:0;accent-color:var(--focus);margin-top:4px;background:transparent}
-.bento-card progress{width:100%;height:8px;display:block;margin-top:9px;accent-color:var(--focus);border-radius:999px;overflow:hidden}
-.price-parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.price-parts span{border:1px solid #ffffff55;background:#ffffff24;border-radius:999px;padding:4px 9px;font-size:13px}
-.plan-slider{display:grid;grid-template-columns:auto minmax(70px,1fr) auto;align-items:center;gap:9px;margin:8px 0}
-.plan-slider input{min-height:40px;padding:0;accent-color:var(--focus)}
-.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
-.timeline li{border-radius:17px;border-top:1px solid var(--line)}
-.timeline li.is-next{outline:1px solid var(--focus);outline-offset:-1px}
-.timeline li.is-target{background:var(--tab)}
-.timeline .deadline{font-weight:700}
-.timeline .remaining{margin-top:7px;color:var(--mint);font-weight:700}
-.timeline .meta{font-size:13px}
-.mobile-summary{display:none}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-@media(max-width:780px){
- .layout{grid-template-columns:minmax(0,1fr)}
- main{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
- .site-header .header-inner{padding:6px 10px 6px 48px;gap:6px;min-height:46px}
- .site-header .brand{flex:1;min-width:0;gap:7px}
- .site-header .brand h1{font-size:12.5px;line-height:1.15}
- .site-header .brand p{display:none}
- .site-header .unofficial{margin-top:0;font-size:11px;display:none}
- .site-header .university-mark{width:26px}
- .site-header .local-info{flex:1;min-width:0;width:auto;grid-template-columns:auto auto;gap:4px}
- .site-header .weather-reading .info-caption{display:none}
- .site-header .clock-card,.site-header .weather-card{padding-inline:6px}
- .site-header .location-button{min-width:34px;width:34px;padding:3px}
- .site-header .header-tools{gap:4px}
- .site-header #installApp{min-height:40px;font-size:12px;padding-inline:7px}
- .mobile-summary:not([hidden]){position:fixed;z-index:6;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 15px;border-radius:24px}
- .mobile-summary span,.mobile-summary strong{display:block}
- .mobile-summary span{font-size:12px;color:var(--quiet)}
- .mobile-summary strong{font-size:clamp(16px,5vw,24px);color:var(--ink)}
- .mobile-summary a{flex:none;border-radius:18px;padding-inline:10px;font-size:13px}
-}
-@media(max-width:365px){.site-header .clock-card .info-label{display:none}.site-header .header-tools select{max-width:82px}.plan-slider{grid-template-columns:1fr}.bento-card{padding:9px}}
-@media(prefers-reduced-motion:reduce){.mesh::before,.mesh::after{animation:none}button,a.action{transition:none}}
-@media print{
- .mesh,.mobile-summary,.plan-slider,.stipend-fields,.paid-fields,.discount-toggle{display:none!important}
- .bento-card,.timeline li{box-shadow:none;background:white;backdrop-filter:none}
+  color-scheme: light;
+  --bg-start: #EEF3FA;
+  --bg-end: #F8FAFC;
+  --ink: #0F172A;
+  --quiet: #475569;
+  --muted: #64748B;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.84);
+  --surface: rgba(255, 255, 255, 0.62);
+  --field: rgba(255, 255, 255, 0.85);
+  --line: rgba(203, 213, 225, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.68);
+  --blue-primary: #1D4ED8;
+  --blue-bright: #2563EB;
+  --accent: #1D4ED8;
+  --emerald: #16A34A;
+  --emerald-ink: #15803D;
+  --mint: #16A34A;
+  --tab: rgba(219, 234, 254, 0.72);
+  --focus: #2563EB;
+  --pin: #DC2626;
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 30px rgba(15, 23, 42, 0.045);
 }
 
-.winter-canvas{display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-[data-winter="on"][data-winter-motion="full"] .winter-canvas{display:block}
-#winterSnow{z-index:0}
-#winterPowder{z-index:7}
-.winter-toggle{gap:5px;white-space:nowrap}
-.winter-symbol{font-size:17px;line-height:1}
-.winter-toggle[aria-pressed="true"]{color:#15534d;background:linear-gradient(135deg,#ecfffb,#eff3ff);border-color:#8bbfb8}
-[data-theme="dark"] .winter-toggle[aria-pressed="true"]{color:#d5fff4;background:linear-gradient(135deg,#173d45,#203654);border-color:#63aeb4}
-[data-winter="on"] .mesh::after{
-  background:
-    radial-gradient(ellipse at 42% 35%,#fff0b980 0 7%,transparent 22%),
-    radial-gradient(ellipse at 62% 55%,#59e0b575,transparent 45%),
-    radial-gradient(ellipse at 35% 40%,#5bdac0,#a59aff 56%,transparent 75%)
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-start: #0B1120;
+  --bg-end: #0F172A;
+  --ink: #F8FAFC;
+  --quiet: #CBD5E1;
+  --muted: #94A3B8;
+  --glass: rgba(15, 23, 42, 0.74);
+  --glass-strong: rgba(15, 23, 42, 0.86);
+  --surface: rgba(30, 41, 59, 0.72);
+  --field: rgba(15, 23, 42, 0.78);
+  --line: rgba(148, 163, 184, 0.24);
+  --glass-border: rgba(148, 163, 184, 0.24);
+  --blue-primary: #3B82F6;
+  --blue-bright: #60A5FA;
+  --accent: #2563EB;
+  --emerald: #22C55E;
+  --emerald-ink: #4ADE80;
+  --mint: #4ADE80;
+  --tab: rgba(37, 99, 235, 0.28);
+  --focus: #60A5FA;
+  --pin: #F87171;
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(2, 6, 23, 0.42);
 }
-[data-theme="dark"][data-winter="on"] .mesh::after{
-  background:
-    radial-gradient(ellipse at 47% 30%,#f0bf6661 0 7%,transparent 24%),
-    radial-gradient(ellipse at 62% 52%,#36d59b73,transparent 40%),
-    radial-gradient(ellipse at 35% 40%,#0c776e,#482c88 56%,transparent 75%)
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font: 15px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(155deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-attachment: fixed;
+  isolation: isolate;
 }
-/* These ridges are thinner than the card gutters and never intercept a tap. */
-[data-winter="on"] .winter-surface:not(.mobile-summary){position:relative}
-[data-winter="on"] .winter-surface.snow-settled::after{
-  content:"";pointer-events:none;position:absolute;z-index:2;top:-1px;left:8%;right:8%;
-  height:var(--snow-depth,0px);opacity:var(--snow-alpha,0);
-  border-radius:52% 43% 36% 30% / 90% 90% 48% 48%;
-  background:linear-gradient(180deg,#fff,#e6f5ff 72%,#c8e5fa);
-  box-shadow:inset 0 1px 1px #ffffffd9,0 0 5px #e4f6ff8c;
-  transition:height .24s ease-out,opacity .34s ease-out
+
+.mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-[data-winter-motion="reduced"] .winter-surface::after{transition:none!important}
-@media(max-width:780px){
-  .site-header .header-tools{flex-wrap:wrap}
-  .site-header .winter-toggle{font-size:12px;gap:3px;padding-inline:7px}
+.mesh::before,
+.mesh::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.52;
 }
-@media print{.winter-canvas,.winter-toggle,.winter-surface.snow-settled::after{display:none!important}}
+.mesh::before {
+  width: 56vw;
+  height: 56vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -18%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.72), rgba(219, 234, 254, 0.25) 60%, transparent 75%);
+}
+.mesh::after {
+  width: 52vw;
+  height: 52vw;
+  max-width: 740px;
+  max-height: 740px;
+  right: -12%;
+  bottom: -16%;
+  background: radial-gradient(circle, rgba(167, 243, 208, 0.42), rgba(199, 210, 254, 0.36) 55%, transparent 75%);
+}
+[data-theme="dark"] .mesh::before {
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.35), transparent 72%);
+}
+[data-theme="dark"] .mesh::after {
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.2), rgba(37, 99, 235, 0.2) 55%, transparent 75%);
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Official Portal Header (kontrakt.edu.uz style + frosted glass) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--glass-strong);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+.header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.university-mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
+}
+.brand h1 {
+  margin: 0;
+  font-size: clamp(14.5px, 1.4vw, 17px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.lang-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.lang-segmented button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--spring), color 0.16s ease;
+}
+.lang-segmented button[aria-pressed="true"] {
+  background: var(--blue-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+}
+.faq-header-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.faq-header-btn:hover {
+  border-color: var(--blue-bright);
+  color: var(--blue-primary);
+}
+.faq-header-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Main workspace */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 26px 24px 56px;
+}
+
+.intro {
+  margin-bottom: 18px;
+}
+.intro h2,
+[data-section-view] > h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--ink);
+  text-wrap: balance;
+}
+p { margin: 0; color: var(--quiet); }
+.intro p { margin-top: 4px; max-width: 72ch; }
+.updated { font-size: 13.5px; font-weight: 600; color: var(--quiet); margin-top: 6px; }
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* Frosted glass surfaces (single-elevation depth, crisp borders, no thick left bars) */
+.panel,
+.compare-panel,
+.bento-card,
+.timeline li,
+.portal-dialog {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--glass-edge);
+}
+
+.panel,
+.compare-panel {
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.bento-card,
+.timeline li {
+  border-radius: 14px;
+  padding: 14px;
+}
+
+/* Clean 2-column Calculator Layout: Left step-by-step inputs + Right sticky official receipt summary */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.search-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.calc-step-block {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.calc-step-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  letter-spacing: 0.01em;
+}
+
+.label,
+.count {
+  display: block;
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 13px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+input:focus,
+select:focus {
+  border-color: var(--blue-bright);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.primary-group-search {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.primary-group-search .feature-home { margin: 4px 0 0; }
+.primary-group-search .my-group-bar {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 8px 0 0;
+}
+
+.group-hint { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.group-suggestions { display: grid; gap: 6px; margin-top: 6px; }
+.group-suggestions[hidden] { display: none; }
+.group-suggestion {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  text-align: left;
+  padding: 9px 12px;
+  color: var(--ink);
+  min-height: 44px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.group-suggestion:hover,
+.group-suggestion:focus-visible {
+  background: var(--tab);
+  border-color: var(--blue-bright);
+}
+.group-suggestion span { display: block; font-size: 12px; color: var(--quiet); }
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.native-filter {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.form-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.form-chips[hidden] { display: none; }
+.form-chips button {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.form-chips button[aria-pressed="true"] {
+  background: var(--blue-primary);
+  color: #ffffff;
+  border-color: var(--blue-primary);
+  font-weight: 600;
+}
+.form-chips button:disabled { opacity: 0.55; cursor: default; }
+
+.toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toprow h3 { margin: 0; }
+
+.results {
+  max-height: 430px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  padding: 12px 11px;
+  color: var(--ink);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.result:hover {
+  background: var(--surface);
+}
+.result.active {
+  background: var(--tab);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+.result strong { display: block; font-size: 14.5px; font-weight: 700; }
+.meta { font-size: 12.5px; color: var(--quiet); display: block; margin-top: 3px; }
+.price {
+  font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-top: 5px;
+  display: block;
+  color: var(--emerald-ink);
+}
+
+/* Right Column: Sticky Official Summary Card ("Hisob-kitob xulosasi") */
+.payment-panel {
+  position: sticky;
+  top: calc(var(--site-header-height, 68px) + 16px);
+  display: grid;
+  gap: 14px;
+}
+
+.receipt-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.receipt-title-block h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink);
+}
+.receipt-title-block span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.receipt-programme-head h2 {
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.receipt-programme-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+.hero {
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.85), rgba(236, 253, 245, 0.72));
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+[data-theme="dark"] .hero {
+  background: linear-gradient(140deg, rgba(30, 41, 59, 0.9), rgba(6, 78, 59, 0.35));
+  border-color: rgba(34, 197, 94, 0.35);
+}
+.hero.hero-discount {
+  border-color: rgba(22, 163, 74, 0.45);
+}
+.hero p {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-total { min-width: 0; }
+.amount,
+.cash,
+.mobile-total {
+  font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.amount {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-top: 4px;
+  color: var(--emerald-ink);
+  overflow-wrap: anywhere;
+}
+
+.receipt-lines {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(100, 116, 139, 0.35);
+}
+.receipt-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+.receipt-line span:first-child { color: var(--quiet); }
+.receipt-line strong {
+  font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.receipt-line.is-saving strong { color: var(--emerald-ink); }
+
+.discount-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--emerald-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.discount-toggle[aria-pressed="true"] {
+  background: var(--emerald);
+  color: #ffffff;
+  border-color: var(--emerald);
+}
+.discount-percent { font-variant-numeric: tabular-nums; }
+.discount-conditions { font-size: 12.5px; margin: 0; color: var(--quiet); }
+.discount-conditions a { color: var(--blue-primary); text-underline-offset: 3px; }
+.discount-print-note { margin-top: 8px; font-size: 12px; }
+
+.bento-checkout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.bento-wide { grid-column: 1 / -1; }
+.bento-card span { display: block; font-size: 12px; color: var(--quiet); font-weight: 600; }
+.bento-card strong { display: block; font-size: clamp(16px, 2vw, 20px); margin-top: 4px; color: var(--ink); overflow-wrap: anywhere; }
+.bento-card input[type="range"] {
+  min-height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  accent-color: var(--blue-primary);
+  margin-top: 4px;
+}
+.bento-card progress {
+  width: 100%;
+  height: 8px;
+  display: block;
+  margin-top: 8px;
+  accent-color: var(--emerald);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.plan-slider {
+  display: grid;
+  grid-template-columns: auto minmax(70px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.plan-slider input { min-height: 34px; padding: 0; border: 0; background: transparent; accent-color: var(--blue-primary); }
+.plan-slider output { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.timeline {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.timeline li { display: grid; gap: 3px; }
+.timeline time { font-size: 13.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.timeline strong { font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace; font-variant-numeric: tabular-nums; font-size: 16px; color: var(--emerald-ink); margin: 3px 0; }
+.timeline .deadline { font-size: 12px; font-weight: 600; color: var(--blue-primary); }
+.timeline .remaining { font-size: 12px; font-weight: 700; color: var(--emerald-ink); margin-top: 4px; }
+.timeline li.is-next { border-color: rgba(37, 99, 235, 0.55); }
+.timeline li.is-target { background: var(--tab); }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: var(--blue-primary);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--spring), transform 0.16s var(--spring), box-shadow 0.16s ease;
+}
+.action:hover:not(:disabled) {
+  background: var(--blue-bright);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+.action:active:not(:disabled) { transform: scale(0.98); }
+.action:disabled { opacity: 0.55; cursor: not-allowed; }
+.action.secondary {
+  background: var(--field);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.action.secondary:hover:not(:disabled) {
+  background: var(--tab);
+  border-color: var(--blue-bright);
+  box-shadow: none;
+}
+
+.actions,
+.detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+summary { cursor: pointer; font-weight: 700; color: var(--blue-primary); font-size: 13.5px; }
+.status-line { font-size: 13.5px; color: var(--emerald-ink); min-height: 1.3em; margin: 4px 0; font-weight: 600; }
+.view-tariff { display: none; }
+.all-majors { margin-top: 6px; padding: 6px 12px; font-size: 13px; }
+.all-majors[hidden], .action[hidden], .compare-panel[hidden], .discount-box[hidden], .view-tariff[hidden], #dataStatus:empty, #installHelp:empty, [hidden] { display: none !important; }
+.empty { padding: 26px 12px; text-align: center; color: var(--muted); }
+.footer { font-size: 12.5px; color: var(--muted); margin: 22px 2px 0; }
+.footer a { color: var(--blue-primary); }
+.report-bottom { margin-top: 12px; }
+.report-action { background: #DC2626; color: #fff; }
+.report-action:hover { background: #B91C1C; }
+
+.steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.step { padding: 6px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--quiet); }
+.step[aria-current="step"] { background: var(--blue-primary); color: #fff; border-color: var(--blue-primary); }
+.step.done { color: var(--emerald-ink); }
+.compare-panel { margin-top: 16px; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; color: var(--quiet); font-weight: 700; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Yordam / FAQ dialog */
+.portal-dialog {
+  width: min(94vw, 620px);
+  max-height: 88dvh;
+  margin: auto;
+  padding: 22px;
+  border-radius: 20px;
+  color: var(--ink);
+  overflow-y: auto;
+}
+.portal-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(5px);
+}
+.portal-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.portal-dialog-head h2 { margin: 0; font-size: 19px; }
+.faq-list { display: grid; gap: 10px; }
+.faq-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.faq-item summary { color: var(--ink); font-size: 14px; }
+.faq-item p { margin-top: 8px; font-size: 13.5px; color: var(--quiet); }
+.portal-tools-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.portal-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.portal-env-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.info-label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.info-value { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; color: var(--ink); }
+.info-caption { font-size: 12px; color: var(--quiet); }
+.location-button {
+  margin-left: auto;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--blue-primary);
+}
+.location-button svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+.location-status { font-size: 12px; color: var(--quiet); margin: 0; }
+.location-status:empty { display: none; }
+
+.winter-canvas { display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+[data-winter="on"][data-winter-motion="full"] .winter-canvas { display: block; }
+.print-brand { display: none; }
+.mobile-summary { display: none; }
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .payment-panel { position: static; }
+}
+
+@media (max-width: 780px) {
+  .header-inner { padding: 10px 14px; gap: 10px; min-height: 58px; }
+  .university-mark { width: 32px; height: 32px; }
+  .brand h1 { font-size: 13.5px; }
+  .lang-segmented button { min-height: 32px; padding: 4px 8px; font-size: 12px; }
+  .faq-header-btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .faq-btn-label { display: none; }
+  main { padding: 18px 14px calc(88px + env(safe-area-inset-bottom)); }
+  .panel { padding: 16px; }
+  .results { max-height: 260px; }
+  .view-tariff:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: var(--tab);
+    color: var(--blue-primary);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .portal-env-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .plan-slider { grid-template-columns: minmax(0, 1fr); }
+  .bento-checkout { grid-template-columns: minmax(0, 1fr); }
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, a.action, .section-menu-item { transition: none; }
+}
+
+@media print {
+  html, body { color: #0F172A !important; background: #ffffff !important; font-size: 11pt; }
+  .site-header, .mesh, .winter-canvas, .intro, .search-panel, .steps, .compare-panel, .actions, .detail-actions, .discount-toggle, .discount-conditions, .footer, .report-bottom, #installHelp, #paymentApps, .asof-control, .detail-note, .paid-fields, .stipend-fields, .plan-slider, .mobile-summary { display: none !important; }
+  .print-brand { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #cbd5e1; margin-bottom: 14px; padding-bottom: 10px; }
+  .print-brand img { width: 38px; height: auto; }
+  .print-brand span { display: block; font-size: 10pt; color: #475569; }
+  main { max-width: none; padding: 0; }
+  .layout { display: block; }
+  .panel, .hero, .bento-card, .timeline li { background: #ffffff !important; color: #0F172A !important; border: 1px solid #cbd5e1 !important; outline: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .amount { color: #15803D !important; font-size: 26pt; }
+  .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 </style><link rel="stylesheet" href="./nav.css"><link rel="stylesheet" href="./sections.css"></head><body>
 <div class="mesh" aria-hidden="true"></div><canvas id="winterSnow" class="winter-canvas" aria-hidden="true"></canvas>
 <canvas id="winterPowder" class="winter-canvas" aria-hidden="true"></canvas>
 <header class="site-header">
-  <div class="header-inner"><button class="action secondary" type="button" id="sectionMenuButton" aria-label="Menyuni ochish" aria-controls="sectionDrawer" aria-expanded="false" aria-haspopup="dialog">☰</button>
+  <div class="header-inner">
+    <button class="action secondary" type="button" id="sectionMenuButton" aria-label="Menyuni ochish" aria-controls="sectionDrawer" aria-expanded="false" aria-haspopup="dialog" hidden>☰</button>
     <div class="brand">
-      <img class="university-mark" src="data:image/png;base64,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" width="118" height="123" alt="TDIU logotipi">
-      <div>
-        <h1 data-i18n="university">Toshkent davlat iqtisodiyot universiteti</h1>
-        <p data-i18n="subtitle">Kontrakt to‘lovlari kalkulyatori</p><span class="unofficial" data-i18n="unofficial">Norasmiy vosita</span>
-      </div>
+      <img class="university-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAAB7CAYAAAChOXTPAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAntSURBVHgB7Z3dUhtXEse7zwB2kr2gauPriC3z4a2tingCj/cJ8BNYfgLIRYycvUC62BhMbZk8AfITGL/AMn4Ci6qtMgh2PdxtVeyKLhJjA3M63SMJJrKERkIfM0fnV8ZIozMjif90n8/ug3P5AwKLUWhUrkIAHyxGcX7y655icy2BxRgIyPO3Fqvq9MbUT4BYBYsRIOGK/FZ+caZKCPesuOlHAxQqG/N78ljJf4c/zpWVDhbB1rfphI2SiFaO1ueLF4eay9x+fHhXkXbZV2fAkmwIqqiwfHry4aXUq2CxWCwWi8VisVgiYJxCf/2hkj3XsAyWkXNKQdHfuON3KjcBMdBBUAVUObCMnEkd/BSnXCyLFebzB295wiADllHiV9bnZ+IUVBCTACnWnWIZIAiF+EW7YDZf2UUgFyxDhwjKhxvzi3HLx7ZY4ezG5H1+ixJYhorMsZ59+nCvm3O6stgGtYmCIMezClm+RIZvp+nWJckHS2tQTXf6u3GbxiN0SkdPZl9Bt5eHazKX39/my+RavBS7oh9HBv1368oVW9KDFdZQrLCGYoU1FCusoVhhDcUKayixZneGxbS7Mu3AjWdwTXjYs4qAvgPw8v/eht/8+tfuo2cEWB8cOH/53vvXjrz3BExdTE2ew+nzqrd1ce4t9/scn/ONPCYI9uQcSDCJEvYm3Jg+R8pBH+BhOBYHtm79fbXkaChGBUaEJWgsryVHju/U37vQKDMBkx5E1lkTqgfQGCeniZKcAwnGeFdMRLlz1C9gzEiUxX6ET1WHJkuN52xZMhadrT2jKs9wfGYliJfDciyix798Pi/Dr7iRUll2pcs/e5tjM/WYKGG5TpPV7A8bz7kuXINQXHGtWH3vPX3YfM7X9x7lLp9hics8l0dcZ2YmcOq1PKydL+4XxkZYY11x2PChSIho/QYZF0yvYyPxLDgNY4TtxxqK6cKOlZVGMVZYGXCo9Vfr1FrMban3cy9cN1JznXy52gFTsDIkUa3i64IKlrglnQGxVAQeKbq0WG5VlzpfgcoX3STElVvuoyqfd0yo5Qa5FBqvvkmSgFHCsnpLELXSi8PgB3D6suP5iB4XduvnZPhapfCWiKwgkmu9393seg3SsDG/8cQuOKDTe/U+8pW8+/fTIiu3dcXFynItSAGJtlge7z1mW/HqT/w2pbzPDkmiFM3lkXbeeZ9bF49Q7bER+rXLwnH0tXfe0+/+7K56qHjMWkOG6+lpQiijRu9n72lqBjgSLex7b7MEHfJQvdvd7NqCWOwluPJ9N8Rtd3bdCcb2Yw3FCmsoVlhDscIaihXWUKywhmKFNZSh9mMzK6+nb964OXYzLvsxkoH0m6EKy6JmNapdGD+uHa7aLUN1xR9v3izDuEEwku88VGHDpNfAMyjjhLpqUmGQbztkiIIijA9+5cn8cxgBQxf2aOOOp5G+A/PxT0mPbIpvJN2doycLW7r2pX0wEMnyIqL6I2gNNxjZtJ1YLv+akQw0DlKWdKsMKpjhP1OuzSUKjTnVdkh4B/4hIqBxXFKuw0ov5168dyv485ypSe/tP/9yDCNm5POx9VQ3LZeaLKy+cXWbHI583OuUJmcuv++2Os6T59VOdV+7c4VKZFOFpGJHngzFCmsoVlhDscIaihXWUKywhmKFNRQrrKFYYQ3FCmsoVlhDscIaihXWUKywhmKFNRQrrKFYYQ1lYCsoiGB6Pl/ZvboMVSWtQLhUBfmxDvaItH+4+bfUrD+e/f4/WcdxshrUN43NpRAlC1w9bW4bSMrwFx8UAxM2zN3QaR+8cH08SdkayuFDDszlDyRTi0eSS4I0JI251YMCi3eXJD8jC3n5CSn8TpIruSMDFFVIbA6K8KYY8JfvGYS1ULyEfjwhtXWsIu2CpS1pbjwV2GW/nXt88AD6iEQEiqsFVEuQYtLeKs5ITuJ+CTz/eH9l6ouv3oqrbb9TZDoYXB0btnZ1x9YthqntrtpyMxahwLP5insWc3P6KAurbzKEzja30t1rVZy1xl69pU/Vq4uq7CBvngF2d3T5cH0hduyKuMDJL7/KcJcnyy3iu+HetNRdVnAEyk2hctl6C3GDocRKuavSvYWKiEAet469gLAcKMfvJgJAuoJ8C7kwIBLTKva3FuUOL9d/SnJMLClAcPnuXu5C5Jr1rlaygCxWGwPsyUrFErUukXJ2etmsd5gkOuVePcS/JD+zP1SyqPVym810P4MHPFba6SWDJ1o5r+NaqQRZ8U1QSLqYUVLTeDr8ca5cWV94yN2cmevuEy+DJ3FEFUE1u3apUtIkqpC6fMV1K37IrrRYz2eRgX5Tc7mFw42F1G7nktrujggse5nrdiGNvYKwc3ry20yaRRVSP7tztD5frLnn6wdRc0NqhVvT9+sNuVRjxLRdH6zXJ4WLabfSKEbNx/ZkveJ6P35YlMYZGIRZmz3AReNq5nb+YE11sGBxvdziNXK/O2NXUHSwXuNcbzNGL41pWfca6nqbMc4Vt0Ks9/bqm1c8Bv2tqa63mbEQVqinH/JgTLCrFA3FCmsoVlhDscIaihXWUKywhjK4SADAzBwP68Upq0Afy26TgQ6qaQrvaBCu15qczEiohzyvhXtcDXUIAbkug+zHZiDmbIsWx4H8z1FheEc9j76PDnr67PRVksSu70QisTouP/0WFLqN1RhJCkZJ5gAFhgvXJIfxEjqTIrYvewk4FDzfrw00DBURc+qLL11W7oEIqaPLahIahpKWkaeMLC2V3MUiMgtfONX61aAzeIerJMFZRgW50ColeCyp8URNpHFIMVxeOqWc6my+stPLAvFOSAJsQmdNA7k47OArgr6s3rh2q5jd0kh2qQjjUGsLxHfDWJs+IBY69/jwhSyS6xgCOiA0zz5BH+jLDk71Se0cDGLFYHx8TfrhUY91cHhzKFweWcwOYlVrXTraWOjLDid93Zpr5h//69jMb4Wjgww3iKcp0Nmw4VRb9Z+BHiDCrbNPvxXjLkiThegQ0DZid+EkFyCUiaislCqzOHxz0fE5TvwCXdLvDSKGvudaXBrhHfwRH1yxm0Y7/Djbo0jcDnUbtxMJ8zg/+XUvqSsaEytslIsYHhGhG0smKFY25gvNh2vdlz9tA+nYMbBpC/NIhbBRZvNvcl0K/AfrrcUA0YvY53NjhgcjttIW4pE6YRt0LTBbLyqqch38LF7x9AViRUmtsIK4aI24FjcCLxYGxO0IqRa2QQ/uuSU8qFQ+A31/lHvS9Qsjpu0O1++UVLgJYu/hldxN4W7Sh3smiCoYYbFRQutF51nsLgy73gBo5b8j2ud1UBgnrFDrHjnb2GFY0CTX24yRwja4zQMQqs0AhLje808nRRNCJlthtLBCreUciXw31PU2Y7ywDWSiAgmWTHW9zfwOeSdF5n8np1MAAAAASUVORK5CYII=" width="40" height="40" alt="TDIU logotipi">
+      <h1 data-i18n="university">Toshkent davlat iqtisodiyot universiteti</h1>
     </div>
-    <button id="headerMore" type="button" aria-expanded="false" aria-label="Sozlamalar, soat va ob-havo">•••</button><div class="local-info" aria-label="Vaqt va ob-havo" data-i18n-label="weatherWidget">
+    <div class="header-right">
+      <div class="lang-segmented" role="group" aria-label="Til / Язык / Language">
+        <button type="button" data-lang-pill="uz" aria-pressed="true">O‘z</button>
+        <button type="button" data-lang-pill="ru" aria-pressed="false">Ru</button>
+        <button type="button" data-lang-pill="en" aria-pressed="false">En</button>
+      </div>
+      <select id="language" class="visually-hidden" aria-label="Til / Язык / Language" tabindex="-1">
+        <option value="uz">O‘zbek</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+      <button type="button" id="faqOpenButton" class="faq-header-btn" aria-haspopup="dialog" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2-2.5 3.7"/><path d="M12 17h.01"/></svg>
+        <span class="faq-btn-label" data-i18n="faqBtn">Yordam / FAQ</span>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog id="faqDialog" class="portal-dialog" aria-labelledby="faqDialogTitle">
+  <div class="portal-dialog-head">
+    <h2 id="faqDialogTitle">Yordam va ko‘p so‘raladigan savollar</h2>
+    <button id="faqCloseButton" type="button" class="action secondary" aria-label="Yopish">×</button>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>Kontrakt summasi qanday aniqlanadi?</summary>
+      <p>Guruh kodingizni kiriting yoki ta’lim darajasi, kurs, shakl va yo‘nalishni tanlang. Hisob-kitob xulosasi o‘ng panelda avtomatik shakllanadi.</p>
+    </details>
+    <details class="faq-item">
+      <summary>To‘lov muddatlari qanday taqsimlangan?</summary>
+      <p>Umumiy grafikda yillik summa 4 bosqichga (25%, 50%, 75%, 100%) bo‘linadi. Shartnomangizdagi maxsus muddatlar ustuvor hisoblanadi.</p>
+    </details>
+    <details class="faq-item">
+      <summary>30% chegirma va Retake qanday hisoblanadi?</summary>
+      <p>Kunduzgi bakalavriat bazaviy kontrakti uchun 30% taxminiy chegirma tugmasi mavjud. Qarzdor fanlar bo‘yicha 1 kredit narxi va jami retake summasini «GPA va Retake» bo‘limida hisoblashingiz mumkin.</p>
+    </details>
+  </div>
+  <div class="portal-tools-box">
+    <div class="portal-tools-row">
+      <button id="theme" type="button" class="action secondary" aria-label="Qorong‘i rejim">☾</button>
+      <button id="winterToggle" class="action secondary winter-toggle" type="button" aria-pressed="false">
+        <span class="winter-symbol" aria-hidden="true">❄</span>
+        <span data-i18n="winterMode">Qish rejimi</span>
+      </button>
+      <button id="installApp" class="action secondary" type="button" data-i18n="install" hidden>Ilovani o‘rnatish</button>
+    </div>
+    <div class="portal-env-row">
       <div class="info-card clock-card">
-        <span class="info-label" data-i18n="time">UZT</span>
-        <time id="localClock" class="info-value">—</time>
+        <div>
+          <span class="info-label" data-i18n="time">UZT</span>
+          <time id="localClock" class="info-value">—</time>
+        </div>
       </div>
       <div class="info-card weather-card">
         <span id="weatherIcon" class="weather-icon" aria-hidden="true"></span>
         <div class="weather-reading">
-          <span id="weatherPlace" class="weather-place-tag">Toshkent</span>
+          <span id="weatherPlace" class="info-label">Toshkent</span>
           <span id="weatherTemperature" class="info-value">—</span>
           <span id="weatherCondition" class="info-caption" role="status">Yuklanmoqda…</span>
         </div>
@@ -378,24 +922,20 @@ button:not(:disabled):active,a.action:active{transform:scale(.97)}
         </button>
         <span id="locationHint" class="visually-hidden" data-i18n="locationHint">Ruxsat bersangiz, ob-havo uchun taxminiy koordinatalar Open-Meteo’ga yuboriladi.</span>
       </div>
-      <p id="locationStatus" class="location-status" role="status"></p>
-    </div><div class="header-tools">
-      <select id="language" aria-label="Til / Язык / Language"><option value="uz">O‘zbek</option><option value="ru">Русский</option><option value="en">English</option></select>
-      <button id="theme" type="button" class="action secondary" aria-label="Qorong‘i rejim">☾</button>
-      <button id="winterToggle" class="action secondary winter-toggle" type="button" aria-pressed="false">
-        <span class="winter-symbol" aria-hidden="true">❄</span>
-        <span data-i18n="winterMode">Qish rejimi</span>
-      </button>
-      <button id="installApp" class="action secondary" type="button" data-i18n="install" hidden>Ilovani o‘rnatish</button>
     </div>
+    <p id="locationStatus" class="location-status" role="status"></p>
   </div>
-</header>
+</dialog>
 <dialog id="sectionDrawer" class="section-drawer" aria-labelledby="sectionDrawerTitle"><div class="section-drawer-inner">
-  <div class="toprow"><strong id="sectionDrawerTitle">Menyu</strong><button id="sectionMenuClose" type="button" class="action secondary" aria-label="Menyuni yopish">×</button></div>
+  <div class="toprow"><strong id="sectionDrawerTitle">Portal bo‘limlari</strong><button id="sectionMenuClose" type="button" class="action secondary" aria-label="Menyuni yopish">×</button></div>
   <nav class="section-menu" aria-label="Sayt menyusi" data-section-menu></nav>
 </div></dialog>
 <main>
-<div id="section-kalkulyator" data-section-view="kalkulyator"><div class="intro"><h2 data-i18n="title" tabindex="-1">To‘lov kontrakt</h2><p data-i18n="intro">Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring.</p><p class="updated" data-i18n="updated"></p></div><div id="lastSelection" class="feature-home" lang="uz"></div><p id="dataStatus" class="status-line" role="status">Tariflar yuklanmoqda…</p><div class="layout" id="calculator" inert aria-busy="true"><section class="panel search-panel"><h3 data-i18n="filters">Guruh yoki yo‘nalish</h3><label class="label" for="group" data-i18n="group">Guruh kodi (ixtiyoriy)</label><input id="group" placeholder="Masalan: I-51/24 yoki I51" autocomplete="off" aria-describedby="groupHint"><p id="groupHint" class="group-hint" data-i18n="groupHint">Guruh kodining bir qismini yozing va ro‘yxatdan tanlang.</p><div id="groupSuggestions" class="group-suggestions" aria-label="Guruh takliflari"></div><div id="groupStatus" aria-live="polite" style="margin:8px 0 14px;font-size:13px"></div><label class="label" for="q" data-i18n="search">Yo‘nalish nomi yoki shifri</label><input id="q" placeholder="Masalan: Iqtisodiyot, 60410100" autocomplete="off"><div id="majorSuggestions" class="group-suggestions" hidden></div><div class="filters"><div><label class="label" for="degree" data-i18n="degree">Ta’lim darajasi</label><select id="degree" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Bakalavriat">Bakalavriat</option><option value="Magistratura">Magistratura</option></select><div class="form-chips" id="degreeChips"></div></div><div><label class="label" for="course" data-i18n="course">Kurs</label><select id="course" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="1">1-kurs</option><option value="2">2-kurs</option><option value="3">3-kurs</option><option value="4">4-kurs</option><option value="5">5-kurs</option></select><div class="form-chips" id="courseChips"></div></div><div class="form-filter"><label class="label" for="form" data-i18n="form">Ta’lim shakli</label><select id="form" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Kunduzgi">Kunduzgi</option><option value="Kechki">Kechki</option><option value="Masofaviy">Masofaviy</option><option value="Sirtqi">Sirtqi</option><option value="Ikkinchi oliy">Ikkinchi oliy</option><option value="Sirtqi (Tavsiyanoma)">Sirtqi (Tavsiyanoma)</option></select><div class="form-chips" id="formChips"></div></div></div><div class="toprow"><span id="count" class="count"></span><button id="clear" class="action secondary" style="padding:5px 9px;font-size:12px" data-i18n="reset">Tozalash</button></div><a id="viewTariff" class="view-tariff" href="#paymentDetails" hidden data-i18n="view">To‘lov tafsilotlarini ko‘rish</a><p id="groupTariffSummary" class="group-hint" aria-live="polite" hidden></p><button id="showAllMajors" class="action secondary all-majors" type="button" hidden data-i18n="allMajors">Barcha yo‘nalishlarni ko‘rish</button><div id="results" class="results" aria-label="Qidiruv natijalari"></div></section><section class="panel payment-panel" id="paymentDetails"><div class="toprow"><h3 data-i18n="detail">To‘lov tafsilotlari</h3><button class="action secondary" id="print" style="font-size:12px;padding:6px 10px" data-i18n="print">Chop etish / PDF</button></div><div class="print-brand"><img alt="" src="data:image/png;base64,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"><div><strong data-i18n="university"></strong><span data-i18n="updated"></span></div></div><div id="detail"></div></section></div><nav class="steps" aria-label="1 / 2"><span class="step" id="stepSearch"></span><span class="step" id="stepDetail"></span></nav><section id="comparison" class="panel compare-panel" hidden><h3 data-i18n="compare"></h3><div id="comparisonCards" class="metrics"></div><p id="comparisonDifference" role="status"></p></section><div class="footer"><span data-i18n="footer">Manba: TDIU universitet kengashining 26.08.2026 kungi tarif jadvali.</span> · <a href="https://open-meteo.com/">Open-Meteo</a></div><div class="report-bottom"><a id="reportLink" class="action report-action" href="https://t.me/NOINTEREST" target="_blank" rel="noopener noreferrer" data-i18n="report">Adminga murojaat</a></div><p id="installHelp" class="status-line" role="status"></p><div id="paymentApps" class="feature-home" lang="uz"></div></div>
+<div id="section-kalkulyator" data-section-view="kalkulyator"><div class="intro"><h2 data-i18n="title" tabindex="-1">To‘lov-kontrakt kalkulyatori</h2><p data-i18n="intro">Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring.</p><p class="updated" data-i18n="updated"></p></div><div id="lastSelection" class="feature-home" lang="uz"></div><p id="dataStatus" class="status-line" role="status">Tariflar yuklanmoqda…</p><div class="layout" id="calculator" inert aria-busy="true"><section class="panel search-panel"><span class="calc-step-kicker">1-qadam · Guruh yoki yo‘nalishni tanlash</span><h3 data-i18n="filters">Guruh yoki yo‘nalish</h3><label class="label" for="group" data-i18n="group">Guruh kodi (ixtiyoriy)</label><input id="group" placeholder="Masalan: I-51/24 yoki I51" autocomplete="off" aria-describedby="groupHint"><p id="groupHint" class="group-hint" data-i18n="groupHint">Guruh kodining bir qismini yozing va ro‘yxatdan tanlang.</p><div id="groupSuggestions" class="group-suggestions" aria-label="Guruh takliflari"></div><div id="groupStatus" aria-live="polite" style="margin:6px 0 8px;font-size:13px"></div><div class="calc-step-block"><span class="calc-step-kicker">2-qadam · Yo‘nalish va filtrlar</span><label class="label" for="q" data-i18n="search">Yo‘nalish nomi yoki shifri</label><input id="q" placeholder="Masalan: Iqtisodiyot, 60410100" autocomplete="off"><div id="majorSuggestions" class="group-suggestions" hidden></div><div class="filters"><div><label class="label" for="degree" data-i18n="degree">Ta’lim darajasi</label><select id="degree" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Bakalavriat">Bakalavriat</option><option value="Magistratura">Magistratura</option></select><div class="form-chips" id="degreeChips"></div></div><div><label class="label" for="course" data-i18n="course">Kurs</label><select id="course" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="1">1-kurs</option><option value="2">2-kurs</option><option value="3">3-kurs</option><option value="4">4-kurs</option><option value="5">5-kurs</option></select><div class="form-chips" id="courseChips"></div></div><div class="form-filter"><label class="label" for="form" data-i18n="form">Ta’lim shakli</label><select id="form" class="native-filter" tabindex="-1" aria-hidden="true"><option value="">Barchasi</option><option value="Kunduzgi">Kunduzgi</option><option value="Kechki">Kechki</option><option value="Masofaviy">Masofaviy</option><option value="Sirtqi">Sirtqi</option><option value="Ikkinchi oliy">Ikkinchi oliy</option><option value="Sirtqi (Tavsiyanoma)">Sirtqi (Tavsiyanoma)</option></select><div class="form-chips" id="formChips"></div></div></div></div><div class="toprow"><span id="count" class="count"></span><button id="clear" class="action secondary" style="min-height:36px;padding:6px 12px;font-size:12.5px" data-i18n="reset">Tozalash</button></div><a id="viewTariff" class="view-tariff" href="#paymentDetails" hidden data-i18n="view">Hisob-kitob xulosasini ko‘rish</a><p id="groupTariffSummary" class="group-hint" aria-live="polite" hidden></p><button id="showAllMajors" class="action secondary all-majors" type="button" hidden data-i18n="allMajors">Barcha yo‘nalishlarni ko‘rish</button><div id="results" class="results" aria-label="Qidiruv natijalari"></div></section><section class="panel payment-panel" id="paymentDetails"><div class="receipt-header-bar"><div class="receipt-title-block"><h3 data-i18n="detail">Hisob-kitob xulosasi</h3><span>TDIU rasmiy tarif asosida</span></div><button class="action" id="print" style="min-height:38px;padding:7px 14px;font-size:13px" data-i18n="print">PDF / Chop etish</button></div><div class="print-brand"><img alt="" src="data:image/png;base64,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"><div><strong data-i18n="university"></strong><span data-i18n="updated"></span></div></div><div id="detail"></div></section></div><nav class="steps" aria-label="1 / 2"><span class="step" id="stepSearch"></span><span class="step" id="stepDetail"></span></nav><section id="comparison" class="panel compare-panel" hidden><h3 data-i18n="compare"></h3><div id="comparisonCards" class="metrics"></div><p id="comparisonDifference" role="status"></p></section><div class="footer"><span data-i18n="footer">Manba: TDIU universitet kengashining 26.08.2026 kungi tarif jadvali.</span> · <a href="https://open-meteo.com/">Open-Meteo</a></div><div class="report-bottom"><a id="reportLink" class="action report-action" href="https://t.me/NOINTEREST" target="_blank" rel="noopener noreferrer" data-i18n="report">Adminga murojaat</a></div><p id="installHelp" class="status-line" role="status"></p><div id="paymentApps" class="feature-home" lang="uz"></div></div>
+<section id="section-gpa-retake" data-section-view="gpa-retake" hidden lang="uz"><h2 tabindex="-1">GPA va Retake Simulyatori</h2><div id="gpaRetakeRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
+<section id="section-stipendiya-taqqoslash" data-section-view="stipendiya-taqqoslash" hidden lang="uz"><h2 tabindex="-1">Stipendiya taqqoslash</h2><div id="stipendiyaRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
+<section id="section-kampuslar-xaritasi" data-section-view="kampuslar-xaritasi" hidden lang="uz"><h2 tabindex="-1">Kampuslar xaritasi</h2><div id="kampuslarRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
+<section id="section-narxlar-jadvali" data-section-view="narxlar-jadvali" hidden lang="uz"><h2 tabindex="-1">Kontrakt narxlari jadvali</h2><div id="narxlarRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
 <section id="section-kredit-modul" data-section-view="kredit-modul" hidden lang="uz"><h2 tabindex="-1">Kredit modul</h2><div id="retakeRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
 <section id="section-tolov-kuzatuvchisi" data-section-view="tolov-kuzatuvchisi" hidden lang="uz"><h2 tabindex="-1">To‘lov kuzatuvchisi</h2><div id="trackerRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
 <section id="section-talim-krediti" data-section-view="talim-krediti" hidden lang="uz"><h2 tabindex="-1">Ta’lim krediti</h2><div id="loanRoot" class="panel feature-panel"><p>Yuklanmoqda…</p></div></section>
@@ -405,11 +945,14 @@ button:not(:disabled):active,a.action:active{transform:scale(.97)}
 <section id="section-bosqichma-bosqich" data-section-view="bosqichma-bosqich" hidden lang="uz"><h2 tabindex="-1">Bosqichma-bosqich tanlash</h2><div id="wizardRoot" class="panel wizard-shell"><p>Tariflar yuklanmoqda…</p></div></section>
 </main><aside class="mobile-summary" id="mobileSummary" hidden>
   <div><span data-i18n="annualTotal">Yillik jami</span><strong class="mobile-total" data-payment-amount="annual"></strong></div>
-  <a class="action" href="#paymentDetails" data-i18n="detail">To‘lov tafsilotlari</a>
-</aside><script src="./wizard.js"></script><script src="./stats.js"></script><script src="./tracker.js"></script><script src="./extras.js"></script><script>
-document.getElementById('headerMore').onclick=function(){
-  this.setAttribute('aria-expanded',String(this.closest('header').classList.toggle('tools-open')));
-};
+  <a class="action" href="#paymentDetails" data-i18n="detail">Hisob-kitob xulosasi</a>
+</aside><script src="./wizard.js"></script><script src="./stats.js"></script><script src="./tracker.js"></script><script src="./extras.js"></script><script src="./gpa-retake.js"></script><script src="./portal.js"></script><script>
+const headerMoreButton = document.getElementById('headerMore');
+if (headerMoreButton) {
+  headerMoreButton.onclick = function() {
+    this.setAttribute('aria-expanded', String(this.closest('header').classList.toggle('tools-open')));
+  };
+}
 const siteHeader=document.querySelector('.site-header');
 if('ResizeObserver' in window) {
   new ResizeObserver(entries=>{
@@ -690,8 +1233,10 @@ function renderDetail() {
   const sources=candidates.map(item=>item.groupId?'Guruh bo‘yicha billing reja summasi':item.page!=null&&item.row!=null?`${t('page')} ${item.page}, ${t('row')} ${item.row}`:t('billingSource'));
 
   $('detail').innerHTML=`
-    <h2>${esc(academic(major))}</h2>
-    <p>${esc(meta.join(' · '))}</p>
+    <div class="receipt-programme-head">
+      <h2>${esc(academic(major))}</h2>
+      <p>${esc(meta.join(' · '))}</p>
+    </div>
     <div class="hero ${discountActive?'hero-discount':''}">
       <div class="hero-head"><div class="hero-total">
         <p>${t(discountActive?'discountAnnual':'annualTotal')} · ${esc(rateTable.academicYear)}</p>
@@ -699,7 +1244,12 @@ function renderDetail() {
       </div>${eligibleEstimate?`<button class="discount-toggle" type="button" id="discountToggle" aria-pressed="${discountActive}" aria-describedby="discountConditions">
         <span class="discount-percent" aria-hidden="true">−30%</span><span>${t(discountActive?'discountRemove':'discountApply')}</span>
       </button>`:''}</div>
-      <div class="price-parts"><span>${t('annual')} · ${fmt(row.fee)}</span>${discountActive?`<span>${t('discountSaving')} · ${fmt(row.fee-base)}</span>`:''}<span id="stipendPart" hidden></span>${row.old&&!shared?`<span>${t('previous')} · ${fmt(row.old)}</span>`: ''}</div>
+      <div class="receipt-lines">
+        <div class="receipt-line"><span>${t('annual')}</span><strong>${fmt(row.fee)}</strong></div>
+        ${discountActive?`<div class="receipt-line is-saving"><span>${t('discountSaving')}</span><strong>−${fmt(row.fee-base)}</strong></div>`:''}
+        <div class="receipt-line" id="stipendPart" hidden></div>
+        ${row.old&&!shared?`<div class="receipt-line"><span>${t('previous')}</span><strong>${fmt(row.old)}</strong></div>`:''}
+      </div>
       ${discountActive?`<p class="discount-print-note">${t('discountEstimateNote')}</p>`:''}
     </div>
     ${eligibleEstimate?`<p class="discount-conditions" id="discountConditions">${t('discountNote')} <a href="https://lex.uz/docs/-8491378" target="_blank" rel="noopener noreferrer">501 · Lex.uz</a></p>`:''}
@@ -795,7 +1345,7 @@ function renderDetail() {
     $('paidSlider').value=String(Math.min(paidValue??0,total()));
     $('paidProgress').value=total()?Math.min(100,100*(paidValue??0)/total()):0;
     $('stipendPart').hidden=!stipendValue;
-    $('stipendPart').textContent=t('stipendAmount')+' · '+fmt(stipendValue);
+    $('stipendPart').innerHTML=`<span>${esc(t('stipendAmount'))}</span><strong>+${fmt(stipendValue)}</strong>`;
     $('deadlineHint').textContent=nextIndex<0?t('end'):`${t('next')} · ${datefmt(dates[nextIndex])} · ${dateStatus(dates[nextIndex])}`;
     $('milestone').value=String(milestone);
     $('milestoneOutput').textContent=`${perc[milestone]}% · ${fmt(together(perc[milestone]))}`;
@@ -1122,19 +1672,20 @@ const messages = {
   withoutStipend:['Stipendiyasiz','Без стипендии','Without stipend'],
   copyCalculation:['Hisobni nusxalash','Копировать расчёт','Copy calculation'],
   copiedCalculation:['Hisob nusxalandi.','Расчёт скопирован.','Calculation copied.'],
-  title:['To‘lov kontrakt','Оплата по контракту','Tuition contract'],
+  faqBtn:['Yordam / FAQ','Помощь / FAQ','Help / FAQ'],
+  title:['To‘lov-kontrakt kalkulyatori','Калькулятор оплаты контракта','Tuition contract calculator'],
   university:['Toshkent davlat iqtisodiyot universiteti','Ташкентский государственный экономический университет','Tashkent State University of Economics'],
   subtitle:['Kontrakt to‘lovlari kalkulyatori','Калькулятор оплаты обучения','Tuition fee calculator'],
   intro:['Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring. ','Выберите группу или программу, чтобы узнать годовую стоимость и график оплаты.','Choose a group or programme to see its annual fee and payment schedule.'],
   updated:[`Tarif jadvali: ${datefmt(rateTable.publishedOn)} holatiga`,`Тарифы на ${datefmt(rateTable.publishedOn)}`,`Rates as of ${datefmt(rateTable.publishedOn)}`],
-  filters:['Guruh yoki yo‘nalish','Группа или программа','Group or programme'], detail:['To‘lov tafsilotlari','Детали оплаты','Payment details'],
+  filters:['Guruh yoki yo‘nalish','Группа или программа','Group or programme'], detail:['Hisob-kitob xulosasi','Итог расчёта','Calculation summary'],
   group:['Guruh kodi (ixtiyoriy)','Код группы (необязательно)','Group code (optional)'],
   groupHint:['Kodning bir qismini yozing va ro‘yxatdan tanlang.','Введите часть кода и выберите группу из списка.','Type part of the code and select a group.'],
   search:['Yo‘nalish nomi yoki shifri','Название или код программы','Programme name or code'],
   degree:['Ta’lim darajasi','Уровень обучения','Degree level'], course:['Kurs','Курс','Year'], form:['Ta’lim shakli','Форма обучения','Study mode'],
   all:['Barchasi','Все','All'], reset:['Tozalash','Сбросить','Clear'], allMajors:['Barcha yo‘nalishlarni ko‘rish','Показать все программы','Show all programmes'],
-  view:['To‘lov tafsilotlarini ko‘rish','Посмотреть детали оплаты','View payment details'],
-  print:['Chop etish / PDF','Печать / PDF','Print / PDF'],
+  view:['Hisob-kitob xulosasini ko‘rish','Посмотреть итог расчёта','View calculation summary'],
+  print:['PDF / Chop etish','PDF / Печать','PDF / Print'],
   schedule:['Yillik to‘lov jadvali','Годовой график оплаты','Annual payment schedule'],
   scheduleSource:['Umumiy reja. Shartnomangizdagi muddat yoki uzaytirish ustuvor.','Общий график. Сроки и продления в вашем договоре имеют приоритет.','General schedule. Your contract deadlines and extensions take precedence.'],
   choose:['Guruh kodini yozing yoki quyidagi yo‘nalishlardan birini tanlang.','Введите код группы или выберите одну из программ.','Enter your group code or choose a programme below.'],
@@ -1514,8 +2065,9 @@ emitSelection();
 }
 bootCalculator().catch(error=>{
   console.error('Tuition data failed to load',error);
-  for(const id of ['dataStatus','wizardRoot','statsRoot','trackerRoot','superRoot','retakeRoot','loanRoot','taxRoot']){
-    document.getElementById(id).textContent='Tariflarni yuklab bo‘lmadi. Internetga ulanib, sahifani qayta oching.';
+  for(const id of ['dataStatus','wizardRoot','statsRoot','trackerRoot','superRoot','retakeRoot','loanRoot','taxRoot','stipendiyaRoot','narxlarRoot']){
+    const el=document.getElementById(id);
+    if(el) el.textContent='Tariflarni yuklab bo‘lmadi. Internetga ulanib, sahifani qayta oching.';
   }
 });
 </script><script src="./nav.js"></script><script src="./winter.js"></script></body></html>
