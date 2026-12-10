@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const RAIL_STORAGE_KEY = 'tsue-rail-collapsed';
+
   const PRIMARY_ITEMS = [
     { id: 'kalkulyator', label: 'To‘lov-kontrakt kalkulyatori', mobileLabel: 'Kalkulyator', hash: '#kalkulyator', status: 'active' },
     { id: 'gpa-retake', label: 'GPA va Retake', mobileLabel: 'GPA/Retake', hash: '#gpa-retake', status: 'active' },
@@ -36,14 +38,14 @@
     'kredit-modul': 'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10'
   };
 
-  function makeIcon(id) {
+  function makeIcon(dPath, className = 'rail-icon') {
     const ns = 'http://www.w3.org/2000/svg';
     const glyph = document.createElementNS(ns, 'svg');
-    glyph.setAttribute('class', 'rail-icon');
+    glyph.setAttribute('class', className);
     glyph.setAttribute('viewBox', '0 0 24 24');
     glyph.setAttribute('aria-hidden', 'true');
     const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', icons[id] || icons.kalkulyator);
+    path.setAttribute('d', dPath);
     glyph.append(path);
     return glyph;
   }
@@ -60,21 +62,50 @@
     const label = document.createElement('span');
     label.className = 'rail-label';
     label.textContent = item.label;
-    node.append(makeIcon(item.id), label);
+    node.append(makeIcon(icons[item.id] || icons.kalkulyator), label);
     return node;
   }
 
   const drawer = document.getElementById('sectionDrawer');
   const menuButton = document.getElementById('sectionMenuButton');
 
-  // Desktop left sidebar rail
+  // Desktop left sidebar rail (collapsible)
   const rail = document.createElement('aside');
   rail.className = 'navigation-rail';
   rail.setAttribute('aria-label', 'Asosiy bo‘limlar');
 
-  const railHead = document.createElement('div');
+  const railTop = document.createElement('div');
+  railTop.className = 'rail-top-row';
+  const railHead = document.createElement('span');
   railHead.className = 'rail-section-title';
   railHead.textContent = 'Asosiy bo‘limlar';
+
+  const collapseBtn = document.createElement('button');
+  collapseBtn.type = 'button';
+  collapseBtn.id = 'railCollapseBtn';
+  collapseBtn.className = 'rail-collapse-btn';
+  const collapseText = document.createElement('span');
+  collapseText.className = 'rail-collapse-text';
+  collapseText.textContent = 'Yig‘ish';
+  collapseBtn.append(makeIcon('M15 6l-6 6 6 6', 'rail-icon rail-collapse-icon'), collapseText);
+
+  function setRailCollapsed(collapsed) {
+    document.body.dataset.rail = collapsed ? 'collapsed' : 'expanded';
+    collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    collapseBtn.setAttribute('aria-label', collapsed ? 'Yon menyuni kengaytirish' : 'Yon menyuni yig‘ish');
+    collapseBtn.title = collapsed ? 'Menyuni kengaytirish' : 'Menyuni yig‘ish';
+    try { localStorage.setItem(RAIL_STORAGE_KEY, collapsed ? '1' : '0'); } catch {}
+  }
+
+  let initialCollapsed = false;
+  try { initialCollapsed = localStorage.getItem(RAIL_STORAGE_KEY) === '1'; } catch {}
+  setRailCollapsed(initialCollapsed);
+
+  collapseBtn.addEventListener('click', () => {
+    setRailCollapsed(document.body.dataset.rail !== 'collapsed');
+  });
+
+  railTop.append(railHead, collapseBtn);
 
   const primaryNav = document.createElement('nav');
   primaryNav.className = 'rail-group';
@@ -92,18 +123,29 @@
   secondaryNav.dataset.sectionMenu = '';
   for (const item of SECONDARY_ITEMS) secondaryNav.append(buildNavItem(item, drawer));
 
-  rail.append(railHead, primaryNav, secondaryTitle, secondaryNav);
+  rail.append(railTop, primaryNav, secondaryTitle, secondaryNav);
   drawer.before(rail);
 
-  // Drawer menu (used on mobile when clicking "Ko‘proq" / menu button)
+  // Mobile slide-over drawer navigation (grouped primary + secondary)
   const drawerMenu = drawer.querySelector('[data-section-menu]');
   if (drawerMenu) {
-    for (const item of ALL_ITEMS) {
+    const pTitle = document.createElement('span');
+    pTitle.className = 'drawer-sub-label';
+    pTitle.textContent = 'Asosiy bo‘limlar';
+    drawerMenu.append(pTitle);
+    for (const item of PRIMARY_ITEMS) {
+      drawerMenu.append(buildNavItem(item, drawer));
+    }
+    const sTitle = document.createElement('span');
+    sTitle.className = 'drawer-sub-label drawer-sub-spaced';
+    sTitle.textContent = 'Qo‘shimcha vositalar';
+    drawerMenu.append(sTitle);
+    for (const item of SECONDARY_ITEMS) {
       drawerMenu.append(buildNavItem(item, drawer));
     }
   }
 
-  // Mobile bottom navigation bar (5 primary portal sections + drawer button)
+  // Mobile bottom navigation bar (hidden completely on desktop via CSS)
   const mobileBar = document.createElement('nav');
   mobileBar.className = 'mobile-bottom-nav';
   mobileBar.setAttribute('aria-label', 'Mobil navigatsiya');
@@ -116,29 +158,53 @@
     const label = document.createElement('span');
     label.className = 'mobile-nav-label';
     label.textContent = item.mobileLabel;
-    link.append(makeIcon(item.id), label);
+    link.append(makeIcon(icons[item.id] || icons.kalkulyator), label);
     mobileBar.append(link);
   }
   const moreBtn = document.createElement('button');
   moreBtn.type = 'button';
   moreBtn.className = 'section-menu-item mobile-nav-item mobile-more-btn';
   moreBtn.setAttribute('aria-label', 'Barcha bo‘limlar');
-  const moreSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  moreSvg.setAttribute('class', 'rail-icon');
-  moreSvg.setAttribute('viewBox', '0 0 24 24');
-  moreSvg.setAttribute('aria-hidden', 'true');
-  const morePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  morePath.setAttribute('d', 'M4 7h16 M4 12h16 M4 17h16');
-  moreSvg.append(morePath);
   const moreLabel = document.createElement('span');
   moreLabel.className = 'mobile-nav-label';
   moreLabel.textContent = 'Menyu';
-  moreBtn.append(moreSvg, moreLabel);
-  moreBtn.addEventListener('click', () => {
-    drawer.showModal();
-  });
+  moreBtn.append(makeIcon('M4 7h16 M4 12h16 M4 17h16'), moreLabel);
+  moreBtn.addEventListener('click', () => openDrawer());
   mobileBar.append(moreBtn);
   document.body.append(mobileBar);
+
+  function syncDrawerQuickActions() {
+    const themeBtn = drawer.querySelector('[data-drawer-theme]');
+    const winterBtn = drawer.querySelector('[data-drawer-winter]');
+    const realWinter = document.getElementById('winterToggle');
+    if (themeBtn) {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeBtn.textContent = isDark ? '☀ Yorug‘ rejim' : '☾ Qorong‘i rejim';
+    }
+    if (winterBtn && realWinter) {
+      winterBtn.setAttribute('aria-pressed', realWinter.getAttribute('aria-pressed') || 'false');
+    }
+  }
+
+  function openDrawer() {
+    if (!drawer || drawer.open) return;
+    syncDrawerQuickActions();
+    drawer.showModal();
+    menuButton?.setAttribute('aria-expanded', 'true');
+  }
+
+  drawer.querySelector('[data-drawer-faq]')?.addEventListener('click', () => {
+    drawer.close();
+    document.getElementById('faqOpenButton')?.click();
+  });
+  drawer.querySelector('[data-drawer-theme]')?.addEventListener('click', () => {
+    document.getElementById('theme')?.click();
+    syncDrawerQuickActions();
+  });
+  drawer.querySelector('[data-drawer-winter]')?.addEventListener('click', () => {
+    document.getElementById('winterToggle')?.click();
+    syncDrawerQuickActions();
+  });
 
   let currentHash;
   function updateRoute(announce = false) {
@@ -164,10 +230,7 @@
   }
 
   if (menuButton) {
-    menuButton.addEventListener('click', () => {
-      drawer.showModal();
-      menuButton.setAttribute('aria-expanded', 'true');
-    });
+    menuButton.addEventListener('click', () => openDrawer());
   }
   document.getElementById('sectionMenuClose')?.addEventListener('click', () => drawer.close());
   drawer.addEventListener('close', () => menuButton?.setAttribute('aria-expanded', 'false'));

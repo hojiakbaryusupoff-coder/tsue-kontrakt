@@ -4,6 +4,8 @@
   const uzNumber = new Intl.NumberFormat('uz-UZ');
   const collator = new Intl.Collator('uz', { numeric: true });
   const money = value => uzNumber.format(Math.round(Number(value) || 0)) + ' so‘m';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s || '').toLowerCase().replace(/[‘’ʻʼ`']/g, '').replace(/\s+/g, ' ').trim();
 
   const CAMPUSES = [
     {
@@ -58,25 +60,57 @@
 
   function renderStipendComparison(root, app) {
     if (!root) return;
-    const entries = app.data.map((row, id) => ({ ...row, id })).filter(row => !row.groupId && Number.isFinite(row.fee));
+    const entries = app.data
+      .map((row, id) => ({ ...row, id }))
+      .filter(row => !row.groupId && Number.isFinite(row.fee))
+      .sort((a, b) => collator.compare(a.name, b.name) || a.course - b.course || collator.compare(a.form, b.form));
+
     const current = app.getSelected?.();
-    const defaultId = current?.row && !current.row.groupId ? current.id : (entries[0]?.id ?? 0);
+    const initialRow = (current?.row && !current.row.groupId) ? { ...current.row, id: current.id } : entries[0];
 
     const STIPEND_PRESETS = [
-      { key: 'base', label: 'Bazaviy stipendiya (517 880 so‘m/oy)', monthly: 517880 },
-      { key: 'excellent', label: 'A’lochilar uchun (+20% — 621 456 so‘m/oy)', monthly: 621456 },
+      { key: 'base', label: 'Bazaviy stipendiya (569 670 so‘m/oy)', monthly: 569670 },
+      { key: 'excellent', label: 'A’lo stipendiya (+20% — 683 604 so‘m/oy)', monthly: 683604 },
       { key: 'custom', label: 'Boshqa miqdor (qo‘lda)', monthly: null }
     ];
 
     root.innerHTML = `
       <div class="portal-stack">
         <p class="meta portal-lead">Stipendiyasiz va stipendiyali kontrakt turlarini yillik to‘lov, oylik qaytim hamda 4 bosqichli to‘lov jadvali bo‘yicha solishtiring.</p>
-        <div class="portal-controls-row">
+
+        <div class="portal-selector-panel">
+          <div class="group-combobox" data-stipend-combo>
+            <label class="group-combobox-label" for="stipendSearchInput">Yo‘nalish yoki shifr bo‘yicha tezkor qidirish</label>
+            <div class="group-combobox-box">
+              <input id="stipendSearchInput" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stipendSearchList" placeholder="Masalan: Iqtisodiyot, 60410100, Moliya…" data-stipend-search>
+              <button type="button" class="group-combobox-clear" aria-label="Qidiruvni tozalash" data-stipend-clear hidden>×</button>
+              <button type="button" class="group-combobox-toggle" aria-label="Ro‘yxatni ochish" data-stipend-toggle>▾</button>
+            </div>
+            <div id="stipendSearchList" class="group-combobox-menu" role="listbox" hidden data-stipend-menu></div>
+          </div>
+
+          <div class="portal-cascade-grid">
+            <label class="portal-field">
+              <span>Ta’lim turi</span>
+              <select data-stipend-degree></select>
+            </label>
+            <label class="portal-field portal-cascade-major">
+              <span>Yo‘nalish</span>
+              <select data-stipend-name></select>
+            </label>
+            <label class="portal-field">
+              <span>Ta’lim shakli</span>
+              <select data-stipend-form></select>
+            </label>
+            <label class="portal-field">
+              <span>Kurs</span>
+              <select data-stipend-course></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="portal-controls-row portal-stipend-inputs">
           <label class="portal-field portal-field-grow">
-            <span>Yo‘nalish va kursni tanlang</span>
-            <select data-stipend-tariff></select>
-          </label>
-          <label class="portal-field">
             <span>Stipendiya turi</span>
             <select data-stipend-preset>
               ${STIPEND_PRESETS.map(p => `<option value="${p.key}">${p.label}</option>`).join('')}
@@ -84,7 +118,7 @@
           </label>
           <label class="portal-field">
             <span>Oylik stipendiya (so‘m)</span>
-            <input type="number" min="0" max="10000000" step="1000" inputmode="numeric" value="517880" data-stipend-monthly>
+            <input type="number" min="0" max="10000000" step="1000" inputmode="numeric" value="569670" data-stipend-monthly>
           </label>
         </div>
 
@@ -116,7 +150,10 @@
 
         <div class="bento-card portal-schedule-compare">
           <div class="portal-card-head">
-            <h3>Bosqichma-bosqich to‘lovlar farqi</h3>
+            <div>
+              <h3>Bosqichma-bosqich to‘lovlar farqi</h3>
+              <span class="meta" data-stipend-selected-meta></span>
+            </div>
             <button type="button" class="action" data-open-calc>Asosiy kalkulyatorda ochish</button>
           </div>
           <div class="tablewrap">
@@ -137,28 +174,65 @@
       </div>
     `;
 
-    const tariffSel = root.querySelector('[data-stipend-tariff]');
+    const comboBox = root.querySelector('[data-stipend-combo]');
+    const searchInput = root.querySelector('[data-stipend-search]');
+    const clearBtn = root.querySelector('[data-stipend-clear]');
+    const toggleBtn = root.querySelector('[data-stipend-toggle]');
+    const menuEl = root.querySelector('[data-stipend-menu]');
+
+    const degreeSel = root.querySelector('[data-stipend-degree]');
+    const nameSel = root.querySelector('[data-stipend-name]');
+    const formSel = root.querySelector('[data-stipend-form]');
+    const courseSel = root.querySelector('[data-stipend-course]');
+
     const presetSel = root.querySelector('[data-stipend-preset]');
     const monthlyInput = root.querySelector('[data-stipend-monthly]');
     const rowsEl = root.querySelector('[data-stipend-rows]');
+    const selectedMetaEl = root.querySelector('[data-stipend-selected-meta]');
     const openBtn = root.querySelector('[data-open-calc]');
 
-    const sortedEntries = [...entries].sort((a, b) =>
-      collator.compare(a.name, b.name) || a.course - b.course || collator.compare(a.form, b.form)
-    );
-    for (const item of sortedEntries) {
-      const label = `${item.name} · ${item.degree} · ${item.form} · ${item.course}-kurs (${money(item.fee)})`;
-      tariffSel.add(new Option(label, String(item.id)));
-    }
-    tariffSel.value = String(defaultId);
+    let selectedEntry = initialRow || entries[0];
+    let activeMenuIdx = -1;
+    let visibleMenuEntries = [];
 
-    function render() {
-      const row = app.data[Number(tariffSel.value)] || sortedEntries[0];
+    function syncCascade(startLevel, targetEntry = null) {
+      const steps = [
+        [degreeSel, 'degree', v => v],
+        [nameSel, 'name', v => v],
+        [formSel, 'form', v => v],
+        [courseSel, 'course', v => v + '-kurs']
+      ];
+
+      let pool = entries;
+      steps.forEach(([sel, key, labelFn], idx) => {
+        const previousVal = targetEntry ? String(targetEntry[key]) : sel.value;
+        if (idx >= startLevel) {
+          const vals = [...new Set(pool.map(r => String(r[key])))].sort(collator.compare);
+          sel.replaceChildren();
+          for (const val of vals) sel.add(new Option(labelFn(val), val));
+          sel.value = vals.includes(previousVal) ? previousVal : (vals[0] ?? '');
+          sel.disabled = vals.length === 0;
+        }
+        pool = pool.filter(r => String(r[key]) === sel.value);
+      });
+
+      selectedEntry = pool[0] || entries[0];
+      if (selectedEntry && document.activeElement !== searchInput) {
+        searchInput.value = `${selectedEntry.name} (${selectedEntry.code})`;
+        clearBtn.hidden = false;
+      }
+      renderComparison();
+    }
+
+    function renderComparison() {
+      const row = selectedEntry;
       if (!row) return;
       const monthly = Math.max(0, Number(monthlyInput.value) || 0);
       const surcharge = Math.round(monthly * 12);
       const baseFee = row.fee;
       const withFee = baseFee + surcharge;
+
+      selectedMetaEl.textContent = `${row.name} · ${row.code} · ${row.degree} · ${row.form} · ${row.course}-kurs`;
 
       root.querySelector('[data-without-total]').textContent = money(baseFee);
       root.querySelector('[data-without-q]').textContent = money(baseFee * 0.25);
@@ -182,39 +256,144 @@
       `).join('');
     }
 
+    function closeSearchMenu() {
+      menuEl.hidden = true;
+      searchInput.setAttribute('aria-expanded', 'false');
+      activeMenuIdx = -1;
+    }
+
+    function renderSearchMenu(queryText, open = true) {
+      const q = norm(queryText);
+      const words = q.split(/\s+/).filter(Boolean);
+      visibleMenuEntries = entries.filter(r => {
+        if (!words.length) return true;
+        const hay = norm(`${r.name} ${r.code} ${r.degree} ${r.form} ${r.course}-kurs`);
+        return words.every(w => hay.includes(w));
+      }).slice(0, 60);
+
+      if (!visibleMenuEntries.length) {
+        menuEl.innerHTML = '<div class="group-combobox-empty">Mos yo‘nalish topilmadi.</div>';
+      } else {
+        menuEl.innerHTML = visibleMenuEntries.map((r, idx) => {
+          const isSel = selectedEntry && r.id === selectedEntry.id;
+          const isFocused = idx === activeMenuIdx;
+          return `
+            <button type="button" role="option" class="group-combobox-option ${isSel ? 'is-selected' : ''} ${isFocused ? 'is-focused' : ''}" aria-selected="${isSel}" data-stipend-idx="${idx}">
+              <span class="group-combobox-row-top">
+                <strong>${esc(r.name)}</strong>
+                <span class="group-combobox-fee">${esc(money(r.fee))}</span>
+              </span>
+              <span class="group-combobox-row-sub">${esc(r.code)} · ${esc(r.degree)} · ${esc(r.form)} · ${r.course}-kurs</span>
+            </button>
+          `;
+        }).join('');
+      }
+      if (open) {
+        menuEl.hidden = false;
+        searchInput.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    searchInput.addEventListener('focus', () => {
+      searchInput.select();
+      renderSearchMenu('', true);
+    });
+    searchInput.addEventListener('input', () => {
+      clearBtn.hidden = !searchInput.value;
+      activeMenuIdx = -1;
+      renderSearchMenu(searchInput.value, true);
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.hidden = true;
+      searchInput.focus();
+      renderSearchMenu('', true);
+    });
+    toggleBtn.addEventListener('click', () => {
+      if (menuEl.hidden) {
+        searchInput.focus();
+        renderSearchMenu('', true);
+      } else {
+        closeSearchMenu();
+      }
+    });
+    menuEl.addEventListener('click', event => {
+      const btn = event.target.closest('[data-stipend-idx]');
+      if (!btn) return;
+      const picked = visibleMenuEntries[Number(btn.dataset.stipendIdx)];
+      if (picked) {
+        closeSearchMenu();
+        searchInput.blur();
+        syncCascade(0, picked);
+      }
+    });
+    searchInput.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (menuEl.hidden) renderSearchMenu(searchInput.value, true);
+        if (visibleMenuEntries.length) {
+          activeMenuIdx = Math.min(visibleMenuEntries.length - 1, activeMenuIdx + 1);
+          renderSearchMenu(searchInput.value, true);
+          menuEl.querySelector('.is-focused')?.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!menuEl.hidden && visibleMenuEntries.length) {
+          activeMenuIdx = Math.max(0, activeMenuIdx - 1);
+          renderSearchMenu(searchInput.value, true);
+          menuEl.querySelector('.is-focused')?.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (event.key === 'Enter' && !menuEl.hidden) {
+        const idx = activeMenuIdx >= 0 ? activeMenuIdx : (visibleMenuEntries.length === 1 ? 0 : -1);
+        if (idx >= 0 && visibleMenuEntries[idx]) {
+          event.preventDefault();
+          const picked = visibleMenuEntries[idx];
+          closeSearchMenu();
+          searchInput.blur();
+          syncCascade(0, picked);
+        }
+      } else if (event.key === 'Escape') {
+        closeSearchMenu();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!comboBox.contains(event.target)) closeSearchMenu();
+    });
+
+    [degreeSel, nameSel, formSel, courseSel].forEach((sel, idx) => {
+      sel.addEventListener('change', () => syncCascade(idx + 1));
+    });
+
     presetSel.addEventListener('change', () => {
       const found = STIPEND_PRESETS.find(p => p.key === presetSel.value);
       if (found && found.monthly !== null) {
         monthlyInput.value = String(found.monthly);
       }
-      render();
+      renderComparison();
     });
 
     monthlyInput.addEventListener('input', () => {
       const val = Number(monthlyInput.value);
       const matched = STIPEND_PRESETS.find(p => p.monthly === val);
       presetSel.value = matched ? matched.key : 'custom';
-      render();
+      renderComparison();
     });
 
-    tariffSel.addEventListener('change', render);
     openBtn.addEventListener('click', () => {
-      const id = Number(tariffSel.value);
-      if (Number.isInteger(id)) app.openInCalculator({ id });
+      if (selectedEntry && Number.isInteger(selectedEntry.id)) {
+        app.openInCalculator({ id: selectedEntry.id });
+      }
     });
 
     window.addEventListener('tsue:selection', event => {
       const sel = event.detail;
       if (sel?.row && !sel.row.groupId && sel.id !== null) {
-        const str = String(sel.id);
-        if ([...tariffSel.options].some(o => o.value === str)) {
-          tariffSel.value = str;
-          render();
-        }
+        const matched = entries.find(e => e.id === sel.id);
+        if (matched) syncCascade(0, matched);
       }
     });
 
-    render();
+    syncCascade(0, initialRow);
   }
 
   function renderCampuses(root) {
@@ -513,7 +692,6 @@
     const app = event.detail;
     renderStipendComparison(document.getElementById('stipendiyaRoot'), app);
     renderTariffTable(document.getElementById('narxlarRoot'), app);
-    // Re-sync language segmented buttons after calculator restores saved language
     const langSelect = document.getElementById('language');
     if (langSelect) {
       for (const btn of document.querySelectorAll('[data-lang-pill]')) {
