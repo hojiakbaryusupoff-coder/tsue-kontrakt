@@ -1374,20 +1374,61 @@ function renderDetail() {
       <button class="action secondary" type="button" id="todayBtn">${t('today')}</button>
     </div></details>
     <div class="actions detail-actions">
-      <details><summary>${t('calendar')}</summary>
-        <div class="calendar-box">
-          <div class="calendar-group">
-            <strong>${t('localCalendar')}</strong>
-            <p>${t('localCalendarHint')}</p>
-            <div><button type="button" class="action secondary" id="calendarBtn">${t('localCalendarBtn')}</button></div>
+      <div class="calendar-popover-wrap" data-cal-wrap>
+        <button type="button" class="action secondary calendar-trigger-btn" id="calendarPopoverBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendarPopover">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span>${t('calendar')}</span>
+          <span class="calendar-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="calendarPopover" class="calendar-popover" role="dialog" aria-labelledby="calendarPopoverTitle" hidden>
+          <div class="calendar-popover-head">
+            <div>
+              <h4 id="calendarPopoverTitle">${t('calendar')}</h4>
+              <p>Muddatdan 3 kun oldin eslatma bilan barcha to‘lov sanalarini saqlang.</p>
+            </div>
+            <button type="button" class="calendar-popover-close" id="calendarPopoverClose" aria-label="Yopish">×</button>
           </div>
-          <div class="calendar-group">
-            <strong>${t('googleCalendar')}</strong>
-            <p>${t('googleCalendarHint')}</p>
-            <div class="section-actions" id="googleDates"></div>
+          <div class="calendar-popover-options">
+            <button type="button" class="calendar-opt-btn" id="calendarBtn">
+              <span class="calendar-opt-icon is-apple" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>
+              </span>
+              <span class="calendar-opt-copy">
+                <strong>iPhone / Mac kalendari (.ics)</strong>
+                <span>Barcha 4 to‘lov muddatini bitta faylga yuklab olish</span>
+              </span>
+              <span class="calendar-opt-action" aria-hidden="true">↓</span>
+            </button>
+
+            <div class="calendar-opt-group">
+              <button type="button" class="calendar-opt-btn" id="calendarGoogleToggle" aria-expanded="false" aria-controls="googleDatesPanel">
+                <span class="calendar-opt-icon is-google" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+                </span>
+                <span class="calendar-opt-copy">
+                  <strong>Google Calendar</strong>
+                  <span>25%, 50%, 75%, 100% muddatlarni 1 bosishda qo‘shish</span>
+                </span>
+                <span class="calendar-opt-caret" aria-hidden="true">▾</span>
+              </button>
+              <div id="googleDatesPanel" class="calendar-gcal-panel" hidden>
+                <div class="calendar-gcal-list" id="googleDates"></div>
+              </div>
+            </div>
+
+            <button type="button" class="calendar-opt-btn" id="calendarSubscribeCopy">
+              <span class="calendar-opt-icon is-link" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <span class="calendar-opt-copy">
+                <strong>Obuna havolasini nusxalash</strong>
+                <span>Kalendarga avtomatik ulanish uchun .ics havola</span>
+              </span>
+              <span class="calendar-opt-status" id="calendarSubBadge" aria-live="polite">Nusxalash</span>
+            </button>
           </div>
         </div>
-      </details>
+      </div>
       <button type="button" class="action secondary" id="copySummary">${t('copyCalculation')}</button>
       <button type="button" class="action secondary" id="copyBtn">${t('link')}</button>
       <a id="telegramCalculation" class="action secondary" href="${esc(shareUrl())}" target="_blank" rel="noopener noreferrer">${t('telegram')}</a>
@@ -1457,6 +1498,19 @@ function renderDetail() {
     renderDetail();
     $('discountToggle').focus({preventScroll:true});
   });
+  const activeGroupCode=groups[groupKey]?.code||'';
+  const calendarLabel=activeGroupCode||academic(major);
+  function calendarSubscriptionUrl(){
+    const items=schedule();
+    const url=new URL('./api/calendar.ics',location.href);
+    if(activeGroupCode) url.searchParams.set('group',activeGroupCode);
+    url.searchParams.set('program',academic(major));
+    url.searchParams.set('dates',items.map(item=>item.due).join(','));
+    url.searchParams.set('amounts',items.map(item=>Math.round(item.amount)).join(','));
+    url.searchParams.set('percents',items.map(item=>item.percent).join(','));
+    if(discountActive) url.searchParams.set('discount','1');
+    return url.href;
+  }
   function refreshGoogleDates(){
   $('googleDates').replaceChildren();
   for(const entry of schedule()){
@@ -1466,17 +1520,126 @@ function renderDetail() {
     next.setUTCDate(next.getUTCDate()+1);
     const end=next.toISOString().slice(0,10).replaceAll('-','');
     const link=document.createElement('a');
-    link.className='action secondary';
+    link.className='calendar-gcal-link';
     link.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({
-      action:'TEMPLATE',text:'TDIU kontrakt · '+entry.percent+'% ('+fmt(entry.amount)+')',dates:start+'/'+end,
-      details:academic(row.name)+' — '+fmt(entry.amount)+' · '+datefmt(entry.due)+'\n'+t('scheduleSource')
+      action:'TEMPLATE',
+      text:`TDIU Kontrakt to‘lovi (${entry.percent}%) — ${calendarLabel}`,
+      dates:start+'/'+end,
+      details:[
+        activeGroupCode?`Guruh: ${activeGroupCode}`:'',
+        `Yo‘nalish: ${academic(major)}`,
+        `To‘lov summasi (${entry.percent}%): ${fmt(entry.amount)}`,
+        `Jami (${entry.percent}%): ${fmt(entry.total)}`,
+        `Muddat: ${datefmt(entry.due)}`,
+        t('scheduleSource')
+      ].filter(Boolean).join('\n')
     });
     link.target='_blank';link.rel='noopener noreferrer';
-    link.textContent='Google: '+entry.percent+'% · '+datefmt(entry.due);
+    const leftSpan=document.createElement('span');
+    leftSpan.textContent=`${entry.percent}% · ${datefmt(entry.due)}`;
+    const rightSpan=document.createElement('span');
+    rightSpan.className='calendar-gcal-link-meta';
+    rightSpan.textContent=fmt(entry.amount);
+    link.append(leftSpan,rightSpan);
     $('googleDates').append(link);
   }
   }
-  $('calendarBtn').addEventListener('click',()=>downloadCalendar({...row,baseFee:row.fee,fee:row.fee+stipendValue,saving,discountActive}));
+
+  if(window._tsueCalPopoverAbort) window._tsueCalPopoverAbort.abort();
+  const calAbort=new AbortController();
+  window._tsueCalPopoverAbort=calAbort;
+  const calWrap=$('detail').querySelector('[data-cal-wrap]');
+  const calTrigger=$('calendarPopoverBtn');
+  const calPopover=$('calendarPopover');
+  const calClose=$('calendarPopoverClose');
+  const gcalToggle=$('calendarGoogleToggle');
+  const gcalPanel=$('googleDatesPanel');
+  const subCopyBtn=$('calendarSubscribeCopy');
+  const subBadge=$('calendarSubBadge');
+
+  function positionCalendarPopover(){
+    if(!calTrigger||!calPopover) return;
+    calPopover.style.left='0px';
+    calPopover.style.right='auto';
+    calPopover.style.top='calc(100% + 8px)';
+    calPopover.style.bottom='auto';
+    requestAnimationFrame(()=>{
+      const rect=calPopover.getBoundingClientRect();
+      const vw=window.innerWidth;
+      const vh=window.innerHeight;
+      const margin=12;
+      if(rect.right>vw-margin){
+        const shift=rect.right-(vw-margin);
+        const trigRect=calTrigger.getBoundingClientRect();
+        const clampedLeft=Math.max(-trigRect.left+margin,-shift);
+        calPopover.style.left=clampedLeft+'px';
+      }
+      const afterRect=calPopover.getBoundingClientRect();
+      if(afterRect.left<margin){
+        calPopover.style.left=(margin-calTrigger.getBoundingClientRect().left)+'px';
+      }
+      if(afterRect.bottom>vh-margin&&calTrigger.getBoundingClientRect().top>afterRect.height+24){
+        calPopover.style.top='auto';
+        calPopover.style.bottom='calc(100% + 8px)';
+      }
+    });
+  }
+  function openCalendarPopover(){
+    calPopover.hidden=false;
+    calTrigger.setAttribute('aria-expanded','true');
+    positionCalendarPopover();
+  }
+  function closeCalendarPopover(restoreFocus=false){
+    if(calPopover.hidden) return;
+    calPopover.hidden=true;
+    calTrigger.setAttribute('aria-expanded','false');
+    if(restoreFocus) calTrigger.focus({preventScroll:true});
+  }
+
+  calTrigger.addEventListener('click',event=>{
+    event.stopPropagation();
+    if(calPopover.hidden) openCalendarPopover();
+    else closeCalendarPopover();
+  },{signal:calAbort.signal});
+  calClose.addEventListener('click',()=>closeCalendarPopover(true),{signal:calAbort.signal});
+  gcalToggle.addEventListener('click',()=>{
+    const opening=gcalPanel.hidden;
+    gcalPanel.hidden=!opening;
+    gcalToggle.setAttribute('aria-expanded',String(opening));
+    positionCalendarPopover();
+  },{signal:calAbort.signal});
+  document.addEventListener('click',event=>{
+    if(!calPopover.hidden&&calWrap&&!calWrap.contains(event.target)) closeCalendarPopover();
+  },{signal:calAbort.signal});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!calPopover.hidden){
+      event.preventDefault();
+      closeCalendarPopover(true);
+    }
+  },{signal:calAbort.signal});
+  window.addEventListener('resize',()=>{
+    if(!calPopover.hidden) positionCalendarPopover();
+  },{signal:calAbort.signal});
+
+  $('calendarBtn').addEventListener('click',()=>{
+    downloadCalendar({...row,name:academic(major),groupCode:activeGroupCode,baseFee:row.fee,fee:row.fee+stipendValue,saving,discountActive});
+    closeCalendarPopover();
+  },{signal:calAbort.signal});
+  let subBadgeTimer=null;
+  subCopyBtn.addEventListener('click',async()=>{
+    const subUrl=calendarSubscriptionUrl();
+    try { await navigator.clipboard.writeText(subUrl); }
+    catch { window.prompt('Kalendar obuna havolasi:',subUrl); }
+    subBadge.textContent='Havola nusxalandi!';
+    subBadge.classList.add('is-copied');
+    $('actionStatus').textContent='Havola nusxalandi!';
+    clearTimeout(subBadgeTimer);
+    subBadgeTimer=setTimeout(()=>{
+      subBadge.textContent='Nusxalash';
+      subBadge.classList.remove('is-copied');
+    },2500);
+  },{signal:calAbort.signal});
+
   $('copyBtn').addEventListener('click',copyPageLink);
   $('copySummary').addEventListener('click',async()=>{
     try {await navigator.clipboard.writeText(summary()+'\n'+location.href);$('actionStatus').textContent=t('copiedCalculation');}
@@ -2023,13 +2186,37 @@ function icsEscape(value) {
 }
 function calendarText(row) {
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TSUE Tuition Calculator//Payment Schedule//EN','CALSCALE:GREGORIAN'];
-  paymentSchedule(row.fee,row.saving,row.baseFee).forEach(({percent:pct,amount:installment},i)=>{
-    lines.push('BEGIN:VEVENT',`UID:${row.i}-${dates[i]}@tsue-tuition`,`DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${dates[i].replace(/-/g,'')}`,
-      `SUMMARY:${icsEscape(t('schedule')+' · '+pct+'%')}`,
-      `DESCRIPTION:${icsEscape(academic(row.name)+' — '+fmt(installment)+'\n'+t('scheduleSource')+(row.discountActive?'\n'+t('discountEstimateNote'):''))}`,
-      'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY',`DESCRIPTION:${icsEscape(t('schedule'))}`,
+  const calTarget=row.groupCode||row.name||'TDIU';
+  const lines=[
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//TSUE Tuition Calculator//Payment Schedule//UZ',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${icsEscape('TDIU Kontrakt ('+calTarget+')')}`,
+    'X-WR-TIMEZONE:Asia/Tashkent'
+  ];
+  paymentSchedule(row.fee,row.saving,row.baseFee).forEach(({percent:pct,amount:installment,due},i)=>{
+    const d=due||dates[i];
+    const start=d.replace(/-/g,'');
+    const next=new Date(d+'T00:00:00Z');
+    next.setUTCDate(next.getUTCDate()+1);
+    const end=Number.isFinite(next.getTime())?next.toISOString().slice(0,10).replace(/-/g,''):start;
+    const summaryTitle=`TDIU Kontrakt to‘lovi (${pct}%) — ${calTarget}`;
+    const desc=[
+      row.groupCode?`Guruh: ${row.groupCode}`:'',
+      `Yo‘nalish: ${row.name}`,
+      `To‘lov summasi (${pct}%): ${fmt(installment)}`,
+      `Muddat: ${datefmt(d)}`,
+      row.discountActive?t('discountEstimateNote'):'',
+      t('scheduleSource')
+    ].filter(Boolean).join('\n');
+    lines.push('BEGIN:VEVENT',`UID:${row.i}-${d}-${pct}@tsue-tuition`,`DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${start}`,
+      `DTEND;VALUE=DATE:${end}`,
+      `SUMMARY:${icsEscape(summaryTitle)}`,
+      `DESCRIPTION:${icsEscape(desc)}`,
+      'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY',`DESCRIPTION:${icsEscape(summaryTitle+' (3 kun qoldi)')}`,
       'END:VALARM','END:VEVENT');
   });
   lines.push('END:VCALENDAR');

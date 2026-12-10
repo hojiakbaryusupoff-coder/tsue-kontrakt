@@ -167,6 +167,140 @@ app.get('/api/sheets-data', async (req, res) => {
   });
 });
 
+function sanitizeCalText(value, maxLen = 120) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function icsEscape(value) {
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/([,;])/g, '\\$1');
+}
+
+function foldIcsLine(line) {
+  const encoder = new TextEncoder();
+  let folded = '';
+  let part = '';
+  for (const char of line) {
+    if (encoder.encode(part + char).length > 75) {
+      folded += part + '\r\n';
+      part = ' ';
+    }
+    part += char;
+  }
+  return folded + part;
+}
+
+function formatUzMoney(amount) {
+  return new Intl.NumberFormat('uz-UZ').format(Math.round(amount)) + ' so‘m';
+}
+
+app.get('/api/calendar.ics', (req, res) => {
+  const DEFAULT_DATES = ['2026-11-15', '2026-12-31', '2027-03-01', '2027-05-01'];
+  const DEFAULT_PERCENTS = [25, 50, 75, 100];
+
+  const group = sanitizeCalText(req.query.group, 80);
+  const program = sanitizeCalText(req.query.program, 140);
+  const discount = req.query.discount === '1';
+
+  const rawDates = typeof req.query.dates === 'string' && req.query.dates.trim()
+    ? req.query.dates.split(',').slice(0, 8)
+    : DEFAULT_DATES;
+  const rawAmounts = typeof req.query.amounts === 'string' && req.query.amounts.trim()
+    ? req.query.amounts.split(',').slice(0, 8)
+    : [];
+  const rawPercents = typeof req.query.percents === 'string' && req.query.percents.trim()
+    ? req.query.percents.split(',').slice(0, 8)
+    : DEFAULT_PERCENTS.map(String);
+
+  const events = [];
+  for (let i = 0; i < rawDates.length; i++) {
+    const due = sanitizeCalText(rawDates[i], 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) continue;
+    const startObj = new Date(due + 'T00:00:00Z');
+    if (!Number.isFinite(startObj.getTime())) continue;
+    const endObj = new Date(startObj.getTime());
+    endObj.setUTCDate(endObj.getUTCDate() + 1);
+
+    const startCompact = due.replaceAll('-', '');
+    const endCompact = endObj.toISOString().slice(0, 10).replaceAll('-', '');
+
+    const pctRaw = Number(rawPercents[i] ?? DEFAULT_PERCENTS[i] ?? Math.round(((i + 1) * 100) / rawDates.length));
+    const pct = Number.isFinite(pctRaw) && pctRaw > 0 && pctRaw <= 100 ? Math.round(pctRaw) : 25;
+
+    const amtRaw = Number(rawAmounts[i]);
+    const hasAmount = rawAmounts[i] !== undefined && rawAmounts[i] !== '' && Number.isFinite(amtRaw) && amtRaw >= 0 && amtRaw <= 1e10;
+
+    const targetLabel = group || program || 'TDIU';
+    const summaryTitle = `TDIU Kontrakt to‘lovi (${pct}%) — ${targetLabel}`;
+    const descParts = [
+      group ? `Guruh: ${group}` : '',
+      program ? `Yo‘nalish: ${program}` : '',
+      hasAmount ? `Bosqich to‘lovi (${pct}%): ${formatUzMoney(amtRaw)}` : `To‘lov bosqichi: ${pct}%`,
+      `Muddat: ${due.split('-').reverse().join('.')}`,
+      discount ? '30% taxminiy chegirma inobatga olingan.' : '',
+      'Umumiy reja. Shartnomangizdagi muddatlar ustuvor.'
+    ].filter(Boolean);
+
+    const safeUidKey = (group || program || 'tdiu').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || 'tdiu';
+    events.push({
+      uid: `tsue-${safeUidKey}-${pct}-${startCompact}@tsue-tuition`,
+      startCompact,
+      endCompact,
+      summaryTitle,
+      description: descParts.join('\n')
+    });
+  }
+
+  if (!events.length) {
+    return res.status(400).type('text/plain; charset=utf-8').send('Invalid calendar parameters');
+  }
+
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z/, 'Z');
+  const calName = group ? `TDIU Kontrakt (${group})` : (program ? `TDIU Kontrakt (${program})` : 'TDIU Kontrakt muddatlari');
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//TSUE Tuition Calculator//Payment Schedule//UZ',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${icsEscape(calName)}`,
+    'X-WR-TIMEZONE:Asia/Tashkent'
+  ];
+
+  for (const ev of events) {
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${ev.uid}`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${ev.startCompact}`,
+      `DTEND;VALUE=DATE:${ev.endCompact}`,
+      `SUMMARY:${icsEscape(ev.summaryTitle)}`,
+      `DESCRIPTION:${icsEscape(ev.description)}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-P3D',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${icsEscape(ev.summaryTitle + ' (3 kun qoldi)')}`,
+      'END:VALARM',
+      'END:VEVENT'
+    );
+  }
+
+  lines.push('END:VCALENDAR');
+  const body = lines.map(foldIcsLine).join('\r\n') + '\r\n';
+
+  res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
+  res.setHeader('Content-Disposition', 'inline; filename="tdiu-kontrakt-kalendar.ics"');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  return res.send(body);
+});
+
 app.use(express.static(__dirname, {
   extensions: ['html'],
 }));
