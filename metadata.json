@@ -1,5 +1,6 @@
 {
   "name": "TDIU kontrakt narxi 2026/2027 — kontrakt kalkulyatori",
   "description": "TDIU kontrakt narxi 2026/2027. Guruh yoki yo‘nalish bo‘yicha yillik bazaviy kontrakt summasi, to‘lov muddatlari va hisob-kitob.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

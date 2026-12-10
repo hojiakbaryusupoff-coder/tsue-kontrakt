@@ -204,33 +204,109 @@
   mobileBar.append(moreBtn);
   document.body.append(mobileBar);
 
-  // Floating bottom-right AI Yordamchi button + glassmorphic preview card (visible across all pages)
+  // Live floating, draggable & dismissible AI Yordamchi assistant widget
+  const AI_POS_KEY = 'tsue-ai-widget-pos-v1';
+  const AI_MINIMIZED_KEY = 'tsue-ai-widget-min-v1';
+  const AI_HISTORY_KEY = 'tsue-ai-chat-history-v1';
+
+  const QUICK_QUESTIONS = [
+    {
+      label: 'Retake narxi qanday hisoblanadi?',
+      answer(ctx) {
+        const credits = ctx?.form && String(ctx.form).toLowerCase().includes('sirtqi') ? 48
+          : (ctx?.form && String(ctx.form).toLowerCase().includes('kechki') ? 48 : 60);
+        const fmtSum = val => new Intl.NumberFormat('uz-UZ').format(Math.round(val)) + ' so‘m';
+        let extra = '';
+        if (ctx?.annualBaseFee) {
+          const perCredit = ctx.annualBaseFee / credits;
+          extra = `\n\nSizning tanlovingiz (${ctx.group || ctx.program || 'joriy tarif'}) bo‘yicha:\n• Yillik bazaviy kontrakt: ${fmtSum(ctx.annualBaseFee)}\n• 1 kredit narxi (~${credits} kredit/yil): ${fmtSum(perCredit)}\n• Masalan, 6 kreditlik fan retake: ${fmtSum(perCredit * 6)}`;
+        }
+        return `Retake (qayta o‘qish) narxi quyidagi formula bilan hisoblanadi:\n1 kredit narxi = Yillik bazaviy kontrakt / Yillik kreditlar soni\nRetake summasi = 1 kredit narxi × Fan krediti\n\nOdatda kunduzgi ta’limda yillik kredit 60 ta, sirtqi va 5 yillik kechki ta’limda 48 ta bo‘ladi.${extra}`;
+      }
+    },
+    {
+      label: 'To‘lov muddatlari qachon?',
+      answer() {
+        return 'TDIU shartnoma to‘lovlari 4 ta bosqichda amalga oshiriladi:\n• 25% — 15-noyabrgacha\n• 50% — 31-dekabrgacha\n• 75% — 1-martgacha\n• 100% — 1-maygacha\n\nIzoh: Bu umumiy reja bo‘lib, shaxsiy shartnomangizdagi sanalar ustuvor hisoblanadi.';
+      }
+    },
+    {
+      label: 'Stipendiya qancha?',
+      answer() {
+        return 'Hozirgi stipendiya miqdorlari:\n• Bazaviy stipendiya: oyiga 609 584 so‘m (12 oyda 7 315 008 so‘m)\n• A’lo stipendiya (+20%): oyiga 731 501 so‘m\n\n"Stipendiya taqqoslash" bo‘limida stipendiyali va stipendiyasiz kontrakt farqini batafsil ko‘rishingiz mumkin.';
+      }
+    },
+    {
+      label: 'GPA 5 necha ball?',
+      answer() {
+        return 'Kredit-modul tizimidagi baholash mezonlari:\n• 90–100 ball — 5 (A’lo)\n• 71–89 ball — 4 (Yaxshi)\n• 60–70 ball — 3 (Qoniqarli)\n• 60 balldan past — Retake (qarzdorlik)\n\n"Kredit-modul (GPA va Retake)" bo‘limida fanlaringiz ballini kiritib umumiy GPA ni hisoblashingiz mumkin.';
+      }
+    }
+  ];
+
+  function collectAppContext() {
+    const app = window.TSUEApp;
+    const sel = app && typeof app.getSelected === 'function' ? app.getSelected() : null;
+    const row = sel?.row || null;
+    const ctx = {
+      section: document.body.dataset.section || 'kalkulyator'
+    };
+    const groupInput = document.getElementById('group')?.value?.trim();
+    if (sel?.group || groupInput) ctx.group = sel?.group || groupInput;
+    if (row?.name) ctx.program = row.name;
+    const degreeVal = row?.degree || document.getElementById('degree')?.value;
+    const formVal = row?.form || document.getElementById('form')?.value;
+    const courseVal = row?.course || document.getElementById('course')?.value;
+    if (degreeVal) ctx.degree = String(degreeVal);
+    if (formVal) ctx.form = String(formVal);
+    if (courseVal) ctx.course = String(courseVal);
+    if (row?.fee) {
+      const discountEl = document.getElementById('discount');
+      const discounted = Boolean(discountEl?.checked);
+      ctx.discounted = discounted;
+      ctx.annualBaseFee = discounted ? Math.round(row.fee * 0.7) : Math.round(row.fee);
+    }
+    if (sel?.total) ctx.annualTotalFee = Math.round(sel.total);
+    return ctx;
+  }
+
+  function loadStoredPosition() {
+    try {
+      const raw = localStorage.getItem(AI_POS_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (Number.isFinite(parsed?.left) && Number.isFinite(parsed?.top)) {
+        return { left: parsed.left, top: parsed.top };
+      }
+    } catch {}
+    return null;
+  }
+
+  function loadHistory() {
+    try {
+      const raw = sessionStorage.getItem(AI_HISTORY_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .filter(m => m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim())
+          .slice(-6);
+      }
+    } catch {}
+    return [];
+  }
+
+  function saveHistory(items) {
+    try {
+      sessionStorage.setItem(AI_HISTORY_KEY, JSON.stringify(items.slice(-6)));
+    } catch {}
+  }
+
   const floatingWrap = document.createElement('div');
   floatingWrap.className = 'floating-ai-wrap';
 
-  const floatingCard = document.createElement('div');
-  floatingCard.id = 'floatingAiCard';
-  floatingCard.className = 'floating-ai-card';
-  floatingCard.setAttribute('role', 'dialog');
-  floatingCard.setAttribute('aria-label', 'AI Yordamchi haqida');
-  floatingCard.hidden = true;
-
-  const cardHead = document.createElement('div');
-  cardHead.className = 'floating-ai-card-head';
-  const cardBadge = document.createElement('span');
-  cardBadge.className = 'floating-ai-card-badge';
-  cardBadge.textContent = 'Tez orada';
-  const cardClose = document.createElement('button');
-  cardClose.type = 'button';
-  cardClose.className = 'floating-ai-close';
-  cardClose.setAttribute('aria-label', 'Yopish');
-  cardClose.textContent = '×';
-  cardHead.append(cardBadge, cardClose);
-
-  const cardBody = document.createElement('p');
-  cardBody.className = 'floating-ai-card-text';
-  cardBody.textContent = 'AI Yordamchi tez orada ishga tushadi: kredit-modul, kontrakt va kampus bo‘yicha tezkor savol-javoblar';
-  floatingCard.append(cardHead, cardBody);
+  const pillWrap = document.createElement('div');
+  pillWrap.className = 'floating-ai-pill-wrap';
 
   const floatingBtn = document.createElement('button');
   floatingBtn.type = 'button';
@@ -238,35 +314,397 @@
   floatingBtn.className = 'floating-ai-btn';
   floatingBtn.setAttribute('aria-expanded', 'false');
   floatingBtn.setAttribute('aria-controls', 'floatingAiCard');
-  floatingBtn.setAttribute('aria-label', 'AI Yordamchi — Tez orada');
+  floatingBtn.setAttribute('aria-label', 'AI Yordamchi chatini ochish');
 
   const btnIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z', 'floating-ai-icon');
   const btnText = document.createElement('span');
   btnText.className = 'floating-ai-label';
   btnText.textContent = 'AI Yordamchi';
-  const btnTag = document.createElement('span');
-  btnTag.className = 'floating-ai-tag';
-  btnTag.textContent = 'Tez orada';
-  floatingBtn.append(btnIcon, btnText, btnTag);
+  const btnPulse = document.createElement('span');
+  btnPulse.className = 'floating-ai-live-dot';
+  btnPulse.setAttribute('aria-hidden', 'true');
+  floatingBtn.append(btnIcon, btnText, btnPulse);
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.id = 'floatingAiDismiss';
+  dismissBtn.className = 'floating-ai-dismiss';
+  dismissBtn.setAttribute('aria-label', 'AI tugmasini chetga yashirish');
+  dismissBtn.title = 'Yashirish';
+  dismissBtn.textContent = '×';
+
+  pillWrap.append(floatingBtn, dismissBtn);
+
+  // Minimized right-edge restore tab
+  const edgeTab = document.createElement('button');
+  edgeTab.type = 'button';
+  edgeTab.id = 'floatingAiEdgeTab';
+  edgeTab.className = 'floating-ai-edge-tab';
+  edgeTab.setAttribute('aria-label', 'AI Yordamchini qayta ochish');
+  edgeTab.title = 'AI Yordamchi';
+  edgeTab.hidden = true;
+  const edgeIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z', 'floating-ai-edge-icon');
+  const edgeLabel = document.createElement('span');
+  edgeLabel.textContent = 'AI';
+  edgeTab.append(edgeIcon, edgeLabel);
+
+  // Glassmorphic chat popover
+  const floatingCard = document.createElement('div');
+  floatingCard.id = 'floatingAiCard';
+  floatingCard.className = 'floating-ai-card';
+  floatingCard.setAttribute('role', 'dialog');
+  floatingCard.setAttribute('aria-label', 'AI Yordamchi suhbati');
+  floatingCard.hidden = true;
+
+  const cardHead = document.createElement('div');
+  cardHead.className = 'floating-ai-card-head';
+
+  const cardTitleWrap = document.createElement('div');
+  cardTitleWrap.className = 'floating-ai-head-brand';
+  const headIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z', 'floating-ai-head-icon');
+  const headTextGroup = document.createElement('div');
+  headTextGroup.className = 'floating-ai-head-titles';
+  const headTitle = document.createElement('strong');
+  headTitle.textContent = 'AI Yordamchi';
+  const headSub = document.createElement('span');
+  headSub.textContent = 'TDIU virtual maslahatchi';
+  headTextGroup.append(headTitle, headSub);
+  cardTitleWrap.append(headIcon, headTextGroup);
+
+  const headActions = document.createElement('div');
+  headActions.className = 'floating-ai-head-actions';
+  const clearChatBtn = document.createElement('button');
+  clearChatBtn.type = 'button';
+  clearChatBtn.className = 'floating-ai-clear';
+  clearChatBtn.setAttribute('aria-label', 'Suhbatni tozalash');
+  clearChatBtn.title = 'Tozalash';
+  clearChatBtn.textContent = 'Tozalash';
+  const cardClose = document.createElement('button');
+  cardClose.type = 'button';
+  cardClose.className = 'floating-ai-close';
+  cardClose.setAttribute('aria-label', 'Suhbat oynasini yopish');
+  cardClose.textContent = '×';
+  headActions.append(clearChatBtn, cardClose);
+  cardHead.append(cardTitleWrap, headActions);
+
+  const chipsWrap = document.createElement('div');
+  chipsWrap.className = 'floating-ai-chips';
+  chipsWrap.setAttribute('aria-label', 'Tezkor savollar');
+
+  const messagesBox = document.createElement('div');
+  messagesBox.className = 'floating-ai-messages';
+  messagesBox.setAttribute('aria-live', 'polite');
+
+  const form = document.createElement('form');
+  form.className = 'floating-ai-form';
+  const inputWrap = document.createElement('div');
+  inputWrap.className = 'floating-ai-input-wrap';
+  const chatInput = document.createElement('input');
+  chatInput.type = 'text';
+  chatInput.id = 'floatingAiInput';
+  chatInput.className = 'floating-ai-input';
+  chatInput.maxLength = 300;
+  chatInput.placeholder = 'Savolingizni yozing...';
+  chatInput.autocomplete = 'off';
+  chatInput.setAttribute('aria-label', 'AI Yordamchiga savol yozish');
+
+  const sendBtn = document.createElement('button');
+  sendBtn.type = 'submit';
+  sendBtn.className = 'floating-ai-send';
+  sendBtn.setAttribute('aria-label', 'Yuborish');
+  sendBtn.append(makeIcon('M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z', 'floating-ai-send-icon'));
+
+  const charHint = document.createElement('div');
+  charHint.className = 'floating-ai-char-hint';
+  charHint.hidden = true;
+
+  inputWrap.append(chatInput, sendBtn);
+  form.append(inputWrap, charHint);
+  floatingCard.append(cardHead, chipsWrap, messagesBox, form);
+
+  let chatHistory = loadHistory();
+  let isSending = false;
+
+  function renderMessages() {
+    messagesBox.replaceChildren();
+    if (!chatHistory.length) {
+      const welcome = document.createElement('div');
+      welcome.className = 'floating-ai-msg is-model is-welcome';
+      welcome.textContent = 'Assalomu alaykum! Men TDIU To‘lov-kontrakt, stipendiya va kredit-modul bo‘yicha virtual maslahatchiman. Savolingizni yozing yoki yuqoridagi tezkor tugmalardan birini tanlang.';
+      messagesBox.append(welcome);
+    } else {
+      for (const item of chatHistory) {
+        const bubble = document.createElement('div');
+        bubble.className = `floating-ai-msg ${item.role === 'user' ? 'is-user' : 'is-model'}`;
+        bubble.textContent = item.text;
+        messagesBox.append(bubble);
+      }
+    }
+    if (isSending) {
+      const typing = document.createElement('div');
+      typing.className = 'floating-ai-msg is-model floating-ai-typing';
+      typing.setAttribute('aria-label', 'Javob yozilmoqda');
+      for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'floating-ai-typing-dot';
+        typing.append(dot);
+      }
+      messagesBox.append(typing);
+    }
+    clearChatBtn.hidden = chatHistory.length === 0;
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  function pushChatMessage(role, text) {
+    chatHistory.push({ role, text: String(text || '').trim() });
+    if (chatHistory.length > 6) {
+      chatHistory = chatHistory.slice(-6);
+    }
+    saveHistory(chatHistory);
+    renderMessages();
+  }
+
+  for (const chip of QUICK_QUESTIONS) {
+    const chipBtn = document.createElement('button');
+    chipBtn.type = 'button';
+    chipBtn.className = 'floating-ai-chip';
+    chipBtn.textContent = chip.label;
+    chipBtn.addEventListener('click', () => {
+      if (isSending) return;
+      const ctx = collectAppContext();
+      pushChatMessage('user', chip.label);
+      pushChatMessage('model', chip.answer(ctx));
+    });
+    chipsWrap.append(chipBtn);
+  }
+
+  renderMessages();
+
+  function positionAiPopover() {
+    if (floatingCard.hidden) return;
+    const btnRect = pillWrap.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const margin = 10;
+
+    floatingCard.style.maxHeight = `${Math.max(240, vh - margin * 2)}px`;
+    const cardW = Math.min(352, vw - margin * 2);
+    floatingCard.style.width = `${cardW}px`;
+    const cardRect = floatingCard.getBoundingClientRect();
+    const cardH = Math.min(cardRect.height || 430, vh - margin * 2);
+
+    const spaceAbove = btnRect.top - margin;
+    const spaceBelow = vh - btnRect.bottom - margin;
+    let top;
+    if (spaceAbove >= cardH + 10 || spaceAbove >= spaceBelow) {
+      top = Math.max(margin, btnRect.top - cardH - 10);
+    } else {
+      top = Math.min(vh - cardH - margin, btnRect.bottom + 10);
+    }
+
+    let left = btnRect.right - cardW;
+    if (left < margin) left = margin;
+    if (left + cardW > vw - margin) left = vw - cardW - margin;
+
+    floatingCard.style.left = `${Math.round(left)}px`;
+    floatingCard.style.top = `${Math.round(top)}px`;
+  }
+
+  function applyClampedPosition(left, top, save = false) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = pillWrap.getBoundingClientRect();
+    const width = rect.width || 168;
+    const height = rect.height || 46;
+    const minTop = 8;
+    const maxTop = Math.max(minTop, vh - height - 8);
+    const minLeft = 8;
+    const maxLeft = Math.max(minLeft, vw - width - 8);
+
+    const clampedLeft = Math.round(Math.min(maxLeft, Math.max(minLeft, left)));
+    const clampedTop = Math.round(Math.min(maxTop, Math.max(minTop, top)));
+
+    floatingWrap.style.left = `${clampedLeft}px`;
+    floatingWrap.style.top = `${clampedTop}px`;
+    floatingWrap.style.right = 'auto';
+    floatingWrap.style.bottom = 'auto';
+    floatingWrap.dataset.positioned = '1';
+
+    if (save) {
+      try {
+        localStorage.setItem(AI_POS_KEY, JSON.stringify({ left: clampedLeft, top: clampedTop }));
+      } catch {}
+    }
+    positionAiPopover();
+  }
 
   function setFloatingAiOpen(open) {
     floatingCard.hidden = !open;
     floatingBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      renderMessages();
+      requestAnimationFrame(() => {
+        positionAiPopover();
+        chatInput.focus();
+      });
+    }
   }
+
+  function setMinimized(minimized) {
+    if (minimized) {
+      setFloatingAiOpen(false);
+    }
+    floatingWrap.hidden = minimized;
+    edgeTab.hidden = !minimized;
+    try {
+      localStorage.setItem(AI_MINIMIZED_KEY, minimized ? '1' : '0');
+    } catch {}
+    if (!minimized) {
+      requestAnimationFrame(() => {
+        const saved = loadStoredPosition();
+        if (saved) applyClampedPosition(saved.left, saved.top, false);
+      });
+    }
+  }
+
+  // Draggable pointer support (mouse + touch) on pillWrap
+  let dragState = null;
+  let suppressClickUntil = 0;
+
+  pillWrap.addEventListener('pointerdown', event => {
+    if (event.target.closest('.floating-ai-dismiss')) return;
+    if (event.button && event.button !== 0) return;
+    const rect = pillWrap.getBoundingClientRect();
+    dragState = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originLeft: rect.left,
+      originTop: rect.top,
+      moved: false
+    };
+  });
+
+  window.addEventListener('pointermove', event => {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+    const dx = event.clientX - dragState.startX;
+    const dy = event.clientY - dragState.startY;
+    if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+      dragState.moved = true;
+      pillWrap.dataset.dragging = '1';
+      try {
+        pillWrap.setPointerCapture(dragState.pointerId);
+      } catch {}
+    }
+    if (dragState.moved) {
+      applyClampedPosition(dragState.originLeft + dx, dragState.originTop + dy, false);
+    }
+  });
+
+  function finishDrag(event) {
+    if (!dragState || (event.pointerId !== undefined && event.pointerId !== dragState.pointerId)) return;
+    const wasMoved = dragState.moved;
+    const pid = dragState.pointerId;
+    dragState = null;
+    delete pillWrap.dataset.dragging;
+    try {
+      if (pillWrap.hasPointerCapture(pid)) pillWrap.releasePointerCapture(pid);
+    } catch {}
+    if (wasMoved) {
+      suppressClickUntil = Date.now() + 260;
+      const rect = pillWrap.getBoundingClientRect();
+      applyClampedPosition(rect.left, rect.top, true);
+    }
+  }
+
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', finishDrag);
 
   floatingBtn.addEventListener('click', event => {
     event.stopPropagation();
+    if (Date.now() < suppressClickUntil) return;
     setFloatingAiOpen(floatingCard.hidden);
   });
+
+  dismissBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    setMinimized(true);
+    edgeTab.focus();
+  });
+
+  edgeTab.addEventListener('click', () => {
+    setMinimized(false);
+    floatingBtn.focus();
+  });
+
+  clearChatBtn.addEventListener('click', () => {
+    chatHistory = [];
+    saveHistory(chatHistory);
+    renderMessages();
+    chatInput.focus();
+  });
+
   cardClose.addEventListener('click', () => {
     setFloatingAiOpen(false);
     floatingBtn.focus();
   });
+
+  chatInput.addEventListener('input', () => {
+    const len = chatInput.value.length;
+    if (len >= 220) {
+      charHint.hidden = false;
+      charHint.textContent = `${len}/300`;
+    } else {
+      charHint.hidden = true;
+    }
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (isSending) return;
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    const historyToSend = chatHistory.slice(-6);
+    chatInput.value = '';
+    charHint.hidden = true;
+    isSending = true;
+    sendBtn.disabled = true;
+    pushChatMessage('user', message);
+
+    try {
+      const response = await fetch('/api/ai-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message,
+          history: historyToSend,
+          appContext: collectAppContext()
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      isSending = false;
+      sendBtn.disabled = false;
+
+      if (!response.ok || !data?.reply) {
+        const fallback = data?.message || 'Hozir javob olishning imkoni bo‘lmadi. Tezkor savollar tugmalaridan foydalanishingiz yoki birozdan so‘ng qayta urinib ko‘rishingiz mumkin.';
+        pushChatMessage('model', fallback);
+      } else {
+        pushChatMessage('model', data.reply);
+      }
+    } catch {
+      isSending = false;
+      sendBtn.disabled = false;
+      pushChatMessage('model', 'Internet aloqasi yoki server bilan qisqa uzilish yuz berdi. Birozdan so‘ng qayta urinib ko‘ring.');
+    }
+  });
+
   document.addEventListener('click', event => {
-    if (!floatingCard.hidden && !floatingWrap.contains(event.target)) {
+    if (!floatingCard.hidden && !floatingWrap.contains(event.target) && !floatingCard.contains(event.target)) {
       setFloatingAiOpen(false);
     }
   });
+
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !floatingCard.hidden) {
       setFloatingAiOpen(false);
@@ -274,8 +712,30 @@
     }
   });
 
-  floatingWrap.append(floatingCard, floatingBtn);
-  document.body.append(floatingWrap);
+  window.addEventListener('resize', () => {
+    if (floatingWrap.dataset.positioned === '1' && !floatingWrap.hidden) {
+      const rect = pillWrap.getBoundingClientRect();
+      applyClampedPosition(rect.left, rect.top, false);
+    } else if (!floatingCard.hidden) {
+      positionAiPopover();
+    }
+  });
+
+  floatingWrap.append(pillWrap);
+  document.body.append(floatingWrap, floatingCard, edgeTab);
+
+  // Restore saved position & minimized state
+  const savedPos = loadStoredPosition();
+  if (savedPos) {
+    requestAnimationFrame(() => applyClampedPosition(savedPos.left, savedPos.top, false));
+  }
+  let initialMinimized = false;
+  try {
+    initialMinimized = localStorage.getItem(AI_MINIMIZED_KEY) === '1';
+  } catch {}
+  if (initialMinimized) {
+    setMinimized(true);
+  }
 
   function syncThemeControls() {
     const isDark = document.documentElement.dataset.theme === 'dark';
