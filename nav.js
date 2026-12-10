@@ -4,40 +4,38 @@
   const RAIL_STORAGE_KEY = 'tsue-rail-collapsed';
 
   const PRIMARY_ITEMS = [
-    { id: 'kalkulyator', label: 'To‘lov-kontrakt', mobileLabel: 'Kontrakt', hash: '#kalkulyator', status: 'active' },
-    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileLabel: 'Super-kontrakt', hash: '#super-kontrakt', status: 'active' },
-    { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', hash: '#stipendiya-taqqoslash', status: 'active' },
-    { id: 'narxlar-jadvali', label: 'Kontrakt narxlari jadvali', mobileLabel: 'Narxlar', hash: '#narxlar-jadvali', status: 'active' }
+    { id: 'kalkulyator', label: 'To‘lov-kontrakt', mobileLabel: 'Kontrakt', mobileBar: true, hash: '#kalkulyator', status: 'active' },
+    { id: 'gpa-retake', label: 'Kredit-modul (GPA va Retake)', mobileLabel: 'Kredit-modul', mobileBar: true, hash: '#gpa-retake', status: 'active' },
+    { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', mobileBar: true, hash: '#stipendiya-taqqoslash', status: 'active' },
+    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileBar: false, hash: '#super-kontrakt', status: 'active' },
+    { id: 'narxlar-jadvali', label: 'Kontrakt narxlari jadvali', mobileLabel: 'Narxlar', mobileBar: true, hash: '#narxlar-jadvali', status: 'active' }
   ];
 
   const SECONDARY_ITEMS = [
-    { id: 'gpa-retake', label: 'GPA va Retake', hash: '#gpa-retake', status: 'active' },
-    { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada', status: 'active' },
-    { id: 'ai-yordamchi', label: 'AI Yordamchi', hash: '#ai-yordamchi', badge: 'Tez orada', status: 'active' },
     { id: 'tolov-kuzatuvchisi', label: 'To‘lov kuzatuvchisi', hash: '#tolov-kuzatuvchisi', status: 'active' },
     { id: 'talim-krediti', label: 'Ta’lim krediti', hash: '#talim-krediti', status: 'active' },
     { id: 'soliq-imtiyozi', label: '12% soliq imtiyozi', hash: '#soliq-imtiyozi', status: 'active' },
     { id: 'statistika', label: 'Statistika', hash: '#statistika', status: 'active' },
     { id: 'bosqichma-bosqich', label: 'Bosqichma-bosqich tanlash', hash: '#bosqichma-bosqich', status: 'active' },
-    { id: 'kredit-modul', label: 'Kredit modul', hash: '#kredit-modul', status: 'active' }
+    { id: 'kredit-modul', label: 'Retake tezkor hisobi', hash: '#kredit-modul', status: 'active' },
+    { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada', status: 'active' }
   ];
 
   const ALL_ITEMS = [...PRIMARY_ITEMS, ...SECONDARY_ITEMS];
 
   const icons = {
     'kalkulyator': 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20 M6 15h4',
-    'super-kontrakt': 'M4 3h11l4 4v6 M4 3v18h8 M15 3v5h5 M14 17h8 M18 13v8',
-    'stipendiya-taqqoslash': 'M12 3v18 M17 7.5a3.5 3.5 0 0 0-3.5-2.5h-3a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6h-3.5A3.5 3.5 0 0 1 6.5 14',
-    'narxlar-jadvali': 'M3 5h18v14H3z M3 10h18 M9 10v9 M15 10v9',
     'gpa-retake': 'M4 19h16 M4 15l4-4 4 3 6-7 M16 7h2v2',
-    'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-    'ai-yordamchi': 'M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z',
+    'stipendiya-taqqoslash': 'M12 3v18 M17 7.5a3.5 3.5 0 0 0-3.5-2.5h-3a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6h-3.5A3.5 3.5 0 0 1 6.5 14',
+    'super-kontrakt': 'M4 3h11l4 4v6 M4 3v18h8 M15 3v5h5 M14 17h8 M18 13v8',
+    'narxlar-jadvali': 'M3 5h18v14H3z M3 10h18 M9 10v9 M15 10v9',
     'tolov-kuzatuvchisi': 'M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h6',
     'talim-krediti': 'M2 9l10-6 10 6z M5 11v7 M10 11v7 M15 11v7 M20 11v7 M2 21h20',
     'soliq-imtiyozi': 'M5 19 19 5 M8 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     'statistika': 'M3 3v18h18 M7 17v-5 M12 17V7 M17 17v-8',
     'bosqichma-bosqich': 'M2 8l10-5 10 5-10 5z M6 11v5q6 5 12 0v-5 M22 8v8',
-    'kredit-modul': 'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10'
+    'kredit-modul': 'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10',
+    'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
   };
 
   function makeIcon(dPath, className = 'rail-icon') {
@@ -148,18 +146,18 @@
 
   const secondaryTitle = document.createElement('div');
   secondaryTitle.className = 'rail-section-title rail-section-secondary';
-  secondaryTitle.textContent = 'Qo‘shimcha vositalar';
+  secondaryTitle.textContent = 'Qo‘shimcha bo‘limlar';
 
   const secondaryNav = document.createElement('nav');
   secondaryNav.className = 'rail-group';
-  secondaryNav.setAttribute('aria-label', 'Qo‘shimcha vositalar');
+  secondaryNav.setAttribute('aria-label', 'Qo‘shimcha bo‘limlar');
   secondaryNav.dataset.sectionMenu = '';
   for (const item of SECONDARY_ITEMS) secondaryNav.append(buildNavItem(item, drawer));
 
   rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav);
   drawer.before(rail);
 
-  // Mobile slide-over drawer navigation (grouped primary + secondary)
+  // Mobile slide-over drawer navigation (includes Super-kontrakt and Tez orada items)
   const drawerMenu = drawer.querySelector('[data-section-menu]');
   if (drawerMenu) {
     const pTitle = document.createElement('span');
@@ -171,19 +169,19 @@
     }
     const sTitle = document.createElement('span');
     sTitle.className = 'drawer-sub-label drawer-sub-spaced';
-    sTitle.textContent = 'Qo‘shimcha vositalar';
+    sTitle.textContent = 'Qo‘shimcha bo‘limlar';
     drawerMenu.append(sTitle);
     for (const item of SECONDARY_ITEMS) {
       drawerMenu.append(buildNavItem(item, drawer));
     }
   }
 
-  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Super-kontrakt, Stipendiya, Narxlar, Menyu)
+  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Kredit-modul, Stipendiya, Narxlar, Menyu)
   const mobileBar = document.createElement('nav');
   mobileBar.className = 'mobile-bottom-nav';
   mobileBar.setAttribute('aria-label', 'Mobil navigatsiya');
   mobileBar.dataset.sectionMenu = '';
-  for (const item of PRIMARY_ITEMS) {
+  for (const item of PRIMARY_ITEMS.filter(entry => entry.mobileBar)) {
     const link = document.createElement('a');
     link.className = 'section-menu-item mobile-nav-item';
     link.href = item.hash;
@@ -205,6 +203,79 @@
   moreBtn.addEventListener('click', () => openDrawer());
   mobileBar.append(moreBtn);
   document.body.append(mobileBar);
+
+  // Floating bottom-right AI Yordamchi button + glassmorphic preview card (visible across all pages)
+  const floatingWrap = document.createElement('div');
+  floatingWrap.className = 'floating-ai-wrap';
+
+  const floatingCard = document.createElement('div');
+  floatingCard.id = 'floatingAiCard';
+  floatingCard.className = 'floating-ai-card';
+  floatingCard.setAttribute('role', 'dialog');
+  floatingCard.setAttribute('aria-label', 'AI Yordamchi haqida');
+  floatingCard.hidden = true;
+
+  const cardHead = document.createElement('div');
+  cardHead.className = 'floating-ai-card-head';
+  const cardBadge = document.createElement('span');
+  cardBadge.className = 'floating-ai-card-badge';
+  cardBadge.textContent = 'Tez orada';
+  const cardClose = document.createElement('button');
+  cardClose.type = 'button';
+  cardClose.className = 'floating-ai-close';
+  cardClose.setAttribute('aria-label', 'Yopish');
+  cardClose.textContent = '×';
+  cardHead.append(cardBadge, cardClose);
+
+  const cardBody = document.createElement('p');
+  cardBody.className = 'floating-ai-card-text';
+  cardBody.textContent = 'AI Yordamchi tez orada ishga tushadi: kredit-modul, kontrakt va kampus bo‘yicha tezkor savol-javoblar';
+  floatingCard.append(cardHead, cardBody);
+
+  const floatingBtn = document.createElement('button');
+  floatingBtn.type = 'button';
+  floatingBtn.id = 'floatingAiBtn';
+  floatingBtn.className = 'floating-ai-btn';
+  floatingBtn.setAttribute('aria-expanded', 'false');
+  floatingBtn.setAttribute('aria-controls', 'floatingAiCard');
+  floatingBtn.setAttribute('aria-label', 'AI Yordamchi — Tez orada');
+
+  const btnIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z', 'floating-ai-icon');
+  const btnText = document.createElement('span');
+  btnText.className = 'floating-ai-label';
+  btnText.textContent = 'AI Yordamchi';
+  const btnTag = document.createElement('span');
+  btnTag.className = 'floating-ai-tag';
+  btnTag.textContent = 'Tez orada';
+  floatingBtn.append(btnIcon, btnText, btnTag);
+
+  function setFloatingAiOpen(open) {
+    floatingCard.hidden = !open;
+    floatingBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  floatingBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    setFloatingAiOpen(floatingCard.hidden);
+  });
+  cardClose.addEventListener('click', () => {
+    setFloatingAiOpen(false);
+    floatingBtn.focus();
+  });
+  document.addEventListener('click', event => {
+    if (!floatingCard.hidden && !floatingWrap.contains(event.target)) {
+      setFloatingAiOpen(false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !floatingCard.hidden) {
+      setFloatingAiOpen(false);
+      floatingBtn.focus();
+    }
+  });
+
+  floatingWrap.append(floatingCard, floatingBtn);
+  document.body.append(floatingWrap);
 
   function syncThemeControls() {
     const isDark = document.documentElement.dataset.theme === 'dark';

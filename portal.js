@@ -377,38 +377,6 @@
     `;
   }
 
-  function renderAiAssistant(root) {
-    if (!root) return;
-    root.innerHTML = `
-      <div class="coming-soon-card bento-card">
-        <div class="coming-soon-head">
-          <span class="coming-soon-badge">Tez orada</span>
-          <span class="coming-soon-sub">Ishlab chiqish jarayonida</span>
-        </div>
-        <h3>Tez orada ishga tushadi: Kredit-modul, kontrakt va kampus bo‘yicha AI maslahatchi</h3>
-        <p class="meta">Talabalar uchun TDIU qoidalari asosida tezkor ma’lumot beruvchi aqlli yordamchi bo‘limi tayyorlanmoqda.</p>
-        <div class="coming-soon-grid">
-          <div class="coming-soon-item">
-            <strong>Kredit-modul va Retake tushuntirishlari</strong>
-            <span class="meta">GPA hisoblash, qarzdorlik kreditlari va qayta topshirish tartibi bo‘yicha aniq javoblar.</span>
-          </div>
-          <div class="coming-soon-item">
-            <strong>Kontrakt va stipendiya yo‘riqnomasi</strong>
-            <span class="meta">To‘lov bosqichlari, 30% chegirma va ta’lim krediti shartlarini tez solishtirish.</span>
-          </div>
-          <div class="coming-soon-item">
-            <strong>Kampus va fakultet ma’lumotlari</strong>
-            <span class="meta">Yo‘nalishingizga mos o‘quv binosi va kerakli bo‘limlarni tezkor aniqlash.</span>
-          </div>
-        </div>
-        <div class="coming-soon-actions">
-          <a class="action" href="#kalkulyator">To‘lov-kontrakt kalkulyatoriga</a>
-          <a class="action secondary" href="#gpa-retake">GPA va Retake simulyatori</a>
-        </div>
-      </div>
-    `;
-  }
-
   function renderTariffTable(root, app) {
     if (!root) return;
     const entries = app.data.map((row, id) => ({ ...row, id })).filter(row => !row.groupId && Number.isFinite(row.fee));
@@ -446,7 +414,10 @@
 
         <div class="portal-table-bar">
           <span class="meta" data-table-count></span>
-          <button type="button" class="action secondary" data-table-csv>Jadvalni CSV yuklash</button>
+          <div class="section-actions">
+            <button type="button" class="action secondary" data-table-csv>Jadvalni CSV yuklash</button>
+            <button type="button" class="action secondary" data-export-sheets-csv title="Google Sheets uchun barcha tarif va guruhlarni CSV yuklash">Export Current Data as CSV</button>
+          </div>
         </div>
 
         <div class="bento-card portal-table-card">
@@ -538,6 +509,13 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
+    const fullCsvBtn = root.querySelector('[data-export-sheets-csv]');
+    if (fullCsvBtn) {
+      fullCsvBtn.addEventListener('click', () => {
+        window.TSUESheets?.exportCurrentDataCsv?.();
+      });
+    }
+
     [qInput, degreeSel, formSel, courseSel, sortSel].forEach(el => {
       el.addEventListener(el === qInput ? 'input' : 'change', update);
     });
@@ -575,6 +553,7 @@
 
     if (faqBtn && faqDialog) {
       faqBtn.addEventListener('click', () => {
+        updateSheetsStatus();
         faqDialog.showModal();
         faqBtn.setAttribute('aria-expanded', 'true');
       });
@@ -589,6 +568,66 @@
     if (faqClose && faqDialog) {
       faqClose.addEventListener('click', () => faqDialog.close());
     }
+
+    const exportSheetsBtn = document.getElementById('exportSheetsCsvBtn');
+    const refreshSheetsBtn = document.getElementById('refreshSheetsBtn');
+    const sheetsStatusEl = document.getElementById('sheetsSourceStatus');
+
+    function updateSheetsStatus(overrideText = '') {
+      if (!sheetsStatusEl) return;
+      if (overrideText) {
+        sheetsStatusEl.textContent = overrideText;
+        return;
+      }
+      const meta = window.TSUESheets?.getMeta?.();
+      if (!meta || !meta.tariffCount) {
+        sheetsStatusEl.textContent = '';
+        return;
+      }
+      const srcLabel = meta.source === 'google-sheets'
+        ? 'Google Sheets (jonli jadval)'
+        : 'Mahalliy zaxira bazasi (built-in JSON)';
+      const counts = ` · ${uzNumber.format(meta.tariffCount)} tarif, ${uzNumber.format(meta.groupCount)} guruh`;
+      sheetsStatusEl.textContent = `Ma’lumot manbai: ${srcLabel}${counts}`;
+    }
+
+    if (exportSheetsBtn) {
+      exportSheetsBtn.addEventListener('click', async () => {
+        exportSheetsBtn.disabled = true;
+        try {
+          await window.TSUESheets?.exportCurrentDataCsv?.();
+          updateSheetsStatus('Barcha tarif va guruhlar UTF-8 CSV fayl sifatida yuklab olindi.');
+        } catch {
+          updateSheetsStatus('CSV faylni yaratishda xatolik yuz berdi.');
+        } finally {
+          exportSheetsBtn.disabled = false;
+        }
+      });
+    }
+
+    if (refreshSheetsBtn) {
+      refreshSheetsBtn.addEventListener('click', async () => {
+        refreshSheetsBtn.disabled = true;
+        updateSheetsStatus('Google Sheets bilan aloqa tekshirilmoqda…');
+        try {
+          window.TSUESheets?.clearCache?.();
+          const res = await window.TSUESheets?.loadDataset?.({ forceRefresh: true });
+          if (res?.meta?.source === 'google-sheets') {
+            updateSheetsStatus('Google Sheets’dan yangilandi. O‘zgarishlar uchun sahifa qayta yuklanadi…');
+            setTimeout(() => location.reload(), 650);
+          } else {
+            updateSheetsStatus('Google Sheets ulanmagan yoki mavjud emas — mahalliy zaxira bazasi faol.');
+          }
+        } catch {
+          updateSheetsStatus('Yangilab bo‘lmadi — mahalliy zaxira bazasi faol.');
+        } finally {
+          refreshSheetsBtn.disabled = false;
+        }
+      });
+    }
+
+    window.addEventListener('tsue:ready', () => updateSheetsStatus());
+    updateSheetsStatus();
   }
 
   window.addEventListener('tsue:ready', event => {
@@ -606,12 +645,10 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       renderCampuses(document.getElementById('kampuslarRoot'));
-      renderAiAssistant(document.getElementById('aiYordamchiRoot'));
       wireHeaderControls();
     });
   } else {
     renderCampuses(document.getElementById('kampuslarRoot'));
-    renderAiAssistant(document.getElementById('aiYordamchiRoot'));
     wireHeaderControls();
   }
 })();
