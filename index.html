@@ -593,14 +593,15 @@ function animatePayments(values, animate) {
   requestAnimationFrame(tick);
 }
 // Share the same rounding and cumulative deadlines with the guided selector.
-function finalQuarterSaving(fee) {
-  const finalQuarter=fee-Math.round(fee*perc[perc.length-2]/100);
-  return Math.round(finalQuarter*.30);
+function annualSaving(fee) {
+  return Math.round(fee*.30);
 }
-function paymentSchedule(total,saving=0) {
+function paymentSchedule(total,saving=0,baseFee=total) {
   let previous=0;
   return perc.map((percent,index)=>{
-    const cumulative=Math.round(total*percent/100)-(index===perc.length-1?saving:0);
+    // Future base installments absorb the discount before this deadline does.
+    const futureBase=baseFee-Math.round(baseFee*percent/100);
+    const cumulative=Math.round(total*percent/100)-Math.max(0,saving-futureBase);
     const installment={percent,due:dates[index],total:cumulative,amount:cumulative-previous};
     previous=cumulative;
     return installment;
@@ -611,7 +612,7 @@ function getSelected() {
   const id=selected>=0?selected:commonIds[0];
   const row=data[id]||null;
   const group=groups[groupKey]?.code||'';
-  const base=row?(discountedSelection?row.fee-finalQuarterSaving(row.fee):row.fee):null;
+  const base=row?(discountedSelection?row.fee-annualSaving(row.fee):row.fee):null;
   return {id:id??null,row,group,groupKey,total:base===null?null:base+stipendValue};
 }
 function emitSelection() {
@@ -685,7 +686,7 @@ function renderDetail() {
   }
   if(!eligibleEstimate||discountedSelection!==selectionKey) discountedSelection='';
   const discountActive=Boolean(discountedSelection);
-  const base=discountActive?row.fee-finalQuarterSaving(row.fee):row.fee;
+  const base=discountActive?row.fee-annualSaving(row.fee):row.fee;
   const sources=candidates.map(item=>item.groupId?'Guruh bo‘yicha billing reja summasi':item.page!=null&&item.row!=null?`${t('page')} ${item.page}, ${t('row')} ${item.row}`:t('billingSource'));
 
   $('detail').innerHTML=`
@@ -768,7 +769,7 @@ function renderDetail() {
 
   const total=()=>base+stipendValue;
   const saving=row.fee-base;
-  const schedule=()=>paymentSchedule(row.fee+stipendValue,saving);
+  const schedule=()=>paymentSchedule(row.fee+stipendValue,saving,row.fee);
   const together=pct=>schedule().find(entry=>entry.percent===pct)?.total??0;
   const reached=dates.filter(date=>date<=asof).length;
   const nextIndex=dates.findIndex(date=>date>asof);
@@ -845,7 +846,7 @@ function renderDetail() {
     $('googleDates').append(link);
   }
   }
-  $('calendarBtn').addEventListener('click',()=>downloadCalendar({...row,fee:row.fee+stipendValue,saving,discountActive}));
+  $('calendarBtn').addEventListener('click',()=>downloadCalendar({...row,baseFee:row.fee,fee:row.fee+stipendValue,saving,discountActive}));
   $('copyBtn').addEventListener('click',copyPageLink);
   $('copySummary').addEventListener('click',async()=>{
     try {await navigator.clipboard.writeText(summary()+'\n'+location.href);$('actionStatus').textContent=t('copiedCalculation');}
@@ -1187,7 +1188,7 @@ const messages = {
   discountAnnual:['Chegirma bilan yillik summa','Годовая сумма со скидкой','Annual fee with discount'],
   discountSaving:['Tejaladi','Экономия','Savings'],
   discountEstimateNote:['Taxminiy hisob · imtiyoz shartnomada tasdiqlanishi kerak.','Предварительный расчёт · льгота подтверждается в договоре.','Estimate · the discount must be confirmed in the contract.'],
-  discountNote:['30% chegirma faqat oxirgi chorakning bazaviy to‘loviga qo‘llanadi. Kunduzgi bakalavriat bazaviy kontrakti uchun. Imtiyoz shartnoma rasmiylashtirilganda tasdiqlanadi; qo‘shma dasturlar va tabaqalashtirilgan kontraktlar bundan mustasno.','Скидка 30% применяется только к базовой оплате последней четверти. Для базового договора очного бакалавриата. Право подтверждается при оформлении договора; совместные программы и дифференцированные контракты исключены.','The 30% discount applies only to the final quarter of base tuition. For base tuition in full-time bachelor’s programmes. Eligibility is confirmed when the contract is issued; joint programmes and differentiated contracts are excluded.'],
+  discountNote:['Yillik bazaviy kontraktning 30% chegirmasi avval 4-to‘lovni qoplaydi. Ortgan qismi 3-to‘lovdan ayriladi. Kunduzgi bakalavriat bazaviy kontrakti uchun. Imtiyoz shartnoma rasmiylashtirilganda tasdiqlanadi; qo‘shma dasturlar va tabaqalashtirilgan kontraktlar bundan mustasno.','Скидка в размере 30% годовой базовой стоимости покрывает сначала четвёртый платёж, затем остаток уменьшает третий. Для базового договора очного бакалавриата. Право подтверждается при оформлении договора; совместные программы и дифференцированные контракты исключены.','The discount is 30% of annual base tuition. It covers the fourth installment first, then reduces the third. For base tuition in full-time bachelor’s programmes. Eligibility is confirmed when the contract is issued; joint programmes and differentiated contracts are excluded.'],
   dark:['Qorong‘i rejim','Тёмная тема','Dark mode'], light:['Yorug‘ rejim','Светлая тема','Light mode'],
   stepOne:['1. Tarifni tanlang','1. Выберите тариф','1. Choose a tariff'], stepDone:['1. Tarif tanlandi ✓','1. Тариф выбран ✓','1. Tariff selected ✓'],
   stepTwo:['2. To‘lov jadvali','2. График оплаты','2. Payment schedule'],
@@ -1392,7 +1393,7 @@ function icsEscape(value) {
 function calendarText(row) {
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TSUE Tuition Calculator//Payment Schedule//EN','CALSCALE:GREGORIAN'];
-  paymentSchedule(row.fee,row.saving).forEach(({percent:pct,amount:installment},i)=>{
+  paymentSchedule(row.fee,row.saving,row.baseFee).forEach(({percent:pct,amount:installment},i)=>{
     lines.push('BEGIN:VEVENT',`UID:${row.i}-${dates[i]}@tsue-tuition`,`DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${dates[i].replace(/-/g,'')}`,
       `SUMMARY:${icsEscape(t('schedule')+' · '+pct+'%')}`,
