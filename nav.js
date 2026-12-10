@@ -4,17 +4,18 @@
   const RAIL_STORAGE_KEY = 'tsue-rail-collapsed';
 
   const PRIMARY_ITEMS = [
-    { id: 'kalkulyator', label: 'To‘lov-kontrakt kalkulyatori', mobileLabel: 'Kalkulyator', hash: '#kalkulyator', status: 'active' },
-    { id: 'gpa-retake', label: 'GPA va Retake', mobileLabel: 'GPA/Retake', hash: '#gpa-retake', status: 'active' },
-    { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', hash: '#stipendiya-taqqoslash', status: 'active' },
-    { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', mobileLabel: 'Kampuslar', hash: '#kampuslar-xaritasi', status: 'active' },
+    { id: 'kalkulyator', label: 'To‘lov-kontrakt', mobileLabel: 'Kontrakt', hash: '#kalkulyator', status: 'active' },
+    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileLabel: 'Super-kontrakt', hash: '#super-kontrakt', status: 'active' },
+    { id: 'stipendiya-taqqoslash', label: 'Stipendiya', title: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', hash: '#stipendiya-taqqoslash', status: 'active' },
     { id: 'narxlar-jadvali', label: 'Kontrakt narxlari jadvali', mobileLabel: 'Narxlar', hash: '#narxlar-jadvali', status: 'active' }
   ];
 
   const SECONDARY_ITEMS = [
+    { id: 'gpa-retake', label: 'GPA va Retake', hash: '#gpa-retake', status: 'active' },
+    { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada', status: 'active' },
+    { id: 'ai-yordamchi', label: 'AI Yordamchi', hash: '#ai-yordamchi', badge: 'Tez orada', status: 'active' },
     { id: 'tolov-kuzatuvchisi', label: 'To‘lov kuzatuvchisi', hash: '#tolov-kuzatuvchisi', status: 'active' },
     { id: 'talim-krediti', label: 'Ta’lim krediti', hash: '#talim-krediti', status: 'active' },
-    { id: 'super-kontrakt', label: 'Super-kontrakt', hash: '#super-kontrakt', status: 'active' },
     { id: 'soliq-imtiyozi', label: '12% soliq imtiyozi', hash: '#soliq-imtiyozi', status: 'active' },
     { id: 'statistika', label: 'Statistika', hash: '#statistika', status: 'active' },
     { id: 'bosqichma-bosqich', label: 'Bosqichma-bosqich tanlash', hash: '#bosqichma-bosqich', status: 'active' },
@@ -25,13 +26,14 @@
 
   const icons = {
     'kalkulyator': 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20 M6 15h4',
-    'gpa-retake': 'M4 19h16 M4 15l4-4 4 3 6-7 M16 7h2v2',
+    'super-kontrakt': 'M4 3h11l4 4v6 M4 3v18h8 M15 3v5h5 M14 17h8 M18 13v8',
     'stipendiya-taqqoslash': 'M12 3v18 M17 7.5a3.5 3.5 0 0 0-3.5-2.5h-3a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6h-3.5A3.5 3.5 0 0 1 6.5 14',
-    'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
     'narxlar-jadvali': 'M3 5h18v14H3z M3 10h18 M9 10v9 M15 10v9',
+    'gpa-retake': 'M4 19h16 M4 15l4-4 4 3 6-7 M16 7h2v2',
+    'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    'ai-yordamchi': 'M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z',
     'tolov-kuzatuvchisi': 'M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h6',
     'talim-krediti': 'M2 9l10-6 10 6z M5 11v7 M10 11v7 M15 11v7 M20 11v7 M2 21h20',
-    'super-kontrakt': 'M4 3h11l4 4v6 M4 3v18h8 M15 3v5h5 M14 17h8 M18 13v8',
     'soliq-imtiyozi': 'M5 19 19 5 M8 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     'statistika': 'M3 3v18h18 M7 17v-5 M12 17V7 M17 17v-8',
     'bosqichma-bosqich': 'M2 8l10-5 10 5-10 5z M6 11v5q6 5 12 0v-5 M22 8v8',
@@ -54,8 +56,8 @@
     const node = document.createElement('a');
     node.className = 'section-menu-item';
     node.href = item.hash;
-    node.title = item.label;
-    node.setAttribute('aria-label', item.label);
+    node.title = item.badge ? `${item.title || item.label} (${item.badge})` : (item.title || item.label);
+    node.setAttribute('aria-label', item.badge ? `${item.title || item.label} — ${item.badge}` : (item.title || item.label));
     node.addEventListener('click', () => {
       if (drawer && drawer.open) drawer.close();
     });
@@ -63,6 +65,12 @@
     label.className = 'rail-label';
     label.textContent = item.label;
     node.append(makeIcon(icons[item.id] || icons.kalkulyator), label);
+    if (item.badge) {
+      const badge = document.createElement('span');
+      badge.className = 'rail-badge';
+      badge.textContent = item.badge;
+      node.append(badge);
+    }
     return node;
   }
 
@@ -145,7 +153,7 @@
     }
   }
 
-  // Mobile bottom navigation bar (hidden completely on desktop via CSS)
+  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Super-kontrakt, Stipendiya, Narxlar, Menyu)
   const mobileBar = document.createElement('nav');
   mobileBar.className = 'mobile-bottom-nav';
   mobileBar.setAttribute('aria-label', 'Mobil navigatsiya');
@@ -154,7 +162,7 @@
     const link = document.createElement('a');
     link.className = 'section-menu-item mobile-nav-item';
     link.href = item.hash;
-    link.setAttribute('aria-label', item.label);
+    link.setAttribute('aria-label', item.title || item.label);
     const label = document.createElement('span');
     label.className = 'mobile-nav-label';
     label.textContent = item.mobileLabel;
@@ -164,7 +172,7 @@
   const moreBtn = document.createElement('button');
   moreBtn.type = 'button';
   moreBtn.className = 'section-menu-item mobile-nav-item mobile-more-btn';
-  moreBtn.setAttribute('aria-label', 'Barcha bo‘limlar');
+  moreBtn.setAttribute('aria-label', 'Barcha bo‘limlar menyusi');
   const moreLabel = document.createElement('span');
   moreLabel.className = 'mobile-nav-label';
   moreLabel.textContent = 'Menyu';

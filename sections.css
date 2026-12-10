@@ -1378,3 +1378,97 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Tez orada (Coming Soon) glassmorphic preview cards */
+.coming-soon-card {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.78), rgba(239, 246, 255, 0.68));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+[data-theme="dark"] .coming-soon-card {
+  background: linear-gradient(150deg, rgba(15, 23, 42, 0.82), rgba(30, 41, 59, 0.72));
+}
+
+.coming-soon-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(29, 78, 216, 0.12);
+  color: var(--blue-primary);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+[data-theme="dark"] .coming-soon-badge {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.coming-soon-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+
+.coming-soon-card h3 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.coming-soon-card > p.meta {
+  margin: 0;
+  font-size: 14px;
+}
+
+.coming-soon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.coming-soon-item {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 14px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.coming-soon-item strong {
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.coming-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .coming-soon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

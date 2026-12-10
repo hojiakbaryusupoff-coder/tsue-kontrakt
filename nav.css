@@ -1,5 +1,5 @@
 :root {
-  --rail-width: 262px;
+  --rail-width: 268px;
   --rail-collapsed-width: 76px;
   --header-height: 68px;
 }
@@ -65,7 +65,8 @@
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media screen and (min-width: 901px) {
+/* Desktop (lg: >= 1024px) */
+@media screen and (min-width: 1024px) {
   body {
     padding-inline-start: var(--rail-width);
     transition: padding-inline-start 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,6 +84,7 @@
   }
   body[data-rail="collapsed"] .rail-section-title,
   body[data-rail="collapsed"] .rail-label,
+  body[data-rail="collapsed"] .rail-badge,
   body[data-rail="collapsed"] .rail-collapse-text {
     display: none;
   }
@@ -127,9 +129,9 @@
 .section-menu-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-height: 42px;
-  padding: 8px 11px;
+  padding: 8px 10px;
   border-radius: 12px;
   border: 1px solid transparent;
   color: var(--ink, #0F172A);
@@ -164,6 +166,32 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.rail-badge {
+  margin-inline-start: auto;
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--blue-primary, #1D4ED8);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+[data-theme="dark"] .rail-badge {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.section-menu-item[aria-current="page"] .rail-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .rail-icon {
@@ -316,7 +344,7 @@
   }
 }
 
-/* Mobile bottom bar: strictly hidden by default / desktop, shown ONLY on mobile */
+/* Mobile bottom bar: 5 items on mobile only, completely hidden on lg (>= 1024px) */
 .mobile-bottom-nav {
   display: none;
   position: fixed;
@@ -324,7 +352,7 @@
   left: 0;
   right: 0;
   z-index: 8;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
   background: rgba(255, 255, 255, 0.88);
@@ -374,7 +402,7 @@ body:not([data-section="kalkulyator"]) .mobile-summary {
   outline: none;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1023px) {
   .navigation-rail {
     display: none !important;
   }

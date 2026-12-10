@@ -7,57 +7,6 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().replace(/[‘’ʻʼ`']/g, '').replace(/\s+/g, ' ').trim();
 
-  const CAMPUSES = [
-    {
-      id: 'main',
-      name: 'Asosiy o‘quv binosi (1-korpus)',
-      badge: 'Markaziy kampus',
-      address: 'Toshkent sh., Chilonzor tumani, Islom Karimov ko‘chasi, 49-uy',
-      metro: 'Xalqlar do‘stligi (3 daqiqa) · O‘zbekiston (6 daqiqa)',
-      faculties: 'Iqtisodiyot, Moliya va buxgalteriya hisobi, Korporativ boshqaruv, Raqamli iqtisodiyot, Rektorat',
-      hours: 'Dushanba–Shanba · 08:30 – 18:00',
-      coords: '41.3095,69.2452',
-      svgX: 195,
-      svgY: 138
-    },
-    {
-      id: 'joint',
-      name: 'Qo‘shma ta’lim va xalqaro dasturlar korpusi',
-      badge: 'Xalqaro dasturlar',
-      address: 'Toshkent sh., Shayxontohur / Islom Karimov ko‘chasi, 49A-uy',
-      metro: 'Xalqlar do‘stligi (5 daqiqa)',
-      faculties: 'TDIU–IMC Krems, TDIU–PDU, TDIU–UrDIU va xalqaro qo‘shma ta’lim dasturlari',
-      hours: 'Dushanba–Juma · 09:00 – 18:00',
-      coords: '41.3106,69.2478',
-      svgX: 280,
-      svgY: 112
-    },
-    {
-      id: 'tourism',
-      name: 'Menejment va Turizm o‘quv binosi (2–3-korpuslar)',
-      badge: 'O‘quv binosi',
-      address: 'Toshkent sh., Islom Karimov ko‘chasi, 49-uy (Sharqiy qanot)',
-      metro: 'Xalqlar do‘stligi · Milliy bog‘ (7 daqiqa)',
-      faculties: 'Menejment, Xalqaro turizm, Bank ishi va audit, Marketing yo‘nalishlari',
-      hours: 'Dushanba–Shanba · 08:30 – 20:30',
-      coords: '41.3084,69.2435',
-      svgX: 135,
-      svgY: 185
-    },
-    {
-      id: 'evening',
-      name: 'Kechki, Sirtqi va Masofaviy ta’lim markazi',
-      badge: 'Sirtqi va Kechki',
-      address: 'Toshkent sh., Bunyodkor shoh ko‘chasi / Novza hududi',
-      metro: 'Novza (5 daqiqa) · Chilonzor',
-      faculties: 'Sirtqi ta’lim fakulteti, Kechki ta’lim bo‘limi, Masofaviy ta’lim va 2-mutaxassislik',
-      hours: 'Dushanba–Shanba · 09:00 – 21:00',
-      coords: '41.2921,69.2225',
-      svgX: 90,
-      svgY: 245
-    }
-  ];
-
   function renderStipendComparison(root, app) {
     if (!root) return;
     const entries = app.data
@@ -398,112 +347,66 @@
 
   function renderCampuses(root) {
     if (!root) return;
-    let activeId = CAMPUSES[0].id;
-
     root.innerHTML = `
-      <div class="portal-stack">
-        <p class="meta portal-lead">Toshkent davlat iqtisodiyot universitetining asosiy o‘quv binolari, fakultetlar joylashuvi va yaqin metro bekatlari.</p>
-        <div class="campus-layout">
-          <div class="campus-map-card bento-card">
-            <div class="portal-card-head">
-              <h3>Toshkent shahridagi o‘quv binolari sxemasi</h3>
-              <span class="meta">Nuqtani tanlang</span>
-            </div>
-            <div class="campus-svg-wrap">
-              <svg viewBox="0 0 420 300" class="campus-svg" role="img" aria-label="TDIU kampuslari joylashuv sxemasi">
-                <defs>
-                  <linearGradient id="canalGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.55"/>
-                    <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.3"/>
-                  </linearGradient>
-                </defs>
-                <rect x="0" y="0" width="420" height="300" rx="14" fill="transparent"/>
-                <path d="M 10 270 Q 150 220 230 155 T 410 60" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" fill="none"/>
-                <path d="M 35 120 L 395 160" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" fill="none"/>
-                <path d="M 210 20 L 245 280" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" fill="none"/>
-                <path d="M 25 250 Q 120 190 215 110" stroke="url(#canalGrad)" stroke-width="14" stroke-linecap="round" fill="none"/>
-                <text x="275" y="182" class="campus-map-label">Islom Karimov ko‘chasi</text>
-                <text x="28" y="218" class="campus-map-label">Bunyodkor shoh ko‘chasi</text>
-                <g class="campus-metro">
-                  <circle cx="165" cy="112" r="5" fill="#16A34A"/>
-                  <text x="174" y="115">M: Xalqlar do‘stligi</text>
-                  <circle cx="290" cy="148" r="5" fill="#16A34A"/>
-                  <text x="299" y="151">M: O‘zbekiston</text>
-                  <circle cx="62" cy="264" r="5" fill="#16A34A"/>
-                  <text x="71" y="267">M: Novza</text>
-                </g>
-                <g data-campus-pins></g>
-              </svg>
-            </div>
-            <div class="campus-detail-box" data-campus-detail></div>
+      <div class="coming-soon-card bento-card">
+        <div class="coming-soon-head">
+          <span class="coming-soon-badge">Tez orada</span>
+          <span class="coming-soon-sub">Ishlab chiqish jarayonida</span>
+        </div>
+        <h3>Tez orada ishga tushadi: 3 ta kampus va 20 ga yaqin bino xaritasi</h3>
+        <p class="meta">TDIU o‘quv korpuslari, dekanatlar, kutubxona va yaqin metro bekatlari bo‘yicha interaktiv navigator tayyorlanmoqda.</p>
+        <div class="coming-soon-grid">
+          <div class="coming-soon-item">
+            <strong>3 ta asosiy kampus</strong>
+            <span class="meta">Chilonzor asosiy kampusi, Xalqaro qo‘shma dasturlar hamda Sirtqi va Kechki ta’lim markazlari.</span>
           </div>
-
-          <div class="campus-list" data-campus-list></div>
+          <div class="coming-soon-item">
+            <strong>20 ga yaqin o‘quv va ma’muriy bino</strong>
+            <span class="meta">Fakultetlar, dekanat xonalari va buxgalteriya manzillarini bitta xaritada topish.</span>
+          </div>
+          <div class="coming-soon-item">
+            <strong>Metro va marshrutlar</strong>
+            <span class="meta">Xalqlar do‘stligi, O‘zbekiston va Novza bekatlaridan eng qisqa piyoda yo‘nalishlar.</span>
+          </div>
+        </div>
+        <div class="coming-soon-actions">
+          <a class="action" href="#kalkulyator">To‘lov-kontrakt kalkulyatoriga</a>
+          <a class="action secondary" href="#narxlar-jadvali">Kontrakt narxlari jadvali</a>
         </div>
       </div>
     `;
+  }
 
-    const pinsEl = root.querySelector('[data-campus-pins]');
-    const detailEl = root.querySelector('[data-campus-detail]');
-    const listEl = root.querySelector('[data-campus-list]');
-
-    function render() {
-      const selected = CAMPUSES.find(c => c.id === activeId) || CAMPUSES[0];
-
-      pinsEl.innerHTML = CAMPUSES.map((c, idx) => {
-        const isActive = c.id === selected.id;
-        return `
-          <g class="campus-pin ${isActive ? 'is-active' : ''}" data-select-campus="${c.id}" tabindex="0" role="button" aria-label="${c.name}">
-            <circle cx="${c.svgX}" cy="${c.svgY}" r="${isActive ? 17 : 13}" fill="${isActive ? '#1D4ED8' : '#ffffff'}" stroke="#1D4ED8" stroke-width="2.5"/>
-            <text x="${c.svgX}" y="${c.svgY + 4}" text-anchor="middle" fill="${isActive ? '#ffffff' : '#1D4ED8'}" font-size="11" font-weight="700">${idx + 1}</text>
-          </g>
-        `;
-      }).join('');
-
-      detailEl.innerHTML = `
-        <div class="campus-detail-head">
-          <strong>${selected.name}</strong>
-          <span class="meta">${selected.badge}</span>
+  function renderAiAssistant(root) {
+    if (!root) return;
+    root.innerHTML = `
+      <div class="coming-soon-card bento-card">
+        <div class="coming-soon-head">
+          <span class="coming-soon-badge">Tez orada</span>
+          <span class="coming-soon-sub">Ishlab chiqish jarayonida</span>
         </div>
-        <p class="meta"><strong>Manzil:</strong> ${selected.address}</p>
-        <p class="meta"><strong>Yaqin metro:</strong> ${selected.metro}</p>
-        <p class="meta"><strong>Fakultetlar / bo‘limlar:</strong> ${selected.faculties}</p>
-        <p class="meta"><strong>Ish vaqti:</strong> ${selected.hours}</p>
-        <div class="section-actions">
-          <a class="action" href="https://maps.google.com/?q=${selected.coords}" target="_blank" rel="noopener noreferrer">Google Maps’da ochish</a>
-          <a class="action secondary" href="https://yandex.uz/maps/?pt=${selected.coords.split(',').reverse().join(',')}&z=16&l=map" target="_blank" rel="noopener noreferrer">Yandex Maps</a>
+        <h3>Tez orada ishga tushadi: Kredit-modul, kontrakt va kampus bo‘yicha AI maslahatchi</h3>
+        <p class="meta">Talabalar uchun TDIU qoidalari asosida tezkor ma’lumot beruvchi aqlli yordamchi bo‘limi tayyorlanmoqda.</p>
+        <div class="coming-soon-grid">
+          <div class="coming-soon-item">
+            <strong>Kredit-modul va Retake tushuntirishlari</strong>
+            <span class="meta">GPA hisoblash, qarzdorlik kreditlari va qayta topshirish tartibi bo‘yicha aniq javoblar.</span>
+          </div>
+          <div class="coming-soon-item">
+            <strong>Kontrakt va stipendiya yo‘riqnomasi</strong>
+            <span class="meta">To‘lov bosqichlari, 30% chegirma va ta’lim krediti shartlarini tez solishtirish.</span>
+          </div>
+          <div class="coming-soon-item">
+            <strong>Kampus va fakultet ma’lumotlari</strong>
+            <span class="meta">Yo‘nalishingizga mos o‘quv binosi va kerakli bo‘limlarni tezkor aniqlash.</span>
+          </div>
         </div>
-      `;
-
-      listEl.innerHTML = CAMPUSES.map((c, idx) => `
-        <button type="button" class="bento-card campus-item ${c.id === selected.id ? 'is-active' : ''}" data-select-campus="${c.id}" aria-pressed="${c.id === selected.id}">
-          <span class="campus-item-num">${idx + 1}</span>
-          <span class="campus-item-body">
-            <strong>${c.name}</strong>
-            <span class="meta">${c.address}</span>
-            <span class="meta">Metro: ${c.metro}</span>
-          </span>
-        </button>
-      `).join('');
-    }
-
-    root.addEventListener('click', event => {
-      const btn = event.target.closest('[data-select-campus]');
-      if (!btn) return;
-      activeId = btn.dataset.selectCampus;
-      render();
-    });
-
-    root.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      const pin = event.target.closest('[data-select-campus]');
-      if (!pin) return;
-      event.preventDefault();
-      activeId = pin.dataset.selectCampus;
-      render();
-    });
-
-    render();
+        <div class="coming-soon-actions">
+          <a class="action" href="#kalkulyator">To‘lov-kontrakt kalkulyatoriga</a>
+          <a class="action secondary" href="#gpa-retake">GPA va Retake simulyatori</a>
+        </div>
+      </div>
+    `;
   }
 
   function renderTariffTable(root, app) {
@@ -703,10 +606,12 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       renderCampuses(document.getElementById('kampuslarRoot'));
+      renderAiAssistant(document.getElementById('aiYordamchiRoot'));
       wireHeaderControls();
     });
   } else {
     renderCampuses(document.getElementById('kampuslarRoot'));
+    renderAiAssistant(document.getElementById('aiYordamchiRoot'));
     wireHeaderControls();
   }
 })();
