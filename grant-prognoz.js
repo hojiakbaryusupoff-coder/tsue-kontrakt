@@ -584,7 +584,7 @@
           </div>
           <div class="gp-filter-grid">
             <label class="gpa-field">
-              <span>Kursni tanlang</span>
+              <span>Hozirgi kursingiz</span>
               <select data-gp-course></select>
             </label>
             <div class="gpa-field">
@@ -746,18 +746,29 @@
     }
 
     function populateSelectors() {
-      const courses = getCourses();
-      if (!courses.includes(state.course)) state.course = courses[0];
-      els.course.replaceChildren(...courses.map(c => {
+      const lang = document.documentElement.lang || 'uz';
+      const courseOptions = [
+        { target: 2, uz: '1-kursman → 2-kurs granti', ru: '1 курс → грант 2 курса', en: 'Year 1 → Year 2 grant', kaa: '1-kurs → 2-kurs grantı' },
+        { target: 3, uz: '2-kursman → 3-kurs granti', ru: '2 курс → грант 3 курса', en: 'Year 2 → Year 3 grant', kaa: '2-kurs → 3-kurs grantı' },
+        { target: 4, uz: '3-kursman → 4-kurs granti (baza yo‘q)', ru: '3 курс → грант 4 курса (нет базы)', en: 'Year 3 → Year 4 grant (no data)', kaa: '3-kurs → 4-kurs grantı (baza joq)' }
+      ];
+      if (![2, 3, 4].includes(Number(state.course))) state.course = 2;
+      els.course.replaceChildren(...courseOptions.map(c => {
         const opt = document.createElement('option');
-        opt.value = String(c);
-        opt.textContent = `${c}-kurs`;
+        opt.value = String(c.target);
+        opt.textContent = c[lang] || c.uz;
         return opt;
       }));
       els.course.value = String(state.course);
-      els.coursePill.textContent = `${state.course}-kurs · Kunduzgi (2026/2027 bazasi)`;
+      const pillMap = {
+        2: { uz: '1-kurs → 2-kurs granti (Avtomatik)', ru: '1 курс → грант 2 курса (Авто)', en: 'Year 1 → Year 2 grant (Auto)', kaa: '1-kurs → 2-kurs grantı (Avto)' },
+        3: { uz: '2-kurs → 3-kurs granti (Avtomatik)', ru: '2 курс → грант 3 курса (Авто)', en: 'Year 2 → Year 3 grant (Auto)', kaa: '2-kurs → 3-kurs grantı (Avto)' },
+        4: { uz: '3-kurs → 4-kurs granti (Baza yo‘q)', ru: '3 курс → грант 4 курса (Нет базы)', en: 'Year 3 → Year 4 grant (No data)', kaa: '3-kurs → 4-kurs grantı (Baza joq)' }
+      };
+      els.coursePill.textContent = (pillMap[state.course]?.[lang] || pillMap[state.course]?.uz || `${state.course}-kurs`);
 
-      const progs = getPrograms(state.course);
+      const lookupCourse = state.course === 4 ? 3 : state.course;
+      const progs = getPrograms(lookupCourse);
       let currentKey = makeProgramKey(state.faculty || 'Asosiy', state.code);
       if (progs.length && !progs.some(p => p.key === currentKey)) {
         state.faculty = progs[0].faculty;
@@ -772,7 +783,7 @@
       }));
       if (progs.length) els.program.value = currentKey;
 
-      const langs = getLangs(state.course, state.faculty, state.code);
+      const langs = getLangs(lookupCourse, state.faculty, state.code);
       if (langs.length && !langs.includes(state.lang)) {
         state.lang = langs[0];
       }
@@ -786,6 +797,21 @@
     }
 
     function renderCutoffs(entry) {
+      if (Number(state.course) === 4) {
+        const lang = document.documentElement.lang || 'uz';
+        const msg = {
+          uz: '4-kurs granti uchun rasmiy chegara va kvotalar bazasi hozircha mavjud emas (faqat 1→2 va 2→3-kurs o‘tishlari bazasi kiritilgan). Quyida taxminiy GPA va 11 ta ijtimoiy faollik balingizni hisoblashingiz mumkin.',
+          ru: 'Официальная база порогов и квот для 4-го курса пока отсутствует (доступны переходы 1→2 и 2→3 курсов). Ниже можно рассчитать ваш расчётный GPA и 11 критериев активности.',
+          en: 'Official cutoffs and quotas for Year 4 are not available yet (only Year 1→2 and 2→3 data are included). You can still calculate your estimated GPA and 11 social activity criteria below.',
+          kaa: '4-kurs grantı ushın rásmiy shegara hám kvotalar bazası házirshe joq (tek 1→2 hám 2→3-kurs ótiwleri bazası kiritilgen). Tómende shamalaw GPA hám 11 belsendilik balıńızdı esaplawıńız múmkin.'
+        }[lang] || '';
+        const box = document.createElement('div');
+        box.className = 'gp-cutoff-box';
+        box.style.gridColumn = '1 / -1';
+        box.innerHTML = `<div class="gp-cutoff-title"><span>4-kurs grant bazasi mavjud emas</span><span class="gp-quota-pill">Ma’lumot yo‘q</span></div><span class="gp-cutoff-meta">${msg}</span>`;
+        els.cutoffs.replaceChildren(box);
+        return;
+      }
       const g100 = entry.grant100;
       const g50 = entry.grant50;
 
@@ -908,9 +934,16 @@
       renderCutoffs(entry);
       const res = computePrognosis(state, entry);
 
-      els.zoneCard.className = 'bento-card gpa-summary-card gp-zone-card is-' + res.zone;
-      els.zoneLabel.textContent = res.zoneLabel;
-      els.zoneSub.textContent = res.zoneSub;
+      const lang = document.documentElement.lang || 'uz';
+      if (Number(state.course) === 4) {
+        els.zoneCard.className = 'bento-card gpa-summary-card gp-zone-card is-mid';
+        els.zoneLabel.textContent = { uz: '4-kurs bazasi yo‘q', ru: 'Нет базы 4 курса', en: 'No Year 4 data', kaa: '4-kurs bazası joq' }[lang] || '4-kurs bazasi yo‘q';
+        els.zoneSub.textContent = { uz: 'Faqat GPA va ijtimoiy faollik (100 ball) hisoblandi', ru: 'Рассчитаны только GPA и активность (100 баллов)', en: 'Calculated GPA & social score (100 pts) only', kaa: 'Tek GPA hám belsendilik (100 ball) esaplandı' }[lang] || '';
+      } else {
+        els.zoneCard.className = 'bento-card gpa-summary-card gp-zone-card is-' + res.zone;
+        els.zoneLabel.textContent = res.zoneLabel;
+        els.zoneSub.textContent = res.zoneSub;
+      }
       els.totalScore.textContent = `${res.totalGrantScore.toFixed(2)} / 100`;
       els.scoreBreak.textContent = `GPA ulushi: ${res.gpaGrantScore.toFixed(2)} + Ijtimoiy: ${res.socialScore}`;
       els.gpa.textContent = `${res.gpa.toFixed(2)} / 5.00`;
@@ -923,9 +956,20 @@
       els.socialPill.textContent = `${res.socialScore} / 20 ball`;
       els.contract.value = String(res.contractFee);
       els.minWarn.hidden = res.subjectCount >= 3;
-      els.estimateBanner.innerHTML = res.remainingCredits > 0
-        ? `Bu yakuniy GPA emas — hozir <strong>${res.subjectCount} ta fan (${formatCredits(res.totalCredits)} / ${formatCredits(state.annualCredits)} kredit)</strong> asosida <strong>taxminiy GPA</strong> prognoz qilinmoqda. Qolgan ${formatCredits(res.remainingCredits)} kreditlik fanlar bahosiga qarab natija o‘zgaradi.`
-        : `Siz yillik ${formatCredits(state.annualCredits)} kreditni to‘liq kiritdingiz — natija yakuniy yillik GPA ga yaqinlashdi.`;
+      if (res.remainingCredits > 0) {
+        const cr = formatCredits(res.totalCredits);
+        const tot = formatCredits(state.annualCredits);
+        const rem = formatCredits(res.remainingCredits);
+        const banners = {
+          uz: `Tizim hozir kiritilgan <strong>${res.subjectCount} ta fan (${cr} / ${tot} kredit)</strong> bali orqali yilning qolgan ${rem} kreditlik fanlarini ham shu sur’atda taxmin qilib yillik GPA ni hisoblamoqda. Yil davomida qolgan fanlar bahosiga qarab natija o‘zgaradi.`,
+          ru: `Система прогнозирует годовой GPA по введённым <strong>${res.subjectCount} предметам (${cr} из ${tot} кр.)</strong>, предполагая аналогичную успеваемость по оставшимся ${rem} кредитам года.`,
+          en: `The system extrapolates your annual GPA from the entered <strong>${res.subjectCount} subjects (${cr} / ${tot} credits)</strong> across the remaining ${rem} credits of the year.`,
+          kaa: `Sistema házir kiritilgen <strong>${res.subjectCount} pán (${cr} / ${tot} kredit)</strong> balı arqalı jıldıń qalǵan ${rem} kreditlik pánlerin de usı pátte shamalap jıllıq GPA nı esaplamaqta.`
+        };
+        els.estimateBanner.innerHTML = banners[lang] || banners.uz;
+      } else {
+        els.estimateBanner.innerHTML = `Siz yillik ${formatCredits(state.annualCredits)} kreditni to‘liq kiritdingiz — natija yakuniy yillik GPA ga yaqinlashdi.`;
+      }
 
       els.advices.replaceChildren(...res.advices.map(a => {
         const div = document.createElement('div');
@@ -1162,6 +1206,7 @@
       'Taxminiy GPA': 'Расчётный GPA',
       'Yillik iqtisodiy ta’sir': 'Годовой экономический эффект',
       '1. Yo‘nalish va kirish ma’lumotlari': '1. Направление и исходные данные',
+      'Hozirgi kursingiz': 'Ваш текущий курс',
       'Kursni tanlang': 'Выберите курс',
       'Ta’lim shakli': 'Форма обучения',
       'Ta’lim yo‘nalishi': 'Направление обучения',
@@ -1179,6 +1224,7 @@
       'Taxminiy GPA': 'Estimated GPA',
       'Yillik iqtisodiy ta’sir': 'Annual financial impact',
       '1. Yo‘nalish va kirish ma’lumotlari': '1. Programme & inputs',
+      'Hozirgi kursingiz': 'Your current year',
       'Kursni tanlang': 'Select year',
       'Ta’lim shakli': 'Study mode',
       'Ta’lim yo‘nalishi': 'Study programme',
@@ -1196,6 +1242,7 @@
       'Taxminiy GPA': 'Shamalaw GPA',
       'Yillik iqtisodiy ta’sir': 'Jıllıq ekonomikalıq tásir',
       '1. Yo‘nalish va kirish ma’lumotlari': '1. Baǵdar hám kiris maǵlıwmatları',
+      'Hozirgi kursingiz': 'Házirgi kursıńız',
       'Kursni tanlang': 'Kurstı tańlań',
       'Ta’lim shakli': 'Oqıw túri',
       'Ta’lim yo‘nalishi': 'Oqıw baǵdarı',
