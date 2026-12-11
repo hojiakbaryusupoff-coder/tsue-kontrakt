@@ -333,10 +333,17 @@
     }
   }
 
+  let isApplyingExternal = false;
+
   function saveState(state) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
+    if (!isApplyingExternal) {
+      try {
+        window.dispatchEvent(new CustomEvent('tsue:grant-change'));
+      } catch {}
+    }
   }
 
   function computePrognosis(state, entry) {
@@ -984,6 +991,8 @@
     }
 
     let totalSpan = null;
+    const socialInputs = {};
+    let penaltyChkEl = null;
     if (els.socialList) {
       const frag = document.createDocumentFragment();
       for (const c of SOCIAL_CRITERIA) {
@@ -1002,6 +1011,7 @@
         inp.max = String(c.max);
         inp.step = '0.5';
         inp.value = String(state.socialBreakdown?.[c.id] ?? c.def);
+        socialInputs[c.id] = inp;
         inp.addEventListener('input', () => {
           state.socialBreakdown[c.id] = clamp(inp.value, 0, c.max);
           syncSocialBreakdown(true);
@@ -1022,6 +1032,7 @@
       const penaltyLabel = document.createElement('label');
       penaltyLabel.className = 'gp-penalty-row';
       const penaltyChk = document.createElement('input');
+      penaltyChkEl = penaltyChk;
       penaltyChk.type = 'checkbox';
       penaltyChk.checked = Boolean(state.socialPenalty);
       penaltyChk.addEventListener('change', () => {
@@ -1091,6 +1102,56 @@
     populateSelectors();
     renderRows();
     updateOutputs();
+
+    window.TSUEGrantPrognoz = {
+      getState() {
+        return JSON.parse(JSON.stringify(state));
+      },
+      applyState(next) {
+        if (!next || typeof next !== 'object') return;
+        isApplyingExternal = true;
+        try {
+          if (Number.isFinite(Number(next.course))) state.course = Number(next.course);
+          if (typeof next.faculty === 'string') state.faculty = next.faculty;
+          if (typeof next.code === 'string') state.code = next.code;
+          if (typeof next.lang === 'string') state.lang = next.lang;
+          if (Number.isFinite(Number(next.annualCredits))) state.annualCredits = clamp(next.annualCredits, 12, 120);
+          if (Number.isFinite(Number(next.socialScore))) state.socialScore = clamp(next.socialScore, 0, 20);
+          if (next.socialBreakdown && typeof next.socialBreakdown === 'object') {
+            state.socialBreakdown = Object.fromEntries(
+              SOCIAL_CRITERIA.map(c => [c.id, clamp(next.socialBreakdown[c.id] ?? state.socialBreakdown?.[c.id] ?? c.def, 0, c.max)])
+            );
+          }
+          if (typeof next.socialPenalty === 'boolean') state.socialPenalty = next.socialPenalty;
+          state.contractOverride = (next.contractOverride !== null && next.contractOverride !== undefined && Number.isFinite(Number(next.contractOverride)) && Number(next.contractOverride) >= 0)
+            ? Math.round(Number(next.contractOverride))
+            : null;
+          if (Array.isArray(next.subjects) && next.subjects.length) {
+            state.subjects = next.subjects.slice(0, 20).map(s => ({
+              id: typeof s.id === 'string' && s.id ? s.id : makeId(),
+              name: typeof s.name === 'string' ? s.name : '',
+              credits: clamp(s.credits, 0.5, 60) || 4,
+              score: clamp(s.score, 0, 100)
+            }));
+          }
+          saveState(state);
+          for (const c of SOCIAL_CRITERIA) {
+            if (socialInputs[c.id]) socialInputs[c.id].value = String(state.socialBreakdown[c.id]);
+          }
+          if (penaltyChkEl) penaltyChkEl.checked = Boolean(state.socialPenalty);
+          els.socialRange.value = String(state.socialScore);
+          els.socialInput.value = String(state.socialScore);
+          els.annualCredits.value = String(state.annualCredits);
+          els.contract.value = state.contractOverride !== null ? String(state.contractOverride) : '';
+          syncSocialBreakdown(false);
+          populateSelectors();
+          renderRows();
+          updateOutputs();
+        } finally {
+          isApplyingExternal = false;
+        }
+      }
+    };
   }
 
   function boot() {

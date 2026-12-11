@@ -86,9 +86,27 @@ service cloud.firestore {
         && (trackerMap.receipts.size() == 0 || isValidReceiptItem(trackerMap.receipts[0]));
     }
 
+    function isValidGrantPrognoz(gpMap) {
+      return gpMap is map
+        && gpMap.keys().hasAll(['course', 'code', 'lang', 'annualCredits', 'socialScore', 'subjects'])
+        && gpMap.keys().hasOnly(['course', 'faculty', 'code', 'lang', 'annualCredits', 'socialScore', 'socialBreakdown', 'socialPenalty', 'contractOverride', 'subjects'])
+        && gpMap.course is int && gpMap.course >= 1 && gpMap.course <= 6
+        && (!('faculty' in gpMap) || (gpMap.faculty is string && gpMap.faculty.size() <= 80))
+        && gpMap.code is string && gpMap.code.size() <= 40
+        && gpMap.lang is string && gpMap.lang.size() <= 40
+        && gpMap.annualCredits is number && gpMap.annualCredits >= 1 && gpMap.annualCredits <= 300
+        && gpMap.socialScore is number && gpMap.socialScore >= 0 && gpMap.socialScore <= 20
+        && (!('socialBreakdown' in gpMap) || gpMap.socialBreakdown is map)
+        && (!('socialPenalty' in gpMap) || gpMap.socialPenalty is bool)
+        && (!('contractOverride' in gpMap) || gpMap.contractOverride == null || (gpMap.contractOverride is number && gpMap.contractOverride >= 0 && gpMap.contractOverride <= 500000000))
+        && gpMap.subjects is list
+        && gpMap.subjects.size() <= 30
+        && (gpMap.subjects.size() == 0 || isValidSubjectItem(gpMap.subjects[0]));
+    }
+
     function isValidUserSyncDoc(data, userId) {
       return data.keys().hasAll(['uid', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'createdAt', 'updatedAt', 'myGroup', 'gpaRetake', 'paymentTracker'])
+        && data.keys().hasOnly(['uid', 'createdAt', 'updatedAt', 'myGroup', 'gpaRetake', 'paymentTracker', 'grantPrognoz'])
         && data.uid is string
         && isValidId(data.uid)
         && data.uid == userId
@@ -97,7 +115,8 @@ service cloud.firestore {
         && data.updatedAt is timestamp
         && (!('myGroup' in data) || isValidMyGroup(data.myGroup))
         && (!('gpaRetake' in data) || isValidGpaRetake(data.gpaRetake))
-        && (!('paymentTracker' in data) || isValidPaymentTracker(data.paymentTracker));
+        && (!('paymentTracker' in data) || isValidPaymentTracker(data.paymentTracker))
+        && (!('grantPrognoz' in data) || isValidGrantPrognoz(data.grantPrognoz));
     }
 
     match /users/{userId} {
@@ -117,7 +136,7 @@ service cloud.firestore {
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['myGroup', 'gpaRetake', 'paymentTracker', 'updatedAt']);
+        && incoming().diff(existing()).affectedKeys().hasOnly(['myGroup', 'gpaRetake', 'paymentTracker', 'grantPrognoz', 'updatedAt']);
     }
   }
 }

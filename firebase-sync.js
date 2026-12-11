@@ -189,10 +189,12 @@ function renderAuthUI(user) {
 function collectLocalSyncData() {
   const trackerPayload = window.TSUETracker?.getSyncPayload?.() || null;
   const gpaPayload = window.TSUEGpaRetake?.getState?.() || null;
+  const grantPayload = window.TSUEGrantPrognoz?.getState?.() || null;
   const payload = {};
   if (trackerPayload?.myGroup) payload.myGroup = trackerPayload.myGroup;
   if (gpaPayload) payload.gpaRetake = gpaPayload;
   if (trackerPayload?.paymentTracker) payload.paymentTracker = trackerPayload.paymentTracker;
+  if (grantPayload) payload.grantPrognoz = grantPayload;
   return payload;
 }
 
@@ -229,6 +231,22 @@ async function saveToCloudNow() {
     lastSyncedSignature = sig;
     setSyncStatus('Ma’lumotlar sinxronlangan ✓', 'ok');
   } catch (error) {
+    if (error?.code === 'permission-denied' && data.grantPrognoz) {
+      const legacyData = { ...data };
+      delete legacyData.grantPrognoz;
+      try {
+        if (!hasRemoteDoc) {
+          await setDoc(docRef, { uid, ...legacyData, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          hasRemoteDoc = true;
+        } else {
+          await updateDoc(docRef, { ...legacyData, updatedAt: serverTimestamp() });
+        }
+        lastSyncedSignature = sig;
+        setSyncStatus('Qisman sinxronlangan (grant qoidasi kutilmoqda)', 'ok');
+        console.warn('Firestore rules need grantPrognoz field; synced core fields only.');
+        return;
+      } catch {}
+    }
     setSyncStatus('Sinxronlashda xatolik', 'error');
     handleFirestoreError(error, hasRemoteDoc ? OperationType.UPDATE : OperationType.CREATE, path);
   }
@@ -258,6 +276,11 @@ async function applyRemoteOrMerge(remoteData) {
     if (remoteData.gpaRetake) {
       window.TSUEGpaRetake.applyState(remoteData.gpaRetake);
     } else {
+      needPushBack = true;
+    }
+    if (remoteData.grantPrognoz && window.TSUEGrantPrognoz) {
+      window.TSUEGrantPrognoz.applyState(remoteData.grantPrognoz);
+    } else if (window.TSUEGrantPrognoz) {
       needPushBack = true;
     }
     const trackerResult = window.TSUETracker.applySyncPayload({
@@ -383,7 +406,7 @@ function setupUiHandlers() {
     }
   });
 
-  for (const eventName of ['tsue:selection', 'tsue:paid-change', 'tsue:gpa-change', 'tsue:tracker-change']) {
+  for (const eventName of ['tsue:selection', 'tsue:paid-change', 'tsue:gpa-change', 'tsue:tracker-change', 'tsue:grant-change']) {
     window.addEventListener(eventName, () => scheduleCloudSave());
   }
 
