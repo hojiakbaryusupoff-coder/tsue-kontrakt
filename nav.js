@@ -209,7 +209,71 @@
     return link;
   }
 
-  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav, buildAdminContact());
+  function buildRailInstallButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'railInstallBtn';
+    btn.className = 'section-menu-item';
+    btn.style.width = '100%';
+    btn.style.background = 'transparent';
+    btn.style.cursor = 'pointer';
+    btn.style.textAlign = 'left';
+    const label = document.createElement('span');
+    label.className = 'rail-label';
+    btn.append(makeIcon('M12 3v12 M7 10l5 5 5-5 M5 19h14'), label);
+    const labels = {
+      uz: 'Ilovani o‘rnatish',
+      ru: 'Установить приложение',
+      en: 'Install app'
+    };
+    function syncLang() {
+      const text = labels[document.documentElement.lang] || labels.uz;
+      label.textContent = text;
+      btn.title = text;
+      btn.setAttribute('aria-label', text);
+    }
+    syncLang();
+    new MutationObserver(syncLang).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['lang']
+    });
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (isStandalone) btn.hidden = true;
+    btn.addEventListener('click', () => {
+      if (typeof window.TSUETriggerInstall === 'function') window.TSUETriggerInstall();
+    });
+    return btn;
+  }
+
+  function buildRailApkLink() {
+    const link = document.createElement('a');
+    link.id = 'railApkLink';
+    link.className = 'section-menu-item';
+    link.href = 'https://github.com/hojiakbaryusupoff-coder/tsue-kontrakt/releases/latest/download/Student-Accountant.apk';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('download', 'Student-Accountant.apk');
+    const label = document.createElement('span');
+    label.className = 'rail-label';
+    link.append(makeIcon('M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18h.01 M9 9l3 3 3-3 M12 6v6'), label);
+    const labels = {
+      uz: 'Android (.apk) yuklab olish',
+      ru: 'Скачать Android (.apk)',
+      en: 'Download Android (.apk)'
+    };
+    function syncLang() {
+      const text = labels[document.documentElement.lang] || labels.uz;
+      label.textContent = text;
+      link.title = text;
+      link.setAttribute('aria-label', text);
+    }
+    syncLang();
+    new MutationObserver(syncLang).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['lang']
+    });
+    return link;
+  }
+
+  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav, buildRailInstallButton(), buildRailApkLink(), buildAdminContact());
   drawer.before(rail);
 
   // Mobile slide-over drawer navigation (includes Super-kontrakt and Tez orada items)
@@ -836,6 +900,12 @@
     menuButton?.setAttribute('aria-expanded', 'true');
   }
 
+  drawer.querySelector('[data-drawer-install]')?.addEventListener('click', async () => {
+    if (typeof window.TSUETriggerInstall === 'function') {
+      const msg = await window.TSUETriggerInstall();
+      if (!msg) drawer.close();
+    }
+  });
   drawer.querySelector('[data-drawer-faq]')?.addEventListener('click', () => {
     drawer.close();
     document.getElementById('faqOpenButton')?.click();

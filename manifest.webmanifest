@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "TDIU kontrakt kalkulyatori",
-  "short_name": "TDIU kontrakt",
-  "description": "TDIU kontrakt narxlari va to‘lov jadvali",
+  "name": "Student Accountant — TDIU",
+  "short_name": "Student Accountant",
+  "description": "TDIU talabasining shaxsiy moliyaviy buxgalteri: kontrakt, grant prognozi, GPA va stipendiya",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eff7ff",
-  "theme_color": "#143e70",
+  "background_color": "#EEF3FA",
+  "theme_color": "#1D4ED8",
   "lang": "uz",
   "icons": [
     {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

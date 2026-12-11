@@ -1037,10 +1037,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   <div class="drawer-quick-actions">
     <span class="drawer-sub-label">Tezkor amallar</span>
     <div class="drawer-actions-grid">
+      <button type="button" class="action secondary" data-drawer-install>📲 Ilovani o‘rnatish</button>
+      <a class="action secondary" href="https://github.com/hojiakbaryusupoff-coder/tsue-kontrakt/releases/latest/download/Student-Accountant.apk" target="_blank" rel="noopener noreferrer" download="Student-Accountant.apk" style="width:100%;justify-content:flex-start;min-height:40px;text-decoration:none">⬇ Android (.apk) yuklab olish</a>
       <button type="button" class="action secondary" data-drawer-faq>Yordam / FAQ</button>
       <button type="button" class="action secondary" data-drawer-theme>☾ Qorong‘i rejim</button>
       <button type="button" class="action secondary" data-drawer-winter aria-pressed="false">❄ Qish rejimi</button>
     </div>
+    <p id="drawerInstallHelp" class="location-status" role="status" hidden></p>
   </div>
 </div></dialog>
 <main>
@@ -1081,26 +1084,50 @@ const installButton=document.getElementById('installApp');
 let installPrompt;
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Offline setup unavailable',error));
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(!standalone&&('serviceWorker' in navigator)) installButton.hidden=false;
+function syncInstallButtonsVisibility(hidden){
+  if(installButton) installButton.hidden=hidden;
+  document.querySelectorAll('[data-drawer-install], #railInstallBtn').forEach(btn=>{btn.hidden=hidden;});
+}
+if(standalone) syncInstallButtonsVisibility(true);
+else if('serviceWorker' in navigator) syncInstallButtonsVisibility(false);
 window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();
   installPrompt=event;
-  installButton.hidden=false;
+  syncInstallButtonsVisibility(false);
 });
-window.addEventListener('appinstalled',()=>{installButton.hidden=true;});
-installButton.addEventListener('click',async()=>{
+window.addEventListener('appinstalled',()=>{
+  installPrompt=null;
+  syncInstallButtonsVisibility(true);
+  const dh=document.getElementById('drawerInstallHelp');
+  if(dh){dh.textContent='';dh.hidden=true;}
+});
+window.TSUETriggerInstall=async()=>{
   if(installPrompt){
     const prompt=installPrompt;
     installPrompt=null;
-    try { await prompt.prompt(); return; } catch {}
+    try {
+      await prompt.prompt();
+      return '';
+    } catch {}
   }
-  const locale=document.documentElement.lang;
-  document.getElementById('installHelp').textContent={
-    uz:'Brauzer menyusidan «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang.',
-    ru:'В меню браузера выберите «Установить» или «На экран Домой».',
-    en:'In your browser menu, choose Install app or Add to Home Screen.'
-  }[locale];
-});
+  const locale=document.documentElement.lang||'uz';
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  const msg=isIOS ? ({
+    uz:'Safari’da pastdagi Ulashish (Share) tugmasini bosing → «Bosh ekranga qo‘shish»ni tanlang.',
+    ru:'В Safari нажмите «Поделиться» внизу → «На экран Домой».',
+    en:'In Safari, tap Share below → Add to Home Screen.'
+  }[locale] || 'Safari’da Ulashish → «Bosh ekranga qo‘shish»ni tanlang.') : ({
+    uz:'Brauzer menyusidan (⋮) «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang.',
+    ru:'В меню браузера (⋮) выберите «Установить» или «На экран Домой».',
+    en:'In your browser menu (⋮), choose Install app or Add to Home Screen.'
+  }[locale] || 'Brauzer menyusidan «Ilovani o‘rnatish»ni tanlang.');
+  const ih=document.getElementById('installHelp');
+  if(ih) ih.textContent=msg;
+  const dh=document.getElementById('drawerInstallHelp');
+  if(dh){dh.textContent=msg;dh.hidden=false;}
+  return msg;
+};
+installButton.addEventListener('click',()=>{window.TSUETriggerInstall();});
 
 async function readJson(path) {
   const response=await fetch(path);
