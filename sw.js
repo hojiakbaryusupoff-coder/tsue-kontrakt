@@ -1,6 +1,6 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + '2026-12-11-student-accountant-apk-v21';
-const paths = ['./index.html','./winter.js','./nav.js','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js','./gpa-retake.js','./grant-prognoz.js','./grant-bazasi.json','./portal.js','./sheets-loader.js','./firebase-sync.js',
+const cacheName = cachePrefix + '2026-12-11-social-layout-v24';
+const paths = ['./index.html','./winter.js','./ai-assistant.js','./nav.js','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js','./gpa-retake.js','./grant-prognoz.js','./grant-bazasi.json','./portal.js','./sheets-loader.js','./firebase-sync.js',
   './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
 const chartUrl='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js';

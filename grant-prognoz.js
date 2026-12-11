@@ -7,11 +7,18 @@
   const ALO_SCHOLARSHIP_MONTH = 731501;
   const SAFE_MARGIN = 2;
 
-  const DEFAULT_SUBJECTS = [
-    { id: 'gp1', name: 'Makroiqtisodiyot', credits: 6, score: 88 },
-    { id: 'gp2', name: 'Statistika', credits: 6, score: 82 },
-    { id: 'gp3', name: 'Moliya', credits: 4, score: 91 },
-    { id: 'gp4', name: 'Xorijiy til', credits: 4, score: 76 }
+  const SOCIAL_CRITERIA = [
+    { id: 'c1', max: 20, def: 14, title: '1. Kitobxonlik madaniyati', desc: 'Talabalarning o‘quv yili davomida o‘qigan (tavsiya etilgan) badiiy adabiyotlar bo‘yicha test savollariga javoblari asosida.' },
+    { id: 'c2', max: 20, def: 14, title: '2. «5 muhim tashabbus» doirasidagi to‘garaklarda faol ishtiroki', desc: 'Talabalarning universitetda tashkil etilgan har bir to‘garakdagi faol ishtiroki va talaba tomonidan to‘garak tashkil etganligi asosida.' },
+    { id: 'c3', max: 10, def: 8, title: '3. Talabaning akademik o‘zlashtirishi', desc: 'Talabaning GPA ko‘rsatkichi asosida.' },
+    { id: 'c4', max: 5, def: 5, title: '4. Universitet ichki tartib qoidalari va Odob-axloq kodeksiga rioya etishi', desc: 'Talabalarning universitetning ichki tartib qoidalari va Odob-axloq kodeksida belgilangan talablarga rioya etishi bo‘yicha guruh tyutori va boshqa mas’ullar xulosasi asosida.' },
+    { id: 'c5', max: 10, def: 4, title: '5. Ko‘rik-tanlov, fan olimpiadalari va sport musobaqalarida erishgan natijalari', desc: 'Talabalarning xalqaro, respublika, viloyat miqyosidagi ko‘rik-tanlov, fan olimpiadalari va sport musobaqalarida erishgan natijalari bo‘yicha asoslovchi hujjat (diplom, sertifikat) asosida.' },
+    { id: 'c6', max: 5, def: 5, title: '6. Talabaning darslarga to‘liq va kechikmasdan kelishi', desc: 'Talabalarning darslarga o‘z vaqtida kelishi hamda dars jadvaliga muvofiq tegishli auditoriyalarda darslarga to‘liq ishtirok etishi bo‘yicha davomat natijalari asosida.' },
+    { id: 'c7', max: 10, def: 8, title: '7. Talabalarning «Ma’rifat darslari»dagi faol ishtiroki', desc: 'Talabalarning «Ma’rifat darslari»dagi davomat natijalari va «Ma’rifat darslari»dagi faolligi asosida.' },
+    { id: 'c8', max: 5, def: 4, title: '8. Volontyorlik va jamoat ishlaridagi faolligi', desc: 'Talabalarning volontyorlik va jamoat ishlaridagi faolligini tasdiqlovchi hujjat va guruh tyutori, fakultet dekan o‘rinbosarining xulosasi asosida.' },
+    { id: 'c9', max: 5, def: 3, title: '9. Teatr va muzey, xiyobon, kino, tarixiy qadamjolarga tashriflar', desc: 'Talabalarning teatr va muzey, xiyobon, kino, tarixiy qadamjolarga tashriflarini tasdiqlovchi hujjat va guruh tyutori, fakultet dekan o‘rinbosarining xulosasi asosida.' },
+    { id: 'c10', max: 5, def: 3, title: '10. Sport bilan shug‘ullanishi va sog‘lom turmush tarziga amal qilishi', desc: 'Talabaning sport klubiga a’zoligi, ma’lum sport turi bo‘yicha universitet terma jamoasi a’zoligi, sport seksiya yoki to‘garaklaridan birida faol shug‘ullanishi bo‘yicha tasdiqlovchi hujjat va guruh tyutori, fakultet dekan o‘rinbosarining xulosasi asosida.' },
+    { id: 'c11', max: 5, def: 2, title: '11. Ma’naviy-ma’rifiy sohaga oid boshqa yo‘nalishlardagi faolligi', desc: 'Talabaning tengdoshlari o‘rtasida hamda ijtimoiy tarmoqlarda ijobiy faolligi, vatanparvarlik, taraqqiyparvarlik, ilm-ma’rifat, tarbiya yo‘nalishlaridagi targ‘ibot ishlarida ishtirok etishi va boshqa tashabbuskorligi asosida.' }
   ];
 
   const uzNumber = new Intl.NumberFormat('uz-UZ');
@@ -182,6 +189,93 @@
         border: 1px solid var(--line);
         color: var(--ink);
       }
+      .gp-social-details {
+        padding: 14px 16px;
+      }
+      .gp-social-summary {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--blue-primary, #1D4ED8);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        list-style: none;
+      }
+      .gp-social-summary::-webkit-details-marker { display: none; }
+      .gp-social-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .gp-social-row {
+        display: grid;
+        gap: 6px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--field, rgba(255,255,255,0.55));
+      }
+      [data-theme="dark"] .gp-social-row {
+        background: rgba(255,255,255,0.03);
+      }
+      .gp-social-row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gp-social-row-head strong {
+        color: var(--ink);
+        font-size: 13.2px;
+        line-height: 1.35;
+      }
+      .gp-social-row small {
+        display: block;
+        color: var(--quiet);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .gp-social-input-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 700;
+        color: var(--quiet);
+        white-space: nowrap;
+      }
+      .gp-social-input-wrap input {
+        width: 64px;
+        padding: 5px 8px;
+        text-align: center;
+      }
+      .gp-penalty-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        background: rgba(239, 68, 68, 0.08);
+        font-size: 12.5px;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .gp-social-total-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        font-size: 12.5px;
+        font-weight: 700;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -195,6 +289,8 @@
       lang: first ? first.lang : "O'zbekcha",
       annualCredits: 60,
       socialScore: 14,
+      socialBreakdown: Object.fromEntries(SOCIAL_CRITERIA.map(c => [c.id, c.def])),
+      socialPenalty: false,
       contractOverride: null,
       subjects: DEFAULT_SUBJECTS.map(s => ({ ...s, id: makeId() }))
     };
@@ -218,6 +314,8 @@
         lang: typeof p.lang === 'string' ? p.lang : fallback.lang,
         annualCredits: clamp(p.annualCredits || 60, 12, 120),
         socialScore: clamp(p.socialScore ?? 14, 0, 20),
+        socialBreakdown: Object.fromEntries(SOCIAL_CRITERIA.map(c => [c.id, clamp(p.socialBreakdown?.[c.id] ?? c.def, 0, c.max)])),
+        socialPenalty: Boolean(p.socialPenalty),
         contractOverride: Number.isFinite(Number(p.contractOverride)) && Number(p.contractOverride) >= 0
           ? Math.round(Number(p.contractOverride))
           : null,
@@ -502,12 +600,13 @@
               <span class="gpa-effective-pill" data-gp-social-pill>14 / 20 ball</span>
             </div>
             <label class="gpa-field">
-              <span>Ijtimoiy faollik bali (0–20)</span>
+              <span>Ijtimoiy faollik bali (0–20, 100 ballik mezon ÷ 5)</span>
               <div class="gp-slider-row">
-                <input type="range" min="0" max="20" step="0.5" data-gp-social-range>
+                <input type="range" min="0" max="20" step="0.2" data-gp-social-range>
                 <input type="number" min="0" max="20" step="0.1" data-gp-social-input>
               </div>
             </label>
+
             <label class="gpa-field">
               <span>Yillik jami kredit me’yori (odatda 60)</span>
               <input type="number" min="12" max="120" step="1" data-gp-annual-credits>
@@ -525,6 +624,14 @@
             <div class="gp-advice-list" data-gp-advices></div>
           </section>
         </div>
+
+        <details class="bento-card gp-social-details">
+          <summary class="gp-social-summary">
+            <span>Ijtimoiy faollik indeksini 11 ta rasmiy mezon bo‘yicha hisoblash (100 ball ÷ 5)</span>
+            <span class="gp-auto-badge" data-gp-social-100-badge>70 / 100 → 14</span>
+          </summary>
+          <div class="gp-social-list" data-gp-social-list></div>
+        </details>
 
         <section class="bento-card gpa-subjects-card">
           <div class="gpa-subjects-top">
@@ -562,6 +669,8 @@
       socialPill: root.querySelector('[data-gp-social-pill]'),
       socialRange: root.querySelector('[data-gp-social-range]'),
       socialInput: root.querySelector('[data-gp-social-input]'),
+      social100Badge: root.querySelector('[data-gp-social-100-badge]'),
+      socialList: root.querySelector('[data-gp-social-list]'),
       annualCredits: root.querySelector('[data-gp-annual-credits]'),
       contract: root.querySelector('[data-gp-contract]'),
       advices: root.querySelector('[data-gp-advices]'),
@@ -844,6 +953,90 @@
       saveState(state);
       updateOutputs();
     });
+
+    function syncSocialBreakdown(recomputeScore = false) {
+      let raw100 = 0;
+      for (const c of SOCIAL_CRITERIA) {
+        raw100 += clamp(state.socialBreakdown?.[c.id] ?? c.def, 0, c.max);
+      }
+      const final100 = state.socialPenalty ? Math.max(0, raw100 - 15) : raw100;
+      const divided20 = Number((final100 / 5).toFixed(2));
+      if (recomputeScore) {
+        state.socialScore = divided20;
+        els.socialRange.value = String(divided20);
+        els.socialInput.value = String(divided20);
+      }
+      if (els.social100Badge) {
+        els.social100Badge.textContent = `${final100} / 100 → ${divided20}`;
+      }
+      if (totalSpan) {
+        totalSpan.textContent = state.socialPenalty
+          ? `Jami: ${raw100} − 15 (intizomiy jazo) = ${final100} / 100 ball → ${divided20} / 20`
+          : `Jami: ${final100} / 100 ball ÷ 5 = ${divided20} / 20 grant bali`;
+      }
+    }
+
+    let totalSpan = null;
+    if (els.socialList) {
+      const frag = document.createDocumentFragment();
+      for (const c of SOCIAL_CRITERIA) {
+        const row = document.createElement('div');
+        row.className = 'gp-social-row';
+        const rowHead = document.createElement('div');
+        rowHead.className = 'gp-social-row-head';
+        const st = document.createElement('strong');
+        st.textContent = c.title;
+
+        const wrap = document.createElement('label');
+        wrap.className = 'gp-social-input-wrap';
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.min = '0';
+        inp.max = String(c.max);
+        inp.step = '0.5';
+        inp.value = String(state.socialBreakdown?.[c.id] ?? c.def);
+        inp.addEventListener('input', () => {
+          state.socialBreakdown[c.id] = clamp(inp.value, 0, c.max);
+          syncSocialBreakdown(true);
+          saveState(state);
+          updateOutputs();
+        });
+        const maxLbl = document.createElement('span');
+        maxLbl.textContent = `/ ${c.max}`;
+        wrap.append(inp, maxLbl);
+        rowHead.append(st, wrap);
+
+        const sm = document.createElement('small');
+        sm.textContent = c.desc;
+        row.append(rowHead, sm);
+        frag.append(row);
+      }
+
+      const penaltyLabel = document.createElement('label');
+      penaltyLabel.className = 'gp-penalty-row';
+      const penaltyChk = document.createElement('input');
+      penaltyChk.type = 'checkbox';
+      penaltyChk.checked = Boolean(state.socialPenalty);
+      penaltyChk.addEventListener('change', () => {
+        state.socialPenalty = penaltyChk.checked;
+        syncSocialBreakdown(true);
+        saveState(state);
+        updateOutputs();
+      });
+      const penaltyTxt = document.createElement('span');
+      penaltyTxt.textContent = 'Intizomiy jazo bor (−15 ball olib tashlanadi)';
+      penaltyLabel.append(penaltyChk, penaltyTxt);
+      frag.append(penaltyLabel);
+
+      const totalBar = document.createElement('div');
+      totalBar.className = 'gp-social-total-bar';
+      totalSpan = document.createElement('span');
+      totalBar.append(totalSpan);
+      frag.append(totalBar);
+
+      els.socialList.replaceChildren(frag);
+      syncSocialBreakdown(false);
+    }
 
     els.socialRange.value = String(state.socialScore);
     els.socialInput.value = String(state.socialScore);

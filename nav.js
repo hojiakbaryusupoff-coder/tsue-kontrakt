@@ -331,38 +331,12 @@
   const AI_HISTORY_KEY = 'tsue-ai-chat-history-v1';
 
   const QUICK_QUESTIONS = [
-    {
-      label: 'Retake narxi qanday hisoblanadi?',
-      answer(ctx) {
-        const credits = ctx?.form && String(ctx.form).toLowerCase().includes('sirtqi') ? 48
-          : (ctx?.form && String(ctx.form).toLowerCase().includes('kechki') ? 48 : 60);
-        const fmtSum = val => new Intl.NumberFormat('uz-UZ').format(Math.round(val)) + ' so‘m';
-        let extra = '';
-        if (ctx?.annualBaseFee) {
-          const perCredit = ctx.annualBaseFee / credits;
-          extra = `\n\nSizning tanlovingiz (${ctx.group || ctx.program || 'joriy tarif'}) bo‘yicha:\n• Yillik bazaviy kontrakt: ${fmtSum(ctx.annualBaseFee)}\n• 1 kredit narxi (~${credits} kredit/yil): ${fmtSum(perCredit)}\n• Masalan, 6 kreditlik fan retake: ${fmtSum(perCredit * 6)}`;
-        }
-        return `Retake (qayta o‘qish) narxi quyidagi formula bilan hisoblanadi:\n1 kredit narxi = Yillik bazaviy kontrakt / Yillik kreditlar soni\nRetake summasi = 1 kredit narxi × Fan krediti\n\nOdatda kunduzgi ta’limda yillik kredit 60 ta, sirtqi va 5 yillik kechki ta’limda 48 ta bo‘ladi.${extra}`;
-      }
-    },
-    {
-      label: 'To‘lov muddatlari qachon?',
-      answer() {
-        return 'TDIU shartnoma to‘lovlari 4 ta bosqichda amalga oshiriladi:\n• 25% — 15-noyabrgacha\n• 50% — 31-dekabrgacha\n• 75% — 1-martgacha\n• 100% — 1-maygacha\n\nIzoh: Bu umumiy reja bo‘lib, shaxsiy shartnomangizdagi sanalar ustuvor hisoblanadi.';
-      }
-    },
-    {
-      label: 'Stipendiya qancha?',
-      answer() {
-        return 'Hozirgi stipendiya miqdorlari:\n• Bazaviy stipendiya: oyiga 609 584 so‘m (12 oyda 7 315 008 so‘m)\n• A’lo stipendiya (+20%): oyiga 731 501 so‘m\n\n"Stipendiya taqqoslash" bo‘limida stipendiyali va stipendiyasiz kontrakt farqini batafsil ko‘rishingiz mumkin.';
-      }
-    },
-    {
-      label: 'GPA 5 necha ball?',
-      answer() {
-        return 'Kredit-modul tizimidagi baholash mezonlari:\n• 90–100 ball — 5 (A’lo)\n• 71–89 ball — 4 (Yaxshi)\n• 60–70 ball — 3 (Qoniqarli)\n• 60 balldan past — Retake (qarzdorlik)\n\n"Kredit-modul (GPA va Retake)" bo‘limida fanlaringiz ballini kiritib umumiy GPA ni hisoblashingiz mumkin.';
-      }
-    }
+    { label: 'Grant prognozi qanday?', query: 'Grant prognozi qanday hisoblanadi?' },
+    { label: 'Retake narxi qancha?', query: 'Retake narxi qanday hisoblanadi?' },
+    { label: 'To‘lov muddatlari qachon?', query: 'To‘lov muddatlari qachon?' },
+    { label: 'Stipendiya qancha?', query: 'Stipendiya qancha?' },
+    { label: '30% chegirma va soliq', query: '30% chegirma va 12% soliq imtiyozi haqida' },
+    { label: 'Ilovani yuklab olish', query: 'Ilovani telefonga qanday yuklab olaman?' }
   ];
 
   function collectAppContext() {
@@ -551,7 +525,7 @@
     if (!chatHistory.length) {
       const welcome = document.createElement('div');
       welcome.className = 'floating-ai-msg is-model is-welcome';
-      welcome.textContent = 'Assalomu alaykum! Men TDIU To‘lov-kontrakt, stipendiya va kredit-modul bo‘yicha virtual maslahatchiman. Savolingizni yozing yoki yuqoridagi tezkor tugmalardan birini tanlang.';
+      welcome.textContent = 'Assalomu alaykum! Men Student Accountant (TDIU) virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!';
       messagesBox.append(welcome);
     } else {
       for (const item of chatHistory) {
@@ -594,7 +568,10 @@
       if (isSending) return;
       const ctx = collectAppContext();
       pushChatMessage('user', chip.label);
-      pushChatMessage('model', chip.answer(ctx));
+      const ans = window.TSUEAiAssistant?.reply
+        ? window.TSUEAiAssistant.reply(chip.query || chip.label, ctx)
+        : 'Ma’lumot yuklanmoqda...';
+      pushChatMessage('model', ans);
     });
     chipsWrap.append(chipBtn);
   }
@@ -793,6 +770,17 @@
     sendBtn.disabled = true;
     pushChatMessage('user', message);
 
+    const ctx = collectAppContext();
+    if (window.TSUEAiAssistant && typeof window.TSUEAiAssistant.reply === 'function') {
+      setTimeout(() => {
+        const localReply = window.TSUEAiAssistant.reply(message, ctx);
+        isSending = false;
+        sendBtn.disabled = false;
+        pushChatMessage('model', localReply);
+      }, 220);
+      return;
+    }
+
     try {
       const response = await fetch('/api/ai-chat', {
         method: 'POST',
@@ -800,23 +788,17 @@
         body: JSON.stringify({
           message,
           history: historyToSend,
-          appContext: collectAppContext()
+          appContext: ctx
         })
       });
       const data = await response.json().catch(() => ({}));
       isSending = false;
       sendBtn.disabled = false;
-
-      if (!response.ok || !data?.reply) {
-        const fallback = data?.message || 'Hozir javob olishning imkoni bo‘lmadi. Tezkor savollar tugmalaridan foydalanishingiz yoki birozdan so‘ng qayta urinib ko‘rishingiz mumkin.';
-        pushChatMessage('model', fallback);
-      } else {
-        pushChatMessage('model', data.reply);
-      }
+      pushChatMessage('model', data?.reply || 'Savolingizni biroz aniqroq yozib ko‘ring.');
     } catch {
       isSending = false;
       sendBtn.disabled = false;
-      pushChatMessage('model', 'Internet aloqasi yoki server bilan qisqa uzilish yuz berdi. Birozdan so‘ng qayta urinib ko‘ring.');
+      pushChatMessage('model', 'Hozir javob olishning imkoni bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.');
     }
   });
 
