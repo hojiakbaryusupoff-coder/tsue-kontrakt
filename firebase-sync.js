@@ -4,6 +4,8 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
 import {
@@ -81,6 +83,23 @@ function safeAvatarUrl(rawUrl) {
 function userInitial(user) {
   const base = (user?.displayName || user?.email || 'T').trim();
   return base ? base.charAt(0).toUpperCase() : 'T';
+}
+
+function showAuthNotice(message, tone = 'warn') {
+  let el = document.getElementById('tsueAuthToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'tsueAuthToast';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(15,23,42,0.22);backdrop-filter:blur(12px);border:1px solid rgba(148,163,184,0.35);transition:opacity .2s;';
+    document.body.appendChild(el);
+  }
+  el.style.background = tone === 'error' ? 'rgba(239,68,68,0.94)' : 'rgba(15,23,42,0.92)';
+  el.style.color = '#ffffff';
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(el._hideTimer);
+  el._hideTimer = setTimeout(() => { el.hidden = true; }, 5500);
 }
 
 function setSyncStatus(text, tone = 'ok') {
@@ -289,14 +308,37 @@ function setupUiHandlers() {
   const drawerSignOut = document.querySelector('[data-drawer-signout]');
 
   async function handleSignIn() {
-    if (!auth || !googleProvider) return;
+    if (!auth || !googleProvider) {
+      showAuthNotice('Kirish tizimi hali tayyor emas, sahifani yangilab ko‘ring.', 'error');
+      return;
+    }
     try {
+      if (window.self !== window.top) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       await signInWithPopup(auth, googleProvider);
       const drawer = document.getElementById('sectionDrawer');
       if (drawer?.open) drawer.close();
     } catch (error) {
       const code = error?.code || '';
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirErr) {
+          showAuthNotice('Google orqali kirishda xatolik: ' + (redirErr?.code || redirErr?.message), 'error');
+          return;
+        }
+      }
+      if (code === 'auth/unauthorized-domain') {
+        showAuthNotice('Ushbu domen Firebase Authentication ruxsatlariga qo‘shilmagan (' + location.hostname + ').', 'error');
+      } else if (code === 'auth/network-request-failed') {
+        showAuthNotice('Internet aloqasi uzilgan. Qayta urinib ko‘ring.', 'error');
+      } else {
+        showAuthNotice('Kirishda xatolik: ' + (code || error?.message || 'Noma’lum xato'), 'error');
+      }
       console.warn('Google sign-in error:', code || error?.message);
     }
   }
@@ -370,6 +412,12 @@ async function bootFirebase() {
       ? getFirestore(app, cfg.firestoreDatabaseId)
       : getFirestore(app);
     googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+    getRedirectResult(auth).catch(err => {
+      if (err?.code === 'auth/unauthorized-domain') {
+        showAuthNotice('Ushbu domen Firebase ruxsatlariga qo‘shilmagan (' + location.hostname + ').', 'error');
+      }
+    });
 
     if (typeof window !== 'undefined') {
       testConnection();
