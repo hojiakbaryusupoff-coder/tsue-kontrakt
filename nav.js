@@ -9,14 +9,14 @@
       { hash: '#bosqichma-bosqich', label: 'Bosqichma-bosqich tanlash' },
       { hash: '#tolov-kuzatuvchisi', label: 'To‘lov kuzatuvchisi' }
     ] },
+    { id: 'grant-prognozi', label: 'Grant prognozi', mobileLabel: 'Grant', mobileBar: true, hash: '#grant-prognozi' },
     { id: 'kredit-modul', label: 'Kredit-modul', mobileLabel: 'Kredit-modul', mobileBar: true, hash: '#kredit-modul-asosiy', tabs: [
       { hash: '#kredit-modul-asosiy', label: 'Kredit-modul' },
       { hash: '#gpa-retake', label: 'GPA va Retake' },
       { hash: '#kredit-modul', label: 'Retake tezkor hisobi' }
     ] },
-    { id: 'grant-prognozi', label: 'Grant prognozi', mobileLabel: 'Grant', hash: '#grant-prognozi' },
     { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', mobileBar: true, hash: '#stipendiya-taqqoslash' },
-    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileLabel: 'Super-kontrakt', mobileBar: true, hash: '#super-kontrakt' },
+    { id: 'super-kontrakt', label: 'Super-kontrakt', mobileLabel: 'Super-kontrakt', hash: '#super-kontrakt' },
     { id: 'narxlar-jadvali', label: 'Ma’lumotlar va Imtiyozlar', hash: '#narxlar-jadvali', tabs: [
       { hash: '#narxlar-jadvali', label: 'Narxlar jadvali' },
       { hash: '#soliq-imtiyozi', label: '12% soliq imtiyozi' },
@@ -233,7 +233,7 @@
 
   drawer.querySelector('.section-drawer-inner').append(buildAdminContact());
 
-  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Kredit-modul, Stipendiya, Super-kontrakt, Menyu)
+  // Mobile bottom navigation bar: strictly 5 items (Kontrakt, Grant, Kredit-modul, Stipendiya, Menyu)
   const mobileBar = document.createElement('nav');
   mobileBar.className = 'mobile-bottom-nav';
   mobileBar.setAttribute('aria-label', 'Mobil navigatsiya');

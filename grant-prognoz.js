@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'tsue-grant-prognoz-v1';
-  const DATA_URL = './grant-2-kurs.json';
+  const STORAGE_KEY = 'tsue-grant-prognoz-v2';
+  const DATA_URL = './grant-bazasi.json';
   const BASE_SCHOLARSHIP_MONTH = 609584;
   const ALO_SCHOLARSHIP_MONTH = 731501;
   const SAFE_MARGIN = 2;
@@ -47,8 +47,36 @@
       .gp-shell { display: grid; gap: 16px; }
       .gp-filter-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
         gap: 12px;
+      }
+      .gp-locked-field {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--field, rgba(255,255,255,0.55));
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      [data-theme="dark"] .gp-locked-field {
+        background: rgba(255,255,255,0.05);
+      }
+      .gp-auto-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.14);
+        color: #1d4ed8;
+      }
+      [data-theme="dark"] .gp-auto-badge {
+        background: rgba(96, 165, 250, 0.18);
+        color: #93c5fd;
       }
       .gp-cutoff-strip {
         display: grid;
@@ -123,6 +151,20 @@
         border-color: rgba(16, 185, 129, 0.50);
         background: rgba(16, 185, 129, 0.09);
       }
+      .gp-estimate-banner {
+        margin: 0;
+        padding: 10px 13px;
+        border-radius: 11px;
+        font-size: 13px;
+        line-height: 1.45;
+        background: rgba(37, 99, 235, 0.08);
+        border: 1px solid rgba(37, 99, 235, 0.25);
+        color: var(--ink);
+      }
+      [data-theme="dark"] .gp-estimate-banner {
+        background: rgba(96, 165, 250, 0.10);
+        border-color: rgba(96, 165, 250, 0.28);
+      }
       .gp-soft-warn {
         margin: 10px 0 0;
         padding: 9px 12px;
@@ -147,6 +189,7 @@
   function readState(items) {
     const first = items[0];
     const fallback = {
+      course: first ? first.course : 2,
       faculty: first ? first.faculty : 'Asosiy',
       code: first ? first.code : '60410100',
       lang: first ? first.lang : "O'zbekcha",
@@ -156,7 +199,7 @@
       subjects: DEFAULT_SUBJECTS.map(s => ({ ...s, id: makeId() }))
     };
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tsue-grant-prognoz-v1');
       if (!raw) return fallback;
       const p = JSON.parse(raw);
       if (!p || typeof p !== 'object') return fallback;
@@ -169,6 +212,7 @@
           }))
         : fallback.subjects;
       return {
+        course: Number.isFinite(Number(p.course)) ? Number(p.course) : fallback.course,
         faculty: typeof p.faculty === 'string' ? p.faculty : fallback.faculty,
         code: typeof p.code === 'string' ? p.code : fallback.code,
         lang: typeof p.lang === 'string' ? p.lang : fallback.lang,
@@ -219,7 +263,7 @@
     const totalGrantScore = gpaGrantScore + socialScore;
     const annualCredits = clamp(state.annualCredits, 12, 120);
     const remainingCredits = Math.max(0, annualCredits - totalCredits);
-    const contractFee = state.contractOverride !== null
+    const contractFee = (state.contractOverride !== null && state.contractOverride > 0)
       ? state.contractOverride
       : (entry?.contractFee || 12600000);
     const creditPrice = annualCredits > 0 ? contractFee / annualCredits : 0;
@@ -230,7 +274,7 @@
 
     let zone = 'contract';
     let zoneLabel = 'Kontrakt zonasi';
-    let zoneSub = 'Hozirgi sur’atda grant chegarasidan pastda';
+    let zoneSub = 'Hozirgi taxminiy sur’atda grant chegarasidan pastda';
 
     if (g100 !== null && totalGrantScore >= g100) {
       if (totalGrantScore >= g100 + SAFE_MARGIN) {
@@ -258,7 +302,6 @@
       zoneSub = `100% grantgacha ${(g100 - totalGrantScore).toFixed(2)} ball yetmayapti`;
     }
 
-    // Financial value in UZS
     const monthlyStip = gpa >= 4.75 ? ALO_SCHOLARSHIP_MONTH : BASE_SCHOLARSHIP_MONTH;
     const yearlyStip = monthlyStip * 12;
     let savingsMoney = 0;
@@ -272,7 +315,6 @@
       savingsSub = `Yillik kontraktning 50% qismi tejaladi`;
     }
 
-    // Reverse guidance & ROI advice
     const advices = [];
 
     if (g100 !== null && g100 > 80) {
@@ -307,7 +349,7 @@
         } else {
           advices.push({
             type: 'warn',
-            text: `${label} uchun joriy kiritilgan fanlar hisobiga qolgan ${formatCredits(remainingCredits)} kreditdan ham 5.0 GPA yetarli bo‘lmaydi — ijtimoiy faollikni oshirish yoki past baholi fanlarni ko‘tarish zarur.`
+            text: `${label} uchun hozirgi fanlar hisobiga qolgan ${formatCredits(remainingCredits)} kreditdan ham 5.0 GPA yetarli bo‘lmaydi — ijtimoiy faollikni oshirish yoki past baholi fanlarni ko‘tarish zarur.`
           });
         }
       } else {
@@ -325,7 +367,6 @@
       neededGpaText(g100, '100% grant');
     }
 
-    // ROI advice on entered subjects
     const improvable = evaluated
       .filter(s => s.credits > 0 && s.grade < 5)
       .sort((a, b) => (b.credits * (5 - b.grade)) - (a.credits * (5 - a.grade)));
@@ -337,7 +378,7 @@
       const title = top.name.trim() || 'Tanlangan fan';
       advices.push({
         type: 'info',
-        text: `Eng katta ta’sir (ROI): «${title}» (${formatCredits(top.credits)} kredit, hozirgi baho ${top.grade}) fanini 5 ga ko‘tarsangiz, joriy grant balingiz darhol +${gainGrant.toFixed(2)} ballga oshadi.`
+        text: `Eng katta ta’sir (ROI): «${title}» (${formatCredits(top.credits)} kredit, hozirgi baho ${top.grade}) fanini 5 ga ko‘tarsangiz, taxminiy grant balingiz darhol +${gainGrant.toFixed(2)} ballga oshadi.`
       });
     }
 
@@ -351,7 +392,7 @@
     if (advices.length === 0 && g100 !== null && totalGrantScore >= g100) {
       advices.push({
         type: 'good',
-        text: `Ajoyib natija! Hozirgi sur’atingizda 100% grant zonasidasiz. Qolgan fanlarda ham barqaror 4–5 baho va ijtimoiy faollikni saqlab qolish kifoya.`
+        text: `Ajoyib natija! Hozirgi taxminiy sur’atingizda 100% grant zonasidasiz. Qolgan fanlarda ham barqaror 4–5 baho va ijtimoiy faollikni saqlab qolish kifoya.`
       });
     }
 
@@ -385,7 +426,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       dataset = await res.json();
     } catch {
-      root.innerHTML = `<div class="bento-card"><p>2-kurs grant chegaralari bazasini yuklab bo‘lmadi (<code>grant-2-kurs.json</code>).</p></div>`;
+      root.innerHTML = `<div class="bento-card"><p>Grant chegaralari bazasini yuklab bo‘lmadi (<code>grant-bazasi.json</code>).</p></div>`;
       return;
     }
 
@@ -399,23 +440,23 @@
 
     root.innerHTML = `
       <div class="gp-shell">
-        <p class="meta gpa-intro">2-kurs yo‘nalishingizni tanlang, kamida 3–4 ta fan balingiz va ijtimoiy faolligingizni kiriting — tizim o‘tgan yilgi 100% va 50% grant chegaralari asosida real imkoniyatingizni hisoblab beradi.</p>
+        <p class="meta gpa-intro">Avval kurs va yo‘nalishingizni tanlang, so‘ng bir nechta fan balingiz orqali <strong>taxminiy GPA</strong> ni prognoz qiling — tizim o‘tgan yilgi 100% va 50% grant chegaralari bilan solishtirib beradi.</p>
 
         <div class="gpa-summary-grid" aria-live="polite">
           <article class="bento-card gpa-summary-card gp-zone-card" data-gp-zone-card>
-            <span class="gpa-card-label">Grant holati</span>
+            <span class="gpa-card-label">Grant prognozi</span>
             <strong class="gpa-card-value" data-gp="zoneLabel">—</strong>
             <span class="gpa-card-sub" data-gp="zoneSub">—</span>
           </article>
           <article class="bento-card gpa-summary-card">
-            <span class="gpa-card-label">Jami grant bali</span>
+            <span class="gpa-card-label">Taxminiy grant bali</span>
             <strong class="gpa-card-value" data-gp="totalScore">0.00 / 100</strong>
-            <span class="gpa-card-sub" data-gp="scoreBreak">GPA: 0.00 + Ijtimoiy: 0</span>
+            <span class="gpa-card-sub" data-gp="scoreBreak">GPA ulushi: 0.00 + Ijtimoiy: 0</span>
           </article>
           <article class="bento-card gpa-summary-card">
-            <span class="gpa-card-label">Taxminiy GPA</span>
+            <span class="gpa-card-label">Taxminiy GPA (dastlabki)</span>
             <strong class="gpa-card-value" data-gp="gpa">0.00 / 5.00</strong>
-            <span class="gpa-card-sub" data-gp="creditsSub">0 / 60 kredit kiritildi</span>
+            <span class="gpa-card-sub" data-gp="creditsSub">0 / 60 kredit · yakuniy emas</span>
           </article>
           <article class="bento-card gpa-summary-card">
             <span class="gpa-card-label">Yillik moliyaviy foyda</span>
@@ -426,18 +467,21 @@
 
         <section class="bento-card gpa-control-card">
           <div class="gpa-card-head">
-            <h3>1. Yo‘nalish va ta’lim tilini tanlang</h3>
-            <span class="gpa-effective-pill">2-kurs (2026/2027 bazasi)</span>
+            <h3>1. Kurs, yo‘nalish va ta’lim tilini tanlang</h3>
+            <span class="gpa-effective-pill" data-gp-course-pill>2-kurs · Kunduzgi</span>
           </div>
           <div class="gp-filter-grid">
             <label class="gpa-field">
-              <span>Fakultet</span>
-              <select data-gp-faculty></select>
+              <span>Kursni tanlang</span>
+              <select data-gp-course></select>
             </label>
-            <label class="gpa-field">
-              <span>Yo‘nalish qidirish (nomi yoki shifr)</span>
-              <input type="text" placeholder="Masalan: Iqtisodiyot, 60410100" data-gp-search>
-            </label>
+            <div class="gpa-field">
+              <span>Ta’lim shakli</span>
+              <div class="gp-locked-field">
+                <span>Kunduzgi</span>
+                <span class="gp-auto-badge">Avtomatik</span>
+              </div>
+            </div>
             <label class="gpa-field">
               <span>Ta’lim yo‘nalishi</span>
               <select data-gp-program></select>
@@ -454,7 +498,7 @@
         <div class="gpa-controls-grid">
           <section class="bento-card gpa-control-card">
             <div class="gpa-card-head">
-              <h3>2. Ijtimoiy faollik va me’yor</h3>
+              <h3>2. Ijtimoiy faollik va yillik me’yor</h3>
               <span class="gpa-effective-pill" data-gp-social-pill>14 / 20 ball</span>
             </div>
             <label class="gpa-field">
@@ -485,7 +529,7 @@
         <section class="bento-card gpa-subjects-card">
           <div class="gpa-subjects-top">
             <div>
-              <h3>3. Fanlar va baholaringiz (kamida 3–4 ta fan)</h3>
+              <h3>3. Dastlabki GPA ni taxmin qilish (kamida 3–4 ta fan)</h3>
               <p class="meta">Fan nomini yozish ixtiyoriy. Kredit va 0–100 balingizni kiriting (90+ → 5, 71–89 → 4, 60–70 → 3, &lt;60 → 2).</p>
             </div>
             <div class="gpa-subjects-tools">
@@ -493,6 +537,7 @@
               <button type="button" class="action secondary" data-gp-reset>Namuna fanlar</button>
             </div>
           </div>
+          <p class="gp-estimate-banner" data-gp-estimate-banner>Bu yakuniy GPA emas — hozir kiritilgan fanlar asosida yillik <strong>taxminiy GPA</strong> prognoz qilinmoqda. Yil oxirida barcha (~12 ta) fanlar yakunlangach yakuniy GPA aniqlanadi.</p>
           <p class="gp-soft-warn" data-gp-min-warn hidden>Aniqroq prognoz uchun kamida 3–4 ta fanning kredit va balini kiriting (bir yilda o‘rtacha ~12 ta fan o‘tiladi).</p>
           <div class="gpa-subject-list" data-gp-subjects></div>
         </section>
@@ -509,8 +554,8 @@
       creditsSub: root.querySelector('[data-gp="creditsSub"]'),
       savings: root.querySelector('[data-gp="savings"]'),
       savingsSub: root.querySelector('[data-gp="savingsSub"]'),
-      faculty: root.querySelector('[data-gp-faculty]'),
-      search: root.querySelector('[data-gp-search]'),
+      coursePill: root.querySelector('[data-gp-course-pill]'),
+      course: root.querySelector('[data-gp-course]'),
       program: root.querySelector('[data-gp-program]'),
       lang: root.querySelector('[data-gp-lang]'),
       cutoffs: root.querySelector('[data-gp-cutoffs]'),
@@ -522,60 +567,89 @@
       advices: root.querySelector('[data-gp-advices]'),
       addBtn: root.querySelector('[data-gp-add]'),
       resetBtn: root.querySelector('[data-gp-reset]'),
+      estimateBanner: root.querySelector('[data-gp-estimate-banner]'),
       minWarn: root.querySelector('[data-gp-min-warn]'),
       subjects: root.querySelector('[data-gp-subjects]')
     };
 
-    function getFaculties() {
-      return [...new Set(items.map(i => i.faculty))];
+    function getCourses() {
+      return [...new Set(items.map(i => i.course))].sort((a, b) => a - b);
     }
 
-    function getPrograms(faculty, searchText) {
-      const q = (searchText || '').trim().toLowerCase();
+    function makeProgramKey(faculty, code) {
+      return `${faculty}::${code}`;
+    }
+
+    function parseProgramKey(key) {
+      const idx = String(key || '').indexOf('::');
+      if (idx === -1) return { faculty: 'Asosiy', code: String(key || '') };
+      return { faculty: key.slice(0, idx), code: key.slice(idx + 2) };
+    }
+
+    function getPrograms(course) {
+      const courseItems = items.filter(i => i.course === course);
+      const codeFaculties = new Map();
+      for (const item of courseItems) {
+        if (!codeFaculties.has(item.code)) codeFaculties.set(item.code, new Set());
+        codeFaculties.get(item.code).add(item.faculty || 'Asosiy');
+      }
       const map = new Map();
-      for (const item of items) {
-        if (item.faculty !== faculty) continue;
-        if (q && !item.name.toLowerCase().includes(q) && !item.code.toLowerCase().includes(q)) continue;
-        if (!map.has(item.code)) map.set(item.code, item);
+      for (const item of courseItems) {
+        const hasDuplicate = (codeFaculties.get(item.code)?.size || 0) > 1;
+        const facLabel = hasDuplicate && item.faculty && item.faculty !== 'Asosiy' ? ` (${item.faculty})` : '';
+        const key = makeProgramKey(item.faculty || 'Asosiy', item.code);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            faculty: item.faculty || 'Asosiy',
+            code: item.code,
+            label: `${item.code} — ${item.name}${facLabel}`
+          });
+        }
       }
       return [...map.values()];
     }
 
-    function getLangs(faculty, code) {
-      return items.filter(i => i.faculty === faculty && i.code === code).map(i => i.lang);
+    function getLangs(course, faculty, code) {
+      return items.filter(i => i.course === course && i.faculty === faculty && i.code === code).map(i => i.lang);
     }
 
     function getActiveEntry() {
-      return items.find(i => i.faculty === state.faculty && i.code === state.code && i.lang === state.lang)
-        || items.find(i => i.faculty === state.faculty && i.code === state.code)
-        || items.find(i => i.faculty === state.faculty)
+      return items.find(i => i.course === state.course && i.faculty === state.faculty && i.code === state.code && i.lang === state.lang)
+        || items.find(i => i.course === state.course && i.faculty === state.faculty && i.code === state.code)
+        || items.find(i => i.course === state.course && i.code === state.code)
+        || items.find(i => i.course === state.course)
         || items[0];
     }
 
     function populateSelectors() {
-      const faculties = getFaculties();
-      if (!faculties.includes(state.faculty)) state.faculty = faculties[0];
-      els.faculty.replaceChildren(...faculties.map(f => {
+      const courses = getCourses();
+      if (!courses.includes(state.course)) state.course = courses[0];
+      els.course.replaceChildren(...courses.map(c => {
         const opt = document.createElement('option');
-        opt.value = f;
-        opt.textContent = f;
+        opt.value = String(c);
+        opt.textContent = `${c}-kurs`;
         return opt;
       }));
-      els.faculty.value = state.faculty;
+      els.course.value = String(state.course);
+      els.coursePill.textContent = `${state.course}-kurs · Kunduzgi (2026/2027 bazasi)`;
 
-      const progs = getPrograms(state.faculty, els.search.value);
-      if (progs.length && !progs.some(p => p.code === state.code)) {
+      const progs = getPrograms(state.course);
+      let currentKey = makeProgramKey(state.faculty || 'Asosiy', state.code);
+      if (progs.length && !progs.some(p => p.key === currentKey)) {
+        state.faculty = progs[0].faculty;
         state.code = progs[0].code;
+        currentKey = progs[0].key;
       }
       els.program.replaceChildren(...progs.map(p => {
         const opt = document.createElement('option');
-        opt.value = p.code;
-        opt.textContent = `${p.code} — ${p.name}`;
+        opt.value = p.key;
+        opt.textContent = p.label;
         return opt;
       }));
-      if (progs.length) els.program.value = state.code;
+      if (progs.length) els.program.value = currentKey;
 
-      const langs = getLangs(state.faculty, state.code);
+      const langs = getLangs(state.course, state.faculty, state.code);
       if (langs.length && !langs.includes(state.lang)) {
         state.lang = langs[0];
       }
@@ -595,7 +669,7 @@
       const box100 = document.createElement('div');
       box100.className = 'gp-cutoff-box';
       box100.innerHTML = `
-        <div class="gp-cutoff-title"><span>100% Grant (To‘liq)</span><span class="gp-quota-pill">${g100.quota} ta kvota</span></div>
+        <div class="gp-cutoff-title"><span>100% Grant (${entry.course}-kurs)</span><span class="gp-quota-pill">${g100.quota} ta kvota</span></div>
         <strong class="gp-cutoff-score">${g100.minBall !== null ? g100.minBall + ' ball' : '—'}</strong>
         <span class="gp-cutoff-meta">Oxirgi o‘tgan: O‘zlashtirish ${g100.ozlash ?? '—'} + Ijtimoiy ${g100.ijtimoiy ?? '—'}</span>
       `;
@@ -604,13 +678,13 @@
       box50.className = 'gp-cutoff-box';
       if (g50.quota > 0 && g50.minBall !== null) {
         box50.innerHTML = `
-          <div class="gp-cutoff-title"><span>50% Grant (To‘liq bo‘lmagan)</span><span class="gp-quota-pill">${g50.quota} ta kvota</span></div>
+          <div class="gp-cutoff-title"><span>50% Grant (${entry.course}-kurs)</span><span class="gp-quota-pill">${g50.quota} ta kvota</span></div>
           <strong class="gp-cutoff-score">${g50.minBall} ball</strong>
           <span class="gp-cutoff-meta">Oxirgi o‘tgan: O‘zlashtirish ${g50.ozlash ?? '—'} + Ijtimoiy ${g50.ijtimoiy ?? '—'}</span>
         `;
       } else {
         box50.innerHTML = `
-          <div class="gp-cutoff-title"><span>50% Grant (To‘liq bo‘lmagan)</span><span class="gp-quota-pill">0 ta kvota</span></div>
+          <div class="gp-cutoff-title"><span>50% Grant (${entry.course}-kurs)</span><span class="gp-quota-pill">0 ta kvota</span></div>
           <strong class="gp-cutoff-score">Ajratilmagan</strong>
           <span class="gp-cutoff-meta">O‘tgan yili bu oqimda 50% grant ro‘yxati bo‘lmagan</span>
         `;
@@ -715,15 +789,20 @@
       els.zoneLabel.textContent = res.zoneLabel;
       els.zoneSub.textContent = res.zoneSub;
       els.totalScore.textContent = `${res.totalGrantScore.toFixed(2)} / 100`;
-      els.scoreBreak.textContent = `GPA: ${res.gpaGrantScore.toFixed(2)} + Ijtimoiy: ${res.socialScore}`;
+      els.scoreBreak.textContent = `GPA ulushi: ${res.gpaGrantScore.toFixed(2)} + Ijtimoiy: ${res.socialScore}`;
       els.gpa.textContent = `${res.gpa.toFixed(2)} / 5.00`;
-      els.creditsSub.textContent = `${formatCredits(res.totalCredits)} / ${formatCredits(state.annualCredits)} kredit kiritildi`;
+      els.creditsSub.textContent = res.remainingCredits > 0
+        ? `${formatCredits(res.totalCredits)} / ${formatCredits(state.annualCredits)} kredit · taxminiy (yakuniy emas)`
+        : `${formatCredits(res.totalCredits)} / ${formatCredits(state.annualCredits)} kredit kiritildi`;
       els.savings.textContent = formatMoney(res.savingsMoney);
       els.savingsSub.textContent = res.savingsSub;
 
       els.socialPill.textContent = `${res.socialScore} / 20 ball`;
       els.contract.value = String(res.contractFee);
       els.minWarn.hidden = res.subjectCount >= 3;
+      els.estimateBanner.innerHTML = res.remainingCredits > 0
+        ? `Bu yakuniy GPA emas — hozir <strong>${res.subjectCount} ta fan (${formatCredits(res.totalCredits)} / ${formatCredits(state.annualCredits)} kredit)</strong> asosida <strong>taxminiy GPA</strong> prognoz qilinmoqda. Qolgan ${formatCredits(res.remainingCredits)} kreditlik fanlar bahosiga qarab natija o‘zgaradi.`
+        : `Siz yillik ${formatCredits(state.annualCredits)} kreditni to‘liq kiritdingiz — natija yakuniy yillik GPA ga yaqinlashdi.`;
 
       els.advices.replaceChildren(...res.advices.map(a => {
         const div = document.createElement('div');
@@ -744,21 +823,17 @@
       }
     }
 
-    // Event wiring
-    els.faculty.addEventListener('change', () => {
-      state.faculty = els.faculty.value;
+    els.course.addEventListener('change', () => {
+      state.course = Number(els.course.value) || 2;
       state.contractOverride = null;
       populateSelectors();
       saveState(state);
       updateOutputs();
     });
-    els.search.addEventListener('input', () => {
-      populateSelectors();
-      saveState(state);
-      updateOutputs();
-    });
     els.program.addEventListener('change', () => {
-      state.code = els.program.value;
+      const parsed = parseProgramKey(els.program.value);
+      state.faculty = parsed.faculty;
+      state.code = parsed.code;
       state.contractOverride = null;
       populateSelectors();
       saveState(state);
@@ -793,7 +868,7 @@
     });
     els.contract.addEventListener('input', () => {
       const raw = els.contract.value.trim();
-      state.contractOverride = raw === '' ? 0 : Math.max(0, Math.round(Number(raw) || 0));
+      state.contractOverride = (raw === '' || Number(raw) <= 0) ? null : Math.round(Number(raw));
       saveState(state);
       updateOutputs();
     });
