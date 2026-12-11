@@ -165,19 +165,6 @@
       yandex: 'Открыть в Яндекс.Картах',
       gmaps: 'Открыть в Google Maps'
     },
-    kaa: {
-      campus: 'Tiykarǵı kampus · Islom Karimov kóshesi, 49',
-      moreCampuses: 'Qalǵan kampuslar keyingi basqıshta qosıladı',
-      searchPh: 'Imarat, fakultet yamasa jataqxana izlew (mısalı: Turizm, 4-korpus, Kitapxana)',
-      cats: { all: 'Bárshe (9)', oquv: 'Oqıw imaratları (6)', kutubxona: 'Kitapxana (1)', yotoqxona: 'Jataqxanalar (2)' },
-      legOquv: 'Oqıw imaratları (1, 2, 3, 4, 5, 7)',
-      legLib: 'Kitapxana',
-      legDorm: 'Jataqxanalar (2, 7)',
-      addr: 'Mánzil:',
-      metro: 'Metro:',
-      yandex: 'Yandex Maps’ta ashıw',
-      gmaps: 'Google Maps’ta ashıw'
-    },
     en: {
       campus: 'Main Campus · 49 Islom Karimov St.',
       moreCampuses: 'Other campuses will be added in the next phase',
