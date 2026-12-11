@@ -26,6 +26,7 @@
   ];
 
   const SECONDARY_ITEMS = [
+    { id: 'shaxsiy-kabinet', label: 'Shaxsiy kabinet', hash: '#shaxsiy-kabinet', badge: 'Tez orada' },
     { id: 'fanlar-va-kreditlar', label: 'Fanlar va kreditlar bazasi', hash: '#fanlar-va-kreditlar', badge: 'Tez orada' },
     { id: 'dars-jadvali', label: 'Dars jadvali', hash: '#dars-jadvali', badge: 'Tez orada' },
     { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada' }
@@ -40,6 +41,7 @@
     'kalkulyator': 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20 M6 15h4',
     'gpa-retake': 'M4 19h16 M4 15l4-4 4 3 6-7 M16 7h2v2',
     'grant-prognozi': 'M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z',
+    'shaxsiy-kabinet': 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
     'stipendiya-taqqoslash': 'M12 3v18 M17 7.5a3.5 3.5 0 0 0-3.5-2.5h-3a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6h-3.5A3.5 3.5 0 0 1 6.5 14',
     'super-kontrakt': 'M4 3h11l4 4v6 M4 3v18h8 M15 3v5h5 M14 17h8 M18 13v8',
     'narxlar-jadvali': 'M3 5h18v14H3z M3 10h18 M9 10v9 M15 10v9',
