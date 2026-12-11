@@ -1,0 +1,1351 @@
+{
+  "academicYear": "2026/2027",
+  "courses": [
+    2,
+    3
+  ],
+  "studyForm": "Kunduzgi",
+  "formula": "GPA * 16 (max 80) + Ijtimoiy faollik (max 20) = 100",
+  "items": [
+    {
+      "code": "60410100",
+      "name": "Iqtisodiyot",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 94.2,
+        "ozlash": 80,
+        "ijtimoiy": 14.2,
+        "quota": 22
+      },
+      "grant50": {
+        "minBall": 88.82,
+        "ozlash": 74.72,
+        "ijtimoiy": 14.1,
+        "quota": 42
+      }
+    },
+    {
+      "code": "60410100",
+      "name": "Iqtisodiyot",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 92.4,
+        "ozlash": 80,
+        "ijtimoiy": 12.4,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": 86,
+        "ozlash": 80,
+        "ijtimoiy": 6,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 93.4,
+        "ozlash": 80,
+        "ijtimoiy": 13.4,
+        "quota": 11
+      },
+      "grant50": {
+        "minBall": 88.12,
+        "ozlash": 74.72,
+        "ijtimoiy": 13.4,
+        "quota": 22
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 99.8,
+        "ozlash": 80,
+        "ijtimoiy": 19.8,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60410300",
+      "name": "Soliqlar va soliqqa tortish",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 93.28,
+        "ozlash": 76.32,
+        "ijtimoiy": 16.96,
+        "quota": 4
+      },
+      "grant50": {
+        "minBall": 88.68,
+        "ozlash": 76.32,
+        "ijtimoiy": 12.36,
+        "quota": 8
+      }
+    },
+    {
+      "code": "60410300",
+      "name": "Soliqlar va soliqqa tortish",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 87.66,
+        "ozlash": 73.12,
+        "ijtimoiy": 14.54,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60410400",
+      "name": "Logistika",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 82.06,
+        "ozlash": 71.2,
+        "ijtimoiy": 10.86,
+        "quota": 26
+      },
+      "grant50": {
+        "minBall": 65.4,
+        "ozlash": 60.8,
+        "ijtimoiy": 4.6,
+        "quota": 50
+      }
+    },
+    {
+      "code": "60410500",
+      "name": "Moliya va moliyaviy texnologiyalar",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 91.42,
+        "ozlash": 78.88,
+        "ijtimoiy": 12.54,
+        "quota": 11
+      },
+      "grant50": {
+        "minBall": 88.12,
+        "ozlash": 74.72,
+        "ijtimoiy": 13.4,
+        "quota": 20
+      }
+    },
+    {
+      "code": "60410500",
+      "name": "Moliya va moliyaviy texnologiyalar",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 90.6,
+        "ozlash": 80,
+        "ijtimoiy": 10.6,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 90.32,
+        "ozlash": 78.88,
+        "ijtimoiy": 11.44,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60410600",
+      "name": "Bank ishi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 91.12,
+        "ozlash": 74.72,
+        "ijtimoiy": 16.4,
+        "quota": 11
+      },
+      "grant50": {
+        "minBall": 86.14,
+        "ozlash": 73.6,
+        "ijtimoiy": 12.54,
+        "quota": 22
+      }
+    },
+    {
+      "code": "60410600",
+      "name": "Bank ishi",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 98.6,
+        "ozlash": 80,
+        "ijtimoiy": 18.6,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": 97.22,
+        "ozlash": 78.88,
+        "ijtimoiy": 18.34,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60410700",
+      "name": "Statistika",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 91.36,
+        "ozlash": 73.92,
+        "ijtimoiy": 17.44,
+        "quota": 10
+      },
+      "grant50": {
+        "minBall": 80.36,
+        "ozlash": 69.76,
+        "ijtimoiy": 10.6,
+        "quota": 20
+      }
+    },
+    {
+      "code": "60410800",
+      "name": "Menejment",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 91.64,
+        "ozlash": 73.6,
+        "ijtimoiy": 18.04,
+        "quota": 18
+      },
+      "grant50": {
+        "minBall": 79.58,
+        "ozlash": 71.52,
+        "ijtimoiy": 8.06,
+        "quota": 34
+      }
+    },
+    {
+      "code": "60410800",
+      "name": "Menejment",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 87.58,
+        "ozlash": 76.32,
+        "ijtimoiy": 11.26,
+        "quota": 5
+      },
+      "grant50": {
+        "minBall": 76.14,
+        "ozlash": 66.88,
+        "ijtimoiy": 9.26,
+        "quota": 8
+      }
+    },
+    {
+      "code": "60410900",
+      "name": "Biznesni boshqarish",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 89.34,
+        "ozlash": 77.28,
+        "ijtimoiy": 12.06,
+        "quota": 9
+      },
+      "grant50": {
+        "minBall": 80.08,
+        "ozlash": 74.88,
+        "ijtimoiy": 5.2,
+        "quota": 18
+      }
+    },
+    {
+      "code": "60410900",
+      "name": "Biznesni boshqarish",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 88.82,
+        "ozlash": 74.08,
+        "ijtimoiy": 14.74,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60411000",
+      "name": "Inson resurslarini boshqarish",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 91.88,
+        "ozlash": 74.88,
+        "ijtimoiy": 17,
+        "quota": 5
+      },
+      "grant50": {
+        "minBall": 84.64,
+        "ozlash": 73.6,
+        "ijtimoiy": 11.04,
+        "quota": 10
+      }
+    },
+    {
+      "code": "60411100",
+      "name": "Jahon iqtisodiyoti va xalqaro iqtisodiy munosabatlar",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 13500000,
+      "grant100": {
+        "minBall": 93.04,
+        "ozlash": 77.28,
+        "ijtimoiy": 15.76,
+        "quota": 23
+      },
+      "grant50": {
+        "minBall": 85.2,
+        "ozlash": 75.2,
+        "ijtimoiy": 10,
+        "quota": 44
+      }
+    },
+    {
+      "code": "60411100",
+      "name": "Jahon iqtisodiyoti va xalqaro iqtisodiy munosabatlar",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 13500000,
+      "grant100": {
+        "minBall": 94.06,
+        "ozlash": 77.92,
+        "ijtimoiy": 16.14,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": 92.5,
+        "ozlash": 80,
+        "ijtimoiy": 12.5,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60411200",
+      "name": "Marketing",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 88.52,
+        "ozlash": 74.72,
+        "ijtimoiy": 13.8,
+        "quota": 14
+      },
+      "grant50": {
+        "minBall": 80.74,
+        "ozlash": 68.8,
+        "ijtimoiy": 11.94,
+        "quota": 26
+      }
+    },
+    {
+      "code": "60411200",
+      "name": "Marketing",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 89.94,
+        "ozlash": 77.28,
+        "ijtimoiy": 12.66,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 86.28,
+        "ozlash": 74.88,
+        "ijtimoiy": 11.4,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60411300",
+      "name": "Savdo ishi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 88.72,
+        "ozlash": 75.52,
+        "ijtimoiy": 13.2,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 86.22,
+        "ozlash": 69.92,
+        "ijtimoiy": 16.3,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 73.66,
+        "ozlash": 63.52,
+        "ijtimoiy": 10.14,
+        "quota": 32
+      },
+      "grant50": {
+        "minBall": 61.8,
+        "ozlash": 56,
+        "ijtimoiy": 5.8,
+        "quota": 33
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 89.82,
+        "ozlash": 78.88,
+        "ijtimoiy": 10.94,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60610200",
+      "name": "Axborot xavfsizligi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 83.26,
+        "ozlash": 67.2,
+        "ijtimoiy": 16.06,
+        "quota": 24
+      },
+      "grant50": {
+        "minBall": 67.54,
+        "ozlash": 58.08,
+        "ijtimoiy": 9.46,
+        "quota": 46
+      }
+    },
+    {
+      "code": "60610200",
+      "name": "Axborot xavfsizligi",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 73.96,
+        "ozlash": 63.52,
+        "ijtimoiy": 10.44,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 72.18,
+        "ozlash": 61.28,
+        "ijtimoiy": 10.9,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60610500",
+      "name": "Sun'iy intellekt",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 77.9,
+        "ozlash": 65.6,
+        "ijtimoiy": 12.3,
+        "quota": 14
+      },
+      "grant50": {
+        "minBall": 59.6,
+        "ozlash": 56,
+        "ijtimoiy": 3.6,
+        "quota": 26
+      }
+    },
+    {
+      "code": "60610500",
+      "name": "Sun'iy intellekt",
+      "lang": "Ruscha (PDFda o'zbekcha yozilgan)",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 81.66,
+        "ozlash": 72,
+        "ijtimoiy": 9.66,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 75.18,
+        "ozlash": 66.72,
+        "ijtimoiy": 8.46,
+        "quota": 2
+      }
+    },
+    {
+      "code": "61010100",
+      "name": "Turizm va mehmondo'stlik",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 86.88,
+        "ozlash": 70.88,
+        "ijtimoiy": 16,
+        "quota": 48
+      },
+      "grant50": {
+        "minBall": 70.08,
+        "ozlash": 70.08,
+        "ijtimoiy": 0,
+        "quota": 94
+      }
+    },
+    {
+      "code": "61010100",
+      "name": "Turizm va mehmondo'stlik",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 89.42,
+        "ozlash": 78.88,
+        "ijtimoiy": 10.54,
+        "quota": 3
+      },
+      "grant50": {
+        "minBall": 84.14,
+        "ozlash": 77.28,
+        "ijtimoiy": 6.86,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60410100",
+      "name": "Iqtisodiyot",
+      "lang": "O'zbekcha",
+      "faculty": "To'rtko'l fakulteti",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 87.06,
+        "ozlash": 73.12,
+        "ijtimoiy": 13.94,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "O'zbekcha",
+      "faculty": "To'rtko'l fakulteti",
+      "course": 2,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 81.68,
+        "ozlash": 70.88,
+        "ijtimoiy": 10.8,
+        "quota": 3
+      },
+      "grant50": {
+        "minBall": 76.66,
+        "ozlash": 67.2,
+        "ijtimoiy": 9.46,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "O'zbekcha",
+      "faculty": "To'rtko'l fakulteti",
+      "course": 2,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 85.84,
+        "ozlash": 72.48,
+        "ijtimoiy": 13.36,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 69.18,
+        "ozlash": 61.92,
+        "ijtimoiy": 7.26,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60410100",
+      "name": "Iqtisodiyot",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 92.86,
+        "ozlash": 76,
+        "ijtimoiy": 16.86,
+        "quota": 15
+      },
+      "grant50": {
+        "minBall": 84.48,
+        "ozlash": 75.68,
+        "ijtimoiy": 8.8,
+        "quota": 30
+      }
+    },
+    {
+      "code": "60410100",
+      "name": "Iqtisodiyot",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 90.14,
+        "ozlash": 77.28,
+        "ijtimoiy": 12.86,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 87.78,
+        "ozlash": 77.12,
+        "ijtimoiy": 10.66,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 96.06,
+        "ozlash": 78.72,
+        "ijtimoiy": 17.34,
+        "quota": 16
+      },
+      "grant50": {
+        "minBall": 89.46,
+        "ozlash": 78.72,
+        "ijtimoiy": 10.74,
+        "quota": 30
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 89,
+        "ozlash": 80,
+        "ijtimoiy": 9,
+        "quota": 3
+      },
+      "grant50": {
+        "minBall": 80.54,
+        "ozlash": 71.68,
+        "ijtimoiy": 8.86,
+        "quota": 6
+      }
+    },
+    {
+      "code": "60410300",
+      "name": "Soliqlar va soliqqa tortish",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 94.46,
+        "ozlash": 78.72,
+        "ijtimoiy": 15.74,
+        "quota": 7
+      },
+      "grant50": {
+        "minBall": 89.86,
+        "ozlash": 76,
+        "ijtimoiy": 13.86,
+        "quota": 12
+      }
+    },
+    {
+      "code": "60410300",
+      "name": "Soliqlar va soliqqa tortish",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 97.86,
+        "ozlash": 78.72,
+        "ijtimoiy": 19.14,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": 87.62,
+        "ozlash": 73.28,
+        "ijtimoiy": 14.34,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60410500",
+      "name": "Moliya va moliyaviy texnologiyalar",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 94,
+        "ozlash": 80,
+        "ijtimoiy": 14,
+        "quota": 16
+      },
+      "grant50": {
+        "minBall": 88.16,
+        "ozlash": 78.72,
+        "ijtimoiy": 9.44,
+        "quota": 30
+      }
+    },
+    {
+      "code": "60410500",
+      "name": "Moliya va moliyaviy texnologiyalar",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 93.46,
+        "ozlash": 78.72,
+        "ijtimoiy": 14.74,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 89.64,
+        "ozlash": 77.28,
+        "ijtimoiy": 12.36,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60410600",
+      "name": "Bank ishi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 93.06,
+        "ozlash": 78.72,
+        "ijtimoiy": 14.34,
+        "quota": 9
+      },
+      "grant50": {
+        "minBall": 88.12,
+        "ozlash": 74.72,
+        "ijtimoiy": 13.4,
+        "quota": 16
+      }
+    },
+    {
+      "code": "60410700",
+      "name": "Statistika",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 87.3,
+        "ozlash": 70.4,
+        "ijtimoiy": 16.9,
+        "quota": 12
+      },
+      "grant50": {
+        "minBall": 73.98,
+        "ozlash": 65.28,
+        "ijtimoiy": 8.7,
+        "quota": 22
+      }
+    },
+    {
+      "code": "60410800",
+      "name": "Menejment",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 88.88,
+        "ozlash": 76.32,
+        "ijtimoiy": 12.56,
+        "quota": 13
+      },
+      "grant50": {
+        "minBall": 81.64,
+        "ozlash": 68,
+        "ijtimoiy": 13.64,
+        "quota": 26
+      }
+    },
+    {
+      "code": "60410900",
+      "name": "Biznesni boshqarish",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 93.4,
+        "ozlash": 80,
+        "ijtimoiy": 13.4,
+        "quota": 7
+      },
+      "grant50": {
+        "minBall": 85.42,
+        "ozlash": 74.72,
+        "ijtimoiy": 10.7,
+        "quota": 14
+      }
+    },
+    {
+      "code": "60410900",
+      "name": "Biznesni boshqarish",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 99.2,
+        "ozlash": 80,
+        "ijtimoiy": 19.2,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60411000",
+      "name": "Inson resurslarini boshqarish",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 84.2,
+        "ozlash": 74.4,
+        "ijtimoiy": 9.8,
+        "quota": 7
+      },
+      "grant50": {
+        "minBall": 74.96,
+        "ozlash": 66.4,
+        "ijtimoiy": 8.56,
+        "quota": 14
+      }
+    },
+    {
+      "code": "60411100",
+      "name": "Jahon iqtisodiyoti va xalqaro iqtisodiy munosabatlar",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 13500000,
+      "grant100": {
+        "minBall": 93.56,
+        "ozlash": 78.72,
+        "ijtimoiy": 14.84,
+        "quota": 13
+      },
+      "grant50": {
+        "minBall": 87.64,
+        "ozlash": 77.28,
+        "ijtimoiy": 10.36,
+        "quota": 26
+      }
+    },
+    {
+      "code": "60411100",
+      "name": "Jahon iqtisodiyoti va xalqaro iqtisodiy munosabatlar",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 13500000,
+      "grant100": {
+        "minBall": 95.16,
+        "ozlash": 78.72,
+        "ijtimoiy": 16.44,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60411200",
+      "name": "Marketing",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 89.96,
+        "ozlash": 78.72,
+        "ijtimoiy": 11.24,
+        "quota": 11
+      },
+      "grant50": {
+        "minBall": 80,
+        "ozlash": 70.4,
+        "ijtimoiy": 9.6,
+        "quota": 22
+      }
+    },
+    {
+      "code": "60411200",
+      "name": "Marketing",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 88.26,
+        "ozlash": 72,
+        "ijtimoiy": 16.26,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60411300",
+      "name": "Savdo ishi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 94.26,
+        "ozlash": 76,
+        "ijtimoiy": 18.26,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 87.06,
+        "ozlash": 76,
+        "ijtimoiy": 11.06,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 79.6,
+        "ozlash": 70.4,
+        "ijtimoiy": 9.2,
+        "quota": 30
+      },
+      "grant50": {
+        "minBall": 62.4,
+        "ozlash": 62.4,
+        "ijtimoiy": 0,
+        "quota": 58
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 83.1,
+        "ozlash": 75.2,
+        "ijtimoiy": 7.9,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 63.26,
+        "ozlash": 57.6,
+        "ijtimoiy": 5.66,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60610200",
+      "name": "Axborot xavfsizligi",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 85.1,
+        "ozlash": 70.4,
+        "ijtimoiy": 14.7,
+        "quota": 15
+      },
+      "grant50": {
+        "minBall": 56,
+        "ozlash": 56,
+        "ijtimoiy": 0,
+        "quota": 23
+      }
+    },
+    {
+      "code": "60610500",
+      "name": "Sun'iy intellekt",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 73.2,
+        "ozlash": 65.6,
+        "ijtimoiy": 7.6,
+        "quota": 13
+      },
+      "grant50": {
+        "minBall": 60.8,
+        "ozlash": 56,
+        "ijtimoiy": 4.8,
+        "quota": 12
+      }
+    },
+    {
+      "code": "60610500",
+      "name": "Sun'iy intellekt",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 83.84,
+        "ozlash": 73.6,
+        "ijtimoiy": 10.24,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 72.56,
+        "ozlash": 67.2,
+        "ijtimoiy": 5.36,
+        "quota": 2
+      }
+    },
+    {
+      "code": "61010100",
+      "name": "Turizm va mehmondo'stlik",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 86.46,
+        "ozlash": 72,
+        "ijtimoiy": 14.46,
+        "quota": 46
+      },
+      "grant50": {
+        "minBall": 57.6,
+        "ozlash": 57.6,
+        "ijtimoiy": 0,
+        "quota": 91
+      }
+    },
+    {
+      "code": "61010100",
+      "name": "Turizm va mehmondo'stlik",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 86.14,
+        "ozlash": 78.4,
+        "ijtimoiy": 7.74,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": 73.6,
+        "ozlash": 73.6,
+        "ijtimoiy": 0,
+        "quota": 2
+      }
+    },
+    {
+      "code": "61010400",
+      "name": "Logistika",
+      "lang": "O'zbekcha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 86.22,
+        "ozlash": 73.28,
+        "ijtimoiy": 12.94,
+        "quota": 12
+      },
+      "grant50": {
+        "minBall": 61.28,
+        "ozlash": 61.28,
+        "ijtimoiy": 0,
+        "quota": 19
+      }
+    },
+    {
+      "code": "61010400",
+      "name": "Logistika",
+      "lang": "Ruscha",
+      "faculty": "Asosiy",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 81.54,
+        "ozlash": 71.68,
+        "ijtimoiy": 9.86,
+        "quota": 2
+      },
+      "grant50": {
+        "minBall": 80.26,
+        "ozlash": 73.12,
+        "ijtimoiy": 7.14,
+        "quota": 1
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "O'zbekcha",
+      "faculty": "To'rtko'l fakulteti",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 94.4,
+        "ozlash": 80,
+        "ijtimoiy": 14.4,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "O'zbekcha",
+      "faculty": "To'rtko'l fakulteti",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 90.64,
+        "ozlash": 78.4,
+        "ijtimoiy": 12.24,
+        "quota": 3
+      },
+      "grant50": {
+        "minBall": 79.9,
+        "ozlash": 70.4,
+        "ijtimoiy": 9.5,
+        "quota": 4
+      }
+    },
+    {
+      "code": "60410100",
+      "name": "Iqtisodiyot",
+      "lang": "O'zbekcha",
+      "faculty": "Andijon fakulteti",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 93.66,
+        "ozlash": 78.72,
+        "ijtimoiy": 14.94,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60410200",
+      "name": "Buxgalteriya hisobi",
+      "lang": "O'zbekcha",
+      "faculty": "Andijon fakulteti",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 95,
+        "ozlash": 80,
+        "ijtimoiy": 15,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": 91.44,
+        "ozlash": 77.28,
+        "ijtimoiy": 14.16,
+        "quota": 2
+      }
+    },
+    {
+      "code": "60410600",
+      "name": "Bank ishi",
+      "lang": "O'zbekcha",
+      "faculty": "Andijon fakulteti",
+      "course": 3,
+      "contractFee": 12600000,
+      "grant100": {
+        "minBall": 94.04,
+        "ozlash": 77.28,
+        "ijtimoiy": 16.76,
+        "quota": 1
+      },
+      "grant50": {
+        "minBall": null,
+        "ozlash": null,
+        "ijtimoiy": null,
+        "quota": 0
+      }
+    },
+    {
+      "code": "60610100",
+      "name": "Axborot tizimlari va texnologiyalari",
+      "lang": "O'zbekcha",
+      "faculty": "Andijon fakulteti",
+      "course": 3,
+      "contractFee": 9780000,
+      "grant100": {
+        "minBall": 87.9,
+        "ozlash": 75.2,
+        "ijtimoiy": 12.7,
+        "quota": 3
+      },
+      "grant50": {
+        "minBall": 73.14,
+        "ozlash": 64,
+        "ijtimoiy": 9.14,
+        "quota": 6
+      }
+    }
+  ]
+}
