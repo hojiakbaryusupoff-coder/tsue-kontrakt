@@ -12,6 +12,7 @@
     { id: 'kredit-modul', label: 'Kredit-modul', mobileLabel: 'Kredit-modul', mobileBar: true, hash: '#kredit-modul-asosiy', tabs: [
       { hash: '#kredit-modul-asosiy', label: 'Kredit-modul' },
       { hash: '#gpa-retake', label: 'GPA va Retake' },
+      { hash: '#grant-prognozi', label: 'Grant prognozi' },
       { hash: '#kredit-modul', label: 'Retake tezkor hisobi' }
     ] },
     { id: 'stipendiya-taqqoslash', label: 'Stipendiya taqqoslash', mobileLabel: 'Stipendiya', mobileBar: true, hash: '#stipendiya-taqqoslash' },
