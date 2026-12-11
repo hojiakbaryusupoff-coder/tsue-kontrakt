@@ -130,6 +130,48 @@
     }
   ];
 
+
+  const BLD_I18N = {
+    ru: {
+      b1: { code: '1-корпус', title: '1-й учебный корпус (Главный)', sub: 'Факультет бизнес-управления, Ректорат и главный вход', metro: '~3 мин пешком от м. Узбекистан', addr: 'ул. Ислама Каримова, 49' },
+      lib: { code: 'Библиотека', title: 'Информационно-ресурсный центр', sub: 'Читальные залы, электронная библиотека и книжный фонд', metro: '~3 мин пешком от м. Узбекистан', addr: 'Правое крыло 1-корпуса' },
+      b2: { code: '2-корпус', title: '2-й учебный корпус', sub: 'Приёмная комиссия ТГЭУ и учебные аудитории', metro: '~5 мин пешком от м. Узбекистан', addr: 'Главный кампус, корпус 2' },
+      b3: { code: '3-корпус', title: '3-й учебный корпус', sub: 'Центр переподготовки и повышения квалификации при ТГЭУ', metro: '~6 мин пешком от м. Узбекистан', addr: 'Главный кампус, корпус 3' },
+      b4: { code: '4-корпус', title: '4-й учебный корпус', sub: 'Факультет цифровой экономики и корпоративного управления', metro: '~6 мин пешком от м. Узбекистан', addr: 'Главный кампус, корпус 4' },
+      b5: { code: '5-корпус', title: '5-й учебный корпус', sub: 'Учебный корпус рядом со спортивной площадкой', metro: '~6 мин пешком от м. Узбекистан', addr: 'Главный кампус, корпус 5' },
+      b7: { code: '7-корпус', title: '7-й учебный корпус (49к7)', sub: 'Факультет туризма и учебные аудитории', metro: '~5 мин пешком от м. Узбекистан', addr: 'Главный кампус, 49к7' },
+      d7: { code: 'Общежитие 7', title: 'Студенческое общежитие №7 (49/1)', sub: 'Общежитие для студентов (дом 49/1)', metro: '~5 мин пешком от м. Узбекистан', addr: 'ул. Ислама Каримова, 49/1' },
+      d2: { code: 'Общежитие 2', title: 'Студенческое общежитие №2 (49)', sub: 'Общежитие для студентов (со стороны Humo Arena)', metro: '~6 мин пешком от м. Узбекистан', addr: 'ул. Ислама Каримова, 49' }
+    },
+    en: {
+      b1: { code: 'Bldg 1', title: 'Academic Building 1 (Main)', sub: 'Faculty of Business Management, Rectorate & Main Entrance', metro: '~3 min walk from Uzbekistan metro', addr: '49 Islom Karimov St.' },
+      lib: { code: 'Library', title: 'Information Resource Center (Library)', sub: 'Reading halls, digital library & book collection', metro: '~3 min walk from Uzbekistan metro', addr: 'Building 1, right wing' },
+      b2: { code: 'Bldg 2', title: 'Academic Building 2', sub: 'TSUE Admissions Committee & lecture halls', metro: '~5 min walk from Uzbekistan metro', addr: 'Main Campus, Building 2' },
+      b3: { code: 'Bldg 3', title: 'Academic Building 3', sub: 'Center for Retraining & Advanced Training under TSUE', metro: '~6 min walk from Uzbekistan metro', addr: 'Main Campus, Building 3' },
+      b4: { code: 'Bldg 4', title: 'Academic Building 4', sub: 'Faculty of Digital Economy & Corporate Governance', metro: '~6 min walk from Uzbekistan metro', addr: 'Main Campus, Building 4' },
+      b5: { code: 'Bldg 5', title: 'Academic Building 5', sub: 'Academic building next to the sports field', metro: '~6 min walk from Uzbekistan metro', addr: 'Main Campus, Building 5' },
+      b7: { code: 'Bldg 7', title: 'Academic Building 7 (49k7)', sub: 'Faculty of Tourism & lecture halls', metro: '~5 min walk from Uzbekistan metro', addr: 'Main Campus, 49k7' },
+      d7: { code: 'Dorm 7', title: 'Student Dormitory #7 (49/1)', sub: 'Student residence hall (49/1)', metro: '~5 min walk from Uzbekistan metro', addr: '49/1 Islom Karimov St.' },
+      d2: { code: 'Dorm 2', title: 'Student Dormitory #2 (49)', sub: 'Student residence hall (near Humo Arena)', metro: '~6 min walk from Uzbekistan metro', addr: '49 Islom Karimov St.' }
+    },
+    kaa: {
+      b1: { code: '1-korpus', title: '1-oqıw imaratı (Tiykarǵı)', sub: 'Biznes basqarıw fakulteti, Rektorat hám tiykarǵı kiriw', metro: 'Ózbekstan metrosınan ~3 min piyada', addr: 'Islom Karimov kóshesi, 49' },
+      lib: { code: 'Kitapxana', title: 'Málimleme-resurs orayı (Kitapxana)', sub: 'Oqıw zalları, elektron kitapxana hám ádebiyatlar fondı', metro: 'Ózbekstan metrosınan ~3 min piyada', addr: '1-korpus oń qanatı' },
+      b2: { code: '2-korpus', title: '2-oqıw imaratı', sub: 'TMIU Qabıllaw komissiyası hám auditoriyalar', metro: 'Ózbekstan metrosınan ~5 min piyada', addr: 'Tiykarǵı kampus, 2-imarat' },
+      b3: { code: '3-korpus', title: '3-oqıw imaratı', sub: 'Pedagog kadrlardı qayta tayarlaw hám qánigeligin arttırıw orayı', metro: 'Ózbekstan metrosınan ~6 min piyada', addr: 'Tiykarǵı kampus, 3-imarat' },
+      b4: { code: '4-korpus', title: '4-oqıw imaratı', sub: 'Sanlı ekonomika fakulteti hám Korporativ basqarıw', metro: 'Ózbekstan metrosınan ~6 min piyada', addr: 'Tiykarǵı kampus, 4-imarat' },
+      b5: { code: '5-korpus', title: '5-oqıw imaratı', sub: 'Sport maydanshası qasındaǵı oqıw korpusı', metro: 'Ózbekstan metrosınan ~6 min piyada', addr: 'Tiykarǵı kampus, 5-imarat' },
+      b7: { code: '7-korpus', title: '7-oqıw imaratı (49k7)', sub: 'Turizm fakulteti hám auditoriyalar', metro: 'Ózbekstan metrosınan ~5 min piyada', addr: 'Tiykarǵı kampus, 49k7' },
+      d7: { code: '7-jataqxana', title: '7-sanlı studentler jataqxanası (49/1)', sub: 'Studentler turaq jayı (49/1-úy)', metro: 'Ózbekstan metrosınan ~5 min piyada', addr: 'Islom Karimov kóshesi, 49/1' },
+      d2: { code: '2-jataqxana', title: '2-sanlı studentler jataqxanası (49)', sub: 'Studentler turaq jayı (Humo Arena tárepi)', metro: 'Ózbekstan metrosınan ~6 min piyada', addr: 'Islom Karimov kóshesi, 49' }
+    }
+  };
+  function bLoc(b) {
+    const lang = document.documentElement.lang || 'uz';
+    const ov = BLD_I18N[lang]?.[b.id];
+    return ov ? { ...b, code: ov.code, title: ov.title, sub: ov.sub, metro: ov.metro, address: ov.addr } : b;
+  }
+
   const CATEGORIES = [
     { id: 'all', label: 'Barchasi (9)' },
     { id: 'oquv', label: 'O‘quv binolari (6)' },
@@ -164,6 +206,19 @@
       metro: 'Метро:',
       yandex: 'Открыть в Яндекс.Картах',
       gmaps: 'Открыть в Google Maps'
+    },
+    kaa: {
+      campus: 'Tiykarǵı kampus · Islom Karimov kóshesi, 49',
+      moreCampuses: 'Qalǵan kampuslar keyingi basqıshta qosıladı',
+      searchPh: 'Imarat, fakultet yamasa jataqxana izlew (mısalı: Turizm, 4-korpus, Kitapxana)',
+      cats: { all: 'Bárshe (9)', oquv: 'Oqıw imaratları (6)', kutubxona: 'Kitapxana (1)', yotoqxona: 'Jataqxanalar (2)' },
+      legOquv: 'Oqıw imaratları (1, 2, 3, 4, 5, 7)',
+      legLib: 'Kitapxana',
+      legDorm: 'Jataqxanalar (2, 7)',
+      addr: 'Mánzil:',
+      metro: 'Metro:',
+      yandex: 'Yandex Maps’ta ashıw',
+      gmaps: 'Google Maps’ta ashıw'
     },
     en: {
       campus: 'Main Campus · 49 Islom Karimov St.',
@@ -394,9 +449,10 @@
       return catOk && qOk;
     });
     const visibleIds = new Set(filtered.map(b => b.id));
-    const active = BUILDINGS.find(b => b.id === selectedId) || filtered[0] || BUILDINGS[0];
+    const active = bLoc(BUILDINGS.find(b => b.id === selectedId) || filtered[0] || BUILDINGS[0]);
 
-    const buildingsSvg = BUILDINGS.map(b => {
+    const buildingsSvg = BUILDINGS.map(rawB => {
+      const b = bLoc(rawB);
       const isSel = b.id === active.id;
       const isDim = !visibleIds.has(b.id);
       const baseColor = catColor(b.category);
@@ -447,7 +503,7 @@
 
               <!-- Football / sports field near 5-korpus -->
               <rect x="135" y="422" width="155" height="62" rx="6" fill="${isDark ? '#14532D' : '#BBF7D0'}" stroke="${isDark ? '#22C55E' : '#4ADE80'}" stroke-width="1.5"/>
-              <text x="212" y="457" text-anchor="middle" fill="${isDark ? '#86EFAC' : '#166534'}" font-size="11" font-weight="700">Sport maydoni</text>
+              <text x="212" y="457" text-anchor="middle" fill="${isDark ? '#86EFAC' : '#166534'}" font-size="11" font-weight="700">${{uz:'Sport maydoni',ru:'Спортплощадка',en:'Sports field',kaa:'Sport maydanı'}[document.documentElement.lang||'uz']||'Sport maydoni'}</text>
 
               <!-- Internal campus walkways -->
               <path d="M 428,365 L 428,675 M 200,548 L 580,548 M 360,590 L 360,720 M 430,365 L 560,485"
@@ -455,9 +511,9 @@
 
               <!-- Neighboring buildings for orientation -->
               <rect x="242" y="215" width="95" height="92" rx="6" fill="${otherBld}"/>
-              <text x="290" y="265" text-anchor="middle" fill="${labelColor}" font-size="10.5" font-weight="600">Shahar hokimligi</text>
+              <text x="290" y="265" text-anchor="middle" fill="${labelColor}" font-size="10.5" font-weight="600">${{uz:'Shahar hokimligi',ru:'Хокимият города',en:'City Hall',kaa:'Qala hákimligi'}[document.documentElement.lang||'uz']||'Shahar hokimligi'}</text>
               <rect x="572" y="215" width="145" height="90" rx="6" fill="${otherBld}"/>
-              <text x="644" y="262" text-anchor="middle" fill="${labelColor}" font-size="10.5" font-weight="600">Davlat bojxona qo‘mitasi</text>
+              <text x="644" y="262" text-anchor="middle" fill="${labelColor}" font-size="10.5" font-weight="600">${{uz:'Davlat bojxona qo‘mitasi',ru:'Таможенный комитет',en:'Customs Committee',kaa:'Mámleketlik bajıxana komiteti'}[document.documentElement.lang||'uz']||'Davlat bojxona qo‘mitasi'}</text>
               <ellipse cx="835" cy="675" rx="95" ry="110" fill="${otherBld}" stroke="${isDark ? '#334155' : '#CBD5E1'}" stroke-width="2"/>
               <text x="835" y="678" text-anchor="middle" fill="${labelColor}" font-size="12" font-weight="700">Humo Arena</text>
 
@@ -472,7 +528,7 @@
               <!-- Metro Uzbekistan badge -->
               <circle cx="886" cy="112" r="15" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
               <text x="886" y="117" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">M</text>
-              <text x="840" y="142" text-anchor="middle" fill="${labelColor}" font-size="11" font-weight="700">O‘zbekiston bekati</text>
+              <text x="840" y="142" text-anchor="middle" fill="${labelColor}" font-size="11" font-weight="700">${{uz:'O‘zbekiston bekati',ru:'ст. Узбекистан',en:'Uzbekistan station',kaa:'Ózbekstan bándirgisi'}[document.documentElement.lang||'uz']||'O‘zbekiston bekati'}</text>
 
               <!-- Clickable TSUE buildings -->
               ${buildingsSvg}
@@ -504,7 +560,7 @@
             </div>
 
             <div class="km-list">
-              ${filtered.map(b => `
+              ${filtered.map(rawB => { const b = bLoc(rawB); return `
                 <button type="button" class="km-item-btn ${b.id === active.id ? 'active' : ''}" data-list-bld="${b.id}">
                   <span class="km-item-badge" style="background:${catColor(b.category)}">${esc(b.badge)}</span>
                   <span class="km-item-txt">
@@ -512,7 +568,7 @@
                     <small>${esc(b.sub)}</small>
                   </span>
                 </button>
-              `).join('')}
+              `; }).join('')}
             </div>
           </div>
         </div>

@@ -1154,9 +1154,80 @@
     };
   }
 
+
+  const GP_UI_I18N = {
+    ru: {
+      'Grant prognozi': 'Прогноз гранта',
+      'Taxminiy grant bali': 'Расчётный балл гранта',
+      'Taxminiy GPA': 'Расчётный GPA',
+      'Yillik iqtisodiy ta’sir': 'Годовой экономический эффект',
+      '1. Yo‘nalish va kirish ma’lumotlari': '1. Направление и исходные данные',
+      'Kursni tanlang': 'Выберите курс',
+      'Ta’lim shakli': 'Форма обучения',
+      'Ta’lim yo‘nalishi': 'Направление обучения',
+      'Ta’lim tili': 'Язык обучения',
+      '2. Fanlar, GPA va ijtimoiy faollik': '2. Предметы, GPA и соц. активность',
+      '+ Fan qo‘shish': '+ Добавить предмет',
+      'Namuna fanlarni tiklash': 'Сбросить примеры',
+      '3. Grant ehtimoli va moliyaviy ta’sir': '3. Вероятность гранта и финансовый эффект',
+      '11 ta rasmiy mezon bo‘yicha hisoblash (0–100 ball ÷ 5)': 'Расчёт по 11 официальным критериям (0–100 баллов ÷ 5)',
+      'Intizomiy jazo bor (−15 ball olib tashlanadi)': 'Есть дисциплинарное взыскание (−15 баллов)'
+    },
+    en: {
+      'Grant prognozi': 'Grant prognosis',
+      'Taxminiy grant bali': 'Estimated grant score',
+      'Taxminiy GPA': 'Estimated GPA',
+      'Yillik iqtisodiy ta’sir': 'Annual financial impact',
+      '1. Yo‘nalish va kirish ma’lumotlari': '1. Programme & inputs',
+      'Kursni tanlang': 'Select year',
+      'Ta’lim shakli': 'Study mode',
+      'Ta’lim yo‘nalishi': 'Study programme',
+      'Ta’lim tili': 'Language of instruction',
+      '2. Fanlar, GPA va ijtimoiy faollik': '2. Subjects, GPA & social activity',
+      '+ Fan qo‘shish': '+ Add subject',
+      'Namuna fanlarni tiklash': 'Reset sample subjects',
+      '3. Grant ehtimoli va moliyaviy ta’sir': '3. Grant probability & financial impact',
+      '11 ta rasmiy mezon bo‘yicha hisoblash (0–100 ball ÷ 5)': 'Calculate via 11 official criteria (0–100 pts ÷ 5)',
+      'Intizomiy jazo bor (−15 ball olib tashlanadi)': 'Disciplinary sanction (−15 points deducted)'
+    },
+    kaa: {
+      'Grant prognozi': 'Grant boljawı',
+      'Taxminiy grant bali': 'Shamalaw grant balı',
+      'Taxminiy GPA': 'Shamalaw GPA',
+      'Yillik iqtisodiy ta’sir': 'Jıllıq ekonomikalıq tásir',
+      '1. Yo‘nalish va kirish ma’lumotlari': '1. Baǵdar hám kiris maǵlıwmatları',
+      'Kursni tanlang': 'Kurstı tańlań',
+      'Ta’lim shakli': 'Oqıw túri',
+      'Ta’lim yo‘nalishi': 'Oqıw baǵdarı',
+      'Ta’lim tili': 'Oqıw tili',
+      '2. Fanlar, GPA va ijtimoiy faollik': '2. Pánler, GPA hám sociallıq belsendilik',
+      '+ Fan qo‘shish': '+ Pán qosıw',
+      'Namuna fanlarni tiklash': 'Úlgi pánlerdi tiklew',
+      '3. Grant ehtimoli va moliyaviy ta’sir': '3. Grant itimallıǵı hám finanslıq tásir',
+      '11 ta rasmiy mezon bo‘yicha hisoblash (0–100 ball ÷ 5)': '11 rásmiy mezon boyınsha esaplaw (0–100 ball ÷ 5)',
+      'Intizomiy jazo bor (−15 ball olib tashlanadi)': 'Tártip jazası bar (−15 ball alınıp taslanadı)'
+    }
+  };
+
+  function applyGrantUiLanguage(root) {
+    if (!root) return;
+    const lang = document.documentElement.lang || 'uz';
+    const dict = GP_UI_I18N[lang] || {};
+    root.querySelectorAll('.gpa-card-label, .gpa-section-head h3, .gp-field-label, label, button, summary strong, .gp-penalty-row span').forEach(el => {
+      if (el.children.length > 0 && !el.classList.contains('gp-penalty-row')) return;
+      if (!el.dataset.uzText) el.dataset.uzText = el.textContent.trim();
+      const orig = el.dataset.uzText;
+      if (lang === 'uz') {
+        if (orig) el.textContent = orig;
+      } else if (dict[orig]) {
+        el.textContent = dict[orig];
+      }
+    });
+  }
+
   function boot() {
     const root = document.getElementById('grantPrognozRoot');
-    if (root) initGrantPrognoz(root);
+    if (root) { initGrantPrognoz(root).then(() => applyGrantUiLanguage(root)); new MutationObserver(() => applyGrantUiLanguage(root)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); }
   }
 
   if (document.readyState === 'loading') {

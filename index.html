@@ -902,11 +902,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         <button type="button" data-lang-pill="uz" aria-pressed="true">O‘z</button>
         <button type="button" data-lang-pill="ru" aria-pressed="false">Ru</button>
         <button type="button" data-lang-pill="en" aria-pressed="false">En</button>
+        <button type="button" data-lang-pill="kaa" aria-pressed="false">Qq</button>
       </div>
       <select id="language" class="header-language-select" aria-label="Til / Язык / Language">
         <option value="uz">O‘z</option>
         <option value="ru">Ru</option>
         <option value="en">En</option>
+        <option value="kaa">Qq</option>
       </select>
       <button type="button" id="headerThemeBtn" class="header-icon-btn" aria-label="Qorong‘i rejim" title="Qorong‘i rejim">☾</button>
       <button type="button" id="faqOpenButton" class="faq-header-btn" aria-label="Yordam / FAQ" data-i18n-label="faqBtn" aria-haspopup="dialog" aria-expanded="false">
@@ -1008,6 +1010,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       <button type="button" data-lang-pill="uz" aria-pressed="true">O‘z</button>
       <button type="button" data-lang-pill="ru" aria-pressed="false">Ru</button>
       <button type="button" data-lang-pill="en" aria-pressed="false">En</button>
+        <button type="button" data-lang-pill="kaa" aria-pressed="false">Qq</button>
     </div>
   </div>
   <nav class="section-menu" aria-label="Sayt menyusi" data-section-menu></nav>
@@ -1192,7 +1195,7 @@ function trackProgramme(row) {
 }
 
 
-const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat(locale()).format(n)+(language==='uz'?' so‘m':' UZS');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const normalize=s=>s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').replace(/\s+/g,' ').trim();const perc=rateTable.installments.map(item=>item.percent);const dates=rateTable.installments.map(item=>item.due);let selected=-1;let commonIds=[];let groupKey="";function today(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let obj=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${obj.year}-${obj.month}-${obj.day}`};let asof=today();const datefmt=v=>v?v.split('-').reverse().join('.'):'Belgilanmagan';const majorByGroupPrefix = {
+const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat(locale()).format(n)+((language==='uz'||language==='kaa')?' so‘m':' UZS');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const normalize=s=>s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').replace(/\s+/g,' ').trim();const perc=rateTable.installments.map(item=>item.percent);const dates=rateTable.installments.map(item=>item.due);let selected=-1;let commonIds=[];let groupKey="";function today(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let obj=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${obj.year}-${obj.month}-${obj.day}`};let asof=today();const datefmt=v=>v?v.split('-').reverse().join('.'):'Belgilanmagan';const majorByGroupPrefix = {
   BIA: /^Bank ishi/,
   ILXKM: /^Investision loyihalarga xizmat/,
   MO: /^Menejment(?! \(turizm)/,
@@ -1970,18 +1973,18 @@ $('weatherLocation').addEventListener('click', () => {
   }, {enableHighAccuracy: false, timeout: 10000, maximumAge: 300000});
 });
 const messages = {
-  winterMode:['Qish rejimi','Зимний режим','Winter Mode'],
+  winterMode:['Qish rejimi','Зимний режим','Winter Mode','Qıs rejimi'],
   unofficial:['Norasmiy vosita','Неофициальный сервис','Unofficial tool'],
   weatherWidget:['O‘zbekiston vaqti va ob-havo','Время Узбекистана и погода','Uzbekistan time and weather'],
-  install:['Ilovani o‘rnatish','Установить','Install app'],
+  install:['Ilovani o‘rnatish','Установить','Install app','Qosımshanı ornatıw'],
   installHelp:['Brauzer menyusidan «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang.','В меню браузера выберите «Установить» или «На экран Домой».','In your browser menu, choose Install app or Add to Home Screen.'],
-  annualTotal:['Yillik jami','Всего за год','Annual total'],
+  annualTotal:['Yillik jami','Всего за год','Annual total','Jıllıq jámi'],
   paidInput:['Hozirgacha qancha to‘ladingiz?','Сколько вы уже заплатили?','How much have you paid so far?'],
   paidHelp:['Summani so‘mda kiriting yoki slayderni suring. Hisob shu oynada qoladi.','Введите сумму в сумах или передвиньте ползунок. Данные остаются в этом окне.','Enter the amount in UZS or move the slider. This stays in your tab.'],
-  paid:['To‘langan summa','Уже оплачено','Paid so far'],
-  annualBalance:['Yillik qoldiq','Остаток за год','Annual balance'],
+  paid:['To‘langan summa','Уже оплачено','Paid so far','Tólengen summa'],
+  annualBalance:['Yillik qoldiq','Остаток за год','Annual balance','Jıllıq qaldıq'],
   dueNow:['Hozirgacha yana to‘lash kerak','Осталось внести на сегодня','Still due as of today'],
-  paidProgress:['To‘lov holati','Ход оплаты','Payment progress'],
+  paidProgress:['To‘lov holati','Ход оплаты','Payment progress','Tólem jaǵdayı'],
   stage:['Bosqich summasi','Платёж за этап','Instalment amount'],
   remainingBy:['Shu sanagacha yana:','Осталось к дате:','Still due by date:'],
   milestone:['Bosqich','Этап','Milestone'],
@@ -1993,21 +1996,21 @@ const messages = {
   withoutStipend:['Stipendiyasiz','Без стипендии','Without stipend'],
   copyCalculation:['Hisobni nusxalash','Копировать расчёт','Copy calculation'],
   copiedCalculation:['Hisob nusxalandi.','Расчёт скопирован.','Calculation copied.'],
-  faqBtn:['Yordam / FAQ','Помощь / FAQ','Help / FAQ'],
-  title:['To‘lov-kontrakt kalkulyatori','Калькулятор оплаты контракта','Tuition contract calculator'],
-  university:['Toshkent davlat iqtisodiyot universiteti','Ташкентский государственный экономический университет','Tashkent State University of Economics'],
+  faqBtn:['Yordam / FAQ','Помощь / FAQ','Help / FAQ','Járdem / FAQ'],
+  title:['To‘lov-kontrakt kalkulyatori','Калькулятор оплаты контракта','Tuition contract calculator','Tólem-kontrakt kalkulyatorı'],
+  university:['Toshkent davlat iqtisodiyot universiteti','Ташкентский государственный экономический университет','Tashkent State University of Economics','Tashkent mámleketlik ekonomika universiteti'],
   subtitle:['Kontrakt to‘lovlari kalkulyatori','Калькулятор оплаты обучения','Tuition fee calculator'],
-  intro:['Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring. ','Выберите группу или программу, чтобы узнать годовую стоимость и график оплаты.','Choose a group or programme to see its annual fee and payment schedule.'],
+  intro:['Guruh yoki yo‘nalishni tanlang va yillik tarif hamda to‘lov jadvalini ko‘ring. ','Выберите группу или программу, чтобы узнать годовую стоимость и график оплаты.','Choose a group or programme to see its annual fee and payment schedule.','Topar yamasa baǵdardı tańlań hám jıllıq tarif penen tólem kestesin kóriń.'],
   updated:[`Tarif jadvali: ${datefmt(rateTable.publishedOn)} holatiga`,`Тарифы на ${datefmt(rateTable.publishedOn)}`,`Rates as of ${datefmt(rateTable.publishedOn)}`],
-  filters:['Guruh yoki yo‘nalish','Группа или программа','Group or programme'], detail:['Hisob-kitob xulosasi','Итог расчёта','Calculation summary'],
-  group:['Guruh kodi (ixtiyoriy)','Код группы (необязательно)','Group code (optional)'],
+  filters:['Guruh yoki yo‘nalish','Группа или программа','Group or programme','Topar yamasa baǵdar'], detail:['Hisob-kitob xulosasi','Итог расчёта','Calculation summary','Esap-kitap juwmaǵı'],
+  group:['Guruh kodi (ixtiyoriy)','Код группы (необязательно)','Group code (optional)','Topar kodı (ıqtıyarlı)'],
   groupHint:['Kodning bir qismini yozing va ro‘yxatdan tanlang.','Введите часть кода и выберите группу из списка.','Type part of the code and select a group.'],
-  search:['Yo‘nalish nomi yoki shifri','Название или код программы','Programme name or code'],
-  degree:['Ta’lim darajasi','Уровень обучения','Degree level'], course:['Kurs','Курс','Year'], form:['Ta’lim shakli','Форма обучения','Study mode'],
-  all:['Barchasi','Все','All'], reset:['Tozalash','Сбросить','Clear'], allMajors:['Barcha yo‘nalishlarni ko‘rish','Показать все программы','Show all programmes'],
+  search:['Yo‘nalish nomi yoki shifri','Название или код программы','Programme name or code','Baǵdar ataması yamasa shifri'],
+  degree:['Ta’lim darajasi','Уровень обучения','Degree level','Bilim dárejesi'], course:['Kurs','Курс','Year','Kurs'], form:['Ta’lim shakli','Форма обучения','Study mode','Oqıw túri'],
+  all:['Barchasi','Все','All','Bárshe'], reset:['Tozalash','Сбросить','Clear','Tazalaw'], allMajors:['Barcha yo‘nalishlarni ko‘rish','Показать все программы','Show all programmes','Bárshe baǵdarlardı kóriw'],
   view:['Hisob-kitob xulosasini ko‘rish','Посмотреть итог расчёта','View calculation summary'],
-  print:['PDF / Chop etish','PDF / Печать','PDF / Print'],
-  schedule:['Yillik to‘lov jadvali','Годовой график оплаты','Annual payment schedule'],
+  print:['PDF / Chop etish','PDF / Печать','PDF / Print','PDF / Basıp shıǵarıw'],
+  schedule:['Yillik to‘lov jadvali','Годовой график оплаты','Annual payment schedule','Jıllıq tólem kestesi'],
   scheduleSource:['Umumiy reja. Shartnomangizdagi muddat yoki uzaytirish ustuvor.','Общий график. Сроки и продления в вашем договоре имеют приоритет.','General schedule. Your contract deadlines and extensions take precedence.'],
   choose:['Guruh kodini yozing yoki quyidagi yo‘nalishlardan birini tanlang.','Введите код группы или выберите одну из программ.','Enter your group code or choose a programme below.'],
   chooseRate:['To‘lov jadvali uchun mos tarifni tanlang.','Выберите тариф, чтобы открыть график оплаты.','Choose a tariff to open its payment schedule.'],
@@ -2049,7 +2052,7 @@ const messages = {
   calendarNote:['Eslatma: muddatdan 3 kun oldin.','Напоминание за 3 дня до срока.','Reminder 3 days before each deadline.'],
   link:['Havolani nusxalash','Скопировать ссылку','Copy link'], copied:['Havola nusxalandi.','Ссылка скопирована.','Link copied.'],
   telegram:['Telegram’da ulashish','Поделиться в Telegram','Share on Telegram'],
-  report:['Adminga murojaat','Написать администратору','Contact admin'],
+  report:['Adminga murojaat','Написать администратору','Contact admin','Adminǵa múrájaat'],
   addCompare:['Solishtirishga qo‘shish','Добавить к сравнению','Add to comparison'], removeCompare:['Solishtirishdan olib tashlash','Убрать из сравнения','Remove from comparison'],
   compare:['Tariflarni solishtirish','Сравнение тарифов','Compare tariffs'],
   compareMore:['Solishtirish uchun yana bitta tarif qo‘shing.','Добавьте ещё один тариф для сравнения.','Add one more tariff to compare.'],
@@ -2061,7 +2064,7 @@ const messages = {
   discountSaving:['Tejaladi','Экономия','Savings'],
   discountEstimateNote:['Taxminiy hisob · imtiyoz shartnomada tasdiqlanishi kerak.','Предварительный расчёт · льгота подтверждается в договоре.','Estimate · the discount must be confirmed in the contract.'],
   discountNote:['Yillik bazaviy kontraktning 30% chegirmasi avval 4-to‘lovni qoplaydi. Ortgan qismi 3-to‘lovdan ayriladi. Kunduzgi bakalavriat bazaviy kontrakti uchun. Imtiyoz shartnoma rasmiylashtirilganda tasdiqlanadi; qo‘shma dasturlar va tabaqalashtirilgan kontraktlar bundan mustasno.','Скидка в размере 30% годовой базовой стоимости покрывает сначала четвёртый платёж, затем остаток уменьшает третий. Для базового договора очного бакалавриата. Право подтверждается при оформлении договора; совместные программы и дифференцированные контракты исключены.','The discount is 30% of annual base tuition. It covers the fourth installment first, then reduces the third. For base tuition in full-time bachelor’s programmes. Eligibility is confirmed when the contract is issued; joint programmes and differentiated contracts are excluded.'],
-  dark:['Qorong‘i rejim','Тёмная тема','Dark mode'], light:['Yorug‘ rejim','Светлая тема','Light mode'],
+  dark:['Qorong‘i rejim','Тёмная тема','Dark mode','Qarańǵı rejim'], light:['Yorug‘ rejim','Светлая тема','Light mode','Jaqtı rejim'],
   stepOne:['1. Tarifni tanlang','1. Выберите тариф','1. Choose a tariff'], stepDone:['1. Tarif tanlandi ✓','1. Тариф выбран ✓','1. Tariff selected ✓'],
   stepTwo:['2. To‘lov jadvali','2. График оплаты','2. Payment schedule'],
   footer:[`Manba: TDIU universitet kengashining ${datefmt(rateTable.publishedOn)} kungi tarif jadvali.`,`Источник: тарифы совета ТГЭУ от ${datefmt(rateTable.publishedOn)}.`,`Source: TSUE Council rate schedule, ${datefmt(rateTable.publishedOn)}.`],
@@ -2133,8 +2136,8 @@ const qualifiers = {
 };
 academicLabels["Sug'urta ishi"] = academicLabels['Sug‘urta ishi'];
 let language = 'uz';
-const locale = () => ({uz:'uz-UZ',ru:'ru-RU',en:'en-GB'})[language];
-const t = key => messages[key]?.[({uz:0,ru:1,en:2})[language]] || key;
+const locale = () => ({uz:'uz-UZ',ru:'ru-RU',en:'en-GB',kaa:'uz-UZ'})[language];
+const t = key => messages[key]?.[({uz:0,ru:1,en:2,kaa:3})[language]] || messages[key]?.[0] || key;
 function academic(value) {
   if (!value || language === 'uz') return value;
   const index = language === 'ru' ? 0 : 1;
@@ -2143,7 +2146,7 @@ function academic(value) {
   return parts && academicLabels[parts[1]]
     ? academicLabels[parts[1]][index]+' ('+(qualifiers[parts[2]]?.[index]||parts[2])+')' : value;
 }
-const yearLabel = year => language === 'uz' ? year+'-kurs' : language === 'ru' ? year+' курс' : 'Year '+year;
+const yearLabel = year => (language === 'uz' || language === 'kaa') ? year+'-kurs' : language === 'ru' ? year+' курс' : 'Year '+year;
 const rowMeta = row => [row.code, academic(row.degree), yearLabel(row.course), academic(row.form)].join(' · ');
 const compareIds = [];
 const storageKey = 'tsue-tariff-filters-'+rateTable.academicYear.split('/')[0];
@@ -2182,7 +2185,7 @@ function restoreSelection() {
     try { state=JSON.parse(readStorage(storageKey))||{}; } catch {}
   }
   restoring=true;
-  language=['uz','ru','en'].includes(state.til)?state.til:'uz';
+  language=['uz','ru','en','kaa'].includes(state.til)?state.til:'uz';
   updateLanguage();
   const code=normalizeGroupCode(state.guruh||'');
   const candidates=groupIndex.filter(entry=>entry.code===code);

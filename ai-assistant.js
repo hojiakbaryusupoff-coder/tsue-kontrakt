@@ -24,7 +24,7 @@
   function detectLang(rawMessage) {
     if (/[а-яё]/i.test(String(rawMessage || ''))) return 'ru';
     const docLang = (typeof document !== 'undefined' && document.documentElement?.lang) ? document.documentElement.lang : 'uz';
-    if (docLang === 'ru' || docLang === 'en') return docLang;
+    if (docLang === 'ru' || docLang === 'en' || docLang === 'kaa') return docLang;
     const norm = normalizeText(rawMessage);
     if (hasAny(norm, ['hello', 'thanks', 'thank you', 'scholarship', 'tuition', 'deadline', 'discount', 'campus', 'what can you do', 'who are you'])) return 'en';
     return 'uz';
@@ -74,6 +74,7 @@
     if (!norm) {
       if (lang === 'ru') return 'Задайте вопрос — помогу по контракту, прогнозу гранта, GPA/retake, стипендии, кампусу или приложению.';
       if (lang === 'en') return 'Ask me anything about TSUE tuition, grant prognosis, GPA/retake, scholarships, campus map, or the app.';
+      if (lang === 'kaa') return 'Sorawıńızdı jazıń — kontrakt, grant boljawı, GPA/retake, stipendiya, karta yamasa qosımsha boyınsha dárhal juwap beremen.';
       return 'Savolingizni yozing — kontrakt, grant prognozi, GPA/retake, stipendiya, xarita yoki ilova bo‘yicha darhol javob beraman.';
     }
 
@@ -178,12 +179,14 @@
     if (isThanks) {
       if (lang === 'ru') return 'Пожалуйста! Рад помочь. Если появятся вопросы по контракту, гранту или кампусу — обращайтесь.';
       if (lang === 'en') return "You're welcome! Let me know if you need help with tuition, grants, or the campus map.";
+      if (lang === 'kaa') return 'Arzımaydı, hár qashan járdem beriwge tayarman! Jáne sorawıńız bolsa, bemalol jazıń.';
       return 'Arzimaydi, doim yordam berishga tayyorman! Kontrakt, grant yoki o‘qish bo‘yicha yana savolingiz bo‘lsa, bemalol yozing.';
     }
 
     if (isBye) {
       if (lang === 'ru') return 'До встречи! Успехов в учёбе в ТГЭУ!';
       if (lang === 'en') return 'Goodbye! Best of luck with your studies at TSUE!';
+      if (lang === 'kaa') return 'Saw bolıń, oqıwlarıńızda hám grant tańlawlarında tabıslar tileymen!';
       return 'Xayr, o‘qishlaringizda va grant tanlovlarida omad tilayman!';
     }
 
@@ -191,6 +194,7 @@
       const sel = selectedSummary(ctx, lang);
       if (lang === 'ru') return `Здравствуйте! Я виртуальный ассистент **Student Accountant (ТГЭУ)**. Помогу рассчитать контракт и этапы оплаты, прогноз гранта (GPA + 11 критериев активности), retake, стипендии, налоговый вычет 12% и сориентироваться по кампусу.${sel}`;
       if (lang === 'en') return `Hello! I'm the **Student Accountant (TSUE)** assistant. I can help with tuition plans, payment deadlines, grant prognosis (GPA + 11 social criteria), retake costs, stipends, 12% tax refunds, and the campus map.${sel}`;
+      if (lang === 'kaa') return `Assalawma áleykum! Men **Student Accountant (TMIU)** virtual járdemshisimen. Kontrakt bahası, 4 basqıshlı tólem, Grant boljawı (GPA + 11 mezon), Retake, stipendiya, 12% salıq jeńilligi, Jeke kabinet hám Kampuslar kartası boyınsha járdem beremen.${sel}`;
       return `Assalomu alaykum! Men **Student Accountant (TDIU)** virtual yordamchisiman. Sizga kontrakt narxi, 4 bosqichli to‘lov, Grant prognozi (GPA + 11 mezon), Retake, stipendiya, 12% soliq qaytarimi, Shaxsiy kabinet va Kampuslar xaritasi bo‘yicha yordam beraman.${sel}`;
     }
 

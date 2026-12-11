@@ -193,7 +193,8 @@
     const translations = {
       uz: ['Adminga murojaat', 'Taklif yoki savolingiz bo‘lsa, bemalol yozing'],
       ru: ['Написать администратору', 'Если есть предложения или вопросы, смело пишите'],
-      en: ['Contact admin', 'Feel free to reach out with suggestions or questions']
+      en: ['Contact admin', 'Feel free to reach out with suggestions or questions'],
+      kaa: ['Adminǵa múrájaat', 'Usınıs yamasa sorawıńız bolsa, bemalol jazıń']
     };
     function syncLanguage() {
       const [heading, description] = translations[document.documentElement.lang] || translations.uz;
@@ -224,7 +225,8 @@
     const labels = {
       uz: 'Ilovani o‘rnatish',
       ru: 'Установить приложение',
-      en: 'Install app'
+      en: 'Install app',
+      kaa: 'Qosımshanı ornatıw'
     };
     function syncLang() {
       const text = labels[document.documentElement.lang] || labels.uz;
@@ -258,7 +260,8 @@
     const labels = {
       uz: 'Android (.apk) yuklab olish',
       ru: 'Скачать Android (.apk)',
-      en: 'Download Android (.apk)'
+      en: 'Download Android (.apk)',
+      kaa: 'Android (.apk) júklep alıw'
     };
     function syncLang() {
       const text = labels[document.documentElement.lang] || labels.uz;
@@ -966,6 +969,35 @@
   updateRoute();
 
   const NAV_LABELS_I18N = {
+    kaa: {
+      'kalkulyator': 'Tólem-kontrakt',
+      'grant-prognozi': 'Grant boljawı',
+      'kredit-modul': 'Kredit-modul',
+      'stipendiya-taqqoslash': 'Stipendiya',
+      'super-kontrakt': 'Super-kontrakt',
+      'narxlar-jadvali': 'Maǵlıwmatlar',
+      'shaxsiy-kabinet': 'Jeke kabinet',
+      'fanlar-va-kreditlar': 'Pánler hám kreditler',
+      'dars-jadvali': 'Sabaq kestesi',
+      'kampuslar-xaritasi': 'Kampuslar kartası',
+      '#kalkulyator': 'Tez esap',
+      '#bosqichma-bosqich': 'Basqıshpa-basqısh',
+      '#tolov-kuzatuvchisi': 'Tólem baqlawshısı',
+      '#kredit-modul-asosiy': 'Kredit-modul',
+      '#gpa-retake': 'GPA hám Retake',
+      '#kredit-modul': 'Retake esabı',
+      '#narxlar-jadvali': 'Baha kestesi',
+      '#soliq-imtiyozi': '12% salıq jeńilligi',
+      '#talim-krediti': 'Bilim krediti',
+      '#statistika': 'Statistika',
+      'Tez orada': 'Tez arada',
+      'Asosiy bo‘limlar': 'Tiykarǵı bólimler',
+      'Rejadagi bo‘limlar': 'Qosımsha bólimler',
+      'Ilovani o‘rnatish': 'Qosımshanı ornatıw',
+      'Android (.apk) yuklab olish': 'Android (.apk) júklep alıw',
+      'Adminga murojaat': 'Adminǵa múrájaat',
+      'Menyu': 'Menyu'
+    },
     ru: {
       'kalkulyator': 'Контракт',
       'grant-prognozi': 'Прогноз гранта',
@@ -1027,6 +1059,21 @@
   };
 
   const SECTION_TITLES_I18N = {
+    kaa: {
+      'section-gpa-retake': 'GPA hám Retake',
+      'section-grant-prognozi': 'Grant boljawı',
+      'section-stipendiya-taqqoslash': 'Stipendiya salıstırıw',
+      'section-shaxsiy-kabinet': 'Jeke kabinet',
+      'section-kampuslar-xaritasi': 'Kampuslar kartası',
+      'section-narxlar-jadvali': 'Kontrakt bahaları kestesi',
+      'section-kredit-modul-asosiy': 'Kredit-modul sisteması',
+      'section-kredit-modul': 'Retake tez esabı',
+      'section-tolov-kuzatuvchisi': 'Tólem baqlawshısı',
+      'section-talim-krediti': 'Bilim krediti',
+      'section-super-kontrakt': 'Super-kontrakt',
+      'section-soliq-imtiyozi': '12% salıq jeńilligi',
+      'section-statistika': 'Tarifler statistikası'
+    },
     ru: {
       'section-gpa-retake': 'GPA и Retake',
       'section-grant-prognozi': 'Прогноз гранта',
@@ -1084,6 +1131,21 @@
       if (h2) h2.textContent = text;
     }
 
+    const activeSec = document.body.dataset.section || 'kalkulyator';
+    const headerTitleEl = document.getElementById('headerPageTitle');
+    if (headerTitleEl) {
+      const routeItem = ALL_ITEMS.find(i => i.id === activeSec || (i.tabs || []).some(tb => tb.hash === '#' + activeSec));
+      if (routeItem) headerTitleEl.textContent = dict[routeItem.id] || routeItem.label;
+    }
+
+    document.querySelectorAll('.rail-section-title').forEach(el => {
+      if (el.classList.contains('rail-section-secondary')) {
+        el.textContent = dict['Rejadagi bo‘limlar'] || 'Rejadagi bo‘limlar';
+      } else {
+        el.textContent = dict['Asosiy bo‘limlar'] || 'Asosiy bo‘limlar';
+      }
+    });
+
     document.querySelectorAll('[data-nav-id]').forEach(el => {
       const id = el.getAttribute('data-nav-id');
       const item = ALL_ITEMS.find(i => i.id === id);
@@ -1100,6 +1162,7 @@
     const aiTitles = {
       uz: { title: 'AI Yordamchi', sub: 'TDIU virtual maslahatchi', ph: 'Savolingizni yozing...', clear: 'Tozalash', welcome: 'Assalomu alaykum! Men Student Accountant (TDIU) virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!' },
       ru: { title: 'AI Помощник', sub: 'Виртуальный консультант ТГЭУ', ph: 'Напишите ваш вопрос...', clear: 'Очистить', welcome: 'Здравствуйте! Я виртуальный помощник Student Accountant (ТГЭУ). Спросите о контракте, прогнозе гранта, GPA/retake, стипендии, налоге 12% или карте кампуса!' },
+      kaa: { title: 'AI Járdemshi', sub: 'TMIU virtual másláhátshi', ph: 'Sorawıńızdı jazıń...', clear: 'Tazalaw', welcome: 'Assalawma áleykum! Men Student Accountant (TMIU) virtual másláhátshisimen. Kontrakt, grant boljawı, GPA/retake, stipendiya yamasa kampus kartası boyınsha sorawıńızdı jazıń!' },
       en: { title: 'AI Assistant', sub: 'TSUE virtual advisor', ph: 'Ask your question...', clear: 'Clear', welcome: "Hello! I'm the Student Accountant (TSUE) virtual advisor. Ask me about tuition, grant prognosis, GPA/retake, stipends, 12% tax refund, or the campus map!" }
     }[lang] || {};
 
