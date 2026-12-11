@@ -418,7 +418,23 @@
     if (!root) return;
     injectStyles();
 
-    const user = window.TSUEAuth?.getUser?.() || null;
+    function resolveUserFallback() {
+      const u = window.TSUEAuth?.getUser?.();
+      if (u) return u;
+      const pill = document.getElementById('authUserPill');
+      if (pill && !pill.hidden) {
+        const name = document.getElementById('authDropdownName')?.textContent?.trim()
+          || document.getElementById('authPillName')?.textContent?.trim()
+          || 'Talaba';
+        const email = document.getElementById('authDropdownEmail')?.textContent?.trim() || '';
+        const avatarEl = document.getElementById('authPillAvatar');
+        const photoURL = (avatarEl && !avatarEl.hidden && avatarEl.getAttribute('src')) ? avatarEl.getAttribute('src') : '';
+        return { displayName: name, email, photoURL };
+      }
+      return null;
+    }
+
+    const user = resolveUserFallback();
 
     if (!user) {
       root.innerHTML = `
@@ -441,7 +457,11 @@
         </div>
       `;
       root.querySelector('#skSignInBtn')?.addEventListener('click', () => {
-        window.TSUEAuth?.signIn?.();
+        if (window.TSUEAuth?.signIn) {
+          window.TSUEAuth.signIn();
+        } else {
+          document.getElementById('authSignInBtn')?.click();
+        }
       });
       return;
     }
@@ -621,7 +641,11 @@
     `;
 
     root.querySelector('#skSignOutBtn')?.addEventListener('click', () => {
-      window.TSUEAuth?.signOut?.();
+      if (window.TSUEAuth?.signOut) {
+        window.TSUEAuth.signOut();
+      } else {
+        document.getElementById('authSignOutBtn')?.click();
+      }
     });
 
     root.querySelector('#skCopyReportBtn')?.addEventListener('click', async btnEv => {
@@ -690,9 +714,17 @@
     window.addEventListener(ev, () => renderCabinet());
   }
 
+  function watchAuthPill() {
+    const pill = document.getElementById('authUserPill');
+    if (!pill || typeof MutationObserver === 'undefined') return;
+    const obs = new MutationObserver(() => renderCabinet());
+    obs.observe(pill, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => renderCabinet());
+    document.addEventListener('DOMContentLoaded', () => { watchAuthPill(); renderCabinet(); });
   } else {
+    watchAuthPill();
     renderCabinet();
   }
 })();
