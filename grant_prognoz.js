@@ -263,7 +263,7 @@
     const totalGrantScore = gpaGrantScore + socialScore;
     const annualCredits = clamp(state.annualCredits, 12, 120);
     const remainingCredits = Math.max(0, annualCredits - totalCredits);
-    const contractFee = state.contractOverride !== null
+    const contractFee = (state.contractOverride !== null && state.contractOverride > 0)
       ? state.contractOverride
       : (entry?.contractFee || 12600000);
     const creditPrice = annualCredits > 0 ? contractFee / annualCredits : 0;
@@ -876,7 +876,7 @@
     });
     els.contract.addEventListener('input', () => {
       const raw = els.contract.value.trim();
-      state.contractOverride = raw === '' ? 0 : Math.max(0, Math.round(Number(raw) || 0));
+      state.contractOverride = (raw === '' || Number(raw) <= 0) ? null : Math.round(Number(raw));
       saveState(state);
       updateOutputs();
     });
