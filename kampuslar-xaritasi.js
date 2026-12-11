@@ -137,6 +137,63 @@
     { id: 'yotoqxona', label: 'Yotoqxonalar (2)' }
   ];
 
+
+  const KM_I18N = {
+    uz: {
+      campus: 'Asosiy kampus · Islom Karimov ko‘chasi, 49',
+      moreCampuses: 'Qolgan kampuslar keyingi bosqichda qo‘shiladi',
+      searchPh: 'Bino, fakultet yoki yotoqxona qidirish (masalan: Turizm, 4-korpus, Kutubxona)',
+      cats: { all: 'Barchasi (9)', oquv: 'O‘quv binolari (6)', kutubxona: 'Kutubxona (1)', yotoqxona: 'Yotoqxonalar (2)' },
+      legOquv: 'O‘quv binolari (1, 2, 3, 4, 5, 7)',
+      legLib: 'Kutubxona',
+      legDorm: 'Yotoqxonalar (2, 7)',
+      addr: 'Manzil:',
+      metro: 'Metro:',
+      yandex: 'Yandex Maps’da ochish',
+      gmaps: 'Google Maps’da ochish'
+    },
+    ru: {
+      campus: 'Главный кампус · ул. Ислама Каримова, 49',
+      moreCampuses: 'Остальные кампусы будут добавлены на следующем этапе',
+      searchPh: 'Поиск корпуса, факультета или общежития (напр.: Туризм, 4-корпус)',
+      cats: { all: 'Все (9)', oquv: 'Учебные корпуса (6)', kutubxona: 'Библиотека (1)', yotoqxona: 'Общежития (2)' },
+      legOquv: 'Учебные корпуса (1, 2, 3, 4, 5, 7)',
+      legLib: 'Библиотека',
+      legDorm: 'Общежития (2, 7)',
+      addr: 'Адрес:',
+      metro: 'Метро:',
+      yandex: 'Открыть в Яндекс.Картах',
+      gmaps: 'Открыть в Google Maps'
+    },
+    kaa: {
+      campus: 'Tiykarǵı kampus · Islom Karimov kóshesi, 49',
+      moreCampuses: 'Qalǵan kampuslar keyingi basqıshta qosıladı',
+      searchPh: 'Imarat, fakultet yamasa jataqxana izlew (mısalı: Turizm, 4-korpus, Kitapxana)',
+      cats: { all: 'Bárshe (9)', oquv: 'Oqıw imaratları (6)', kutubxona: 'Kitapxana (1)', yotoqxona: 'Jataqxanalar (2)' },
+      legOquv: 'Oqıw imaratları (1, 2, 3, 4, 5, 7)',
+      legLib: 'Kitapxana',
+      legDorm: 'Jataqxanalar (2, 7)',
+      addr: 'Mánzil:',
+      metro: 'Metro:',
+      yandex: 'Yandex Maps’ta ashıw',
+      gmaps: 'Google Maps’ta ashıw'
+    },
+    en: {
+      campus: 'Main Campus · 49 Islom Karimov St.',
+      moreCampuses: 'Other campuses will be added in the next phase',
+      searchPh: 'Search building, faculty, or dorm (e.g., Tourism, Building 4, Library)',
+      cats: { all: 'All (9)', oquv: 'Academic buildings (6)', kutubxona: 'Library (1)', yotoqxona: 'Dorms (2)' },
+      legOquv: 'Academic buildings (1, 2, 3, 4, 5, 7)',
+      legLib: 'Library',
+      legDorm: 'Dormitories (2, 7)',
+      addr: 'Address:',
+      metro: 'Metro:',
+      yandex: 'Open in Yandex Maps',
+      gmaps: 'Open in Google Maps'
+    }
+  };
+  const kmT = () => KM_I18N[document.documentElement.lang || 'uz'] || KM_I18N.uz;
+
   let selectedId = 'b1';
   let activeCategory = 'all';
   let searchQuery = '';
@@ -381,14 +438,14 @@
     root.innerHTML = `
       <div class="km-shell">
         <div class="km-top">
-          <span class="km-campus-pill">Asosiy kampus · Islom Karimov ko‘chasi, 49</span>
-          <span style="font-size:12.5px;color:var(--muted)">Qolgan kampuslar keyingi bosqichda qo‘shiladi</span>
+          <span class="km-campus-pill">${kmT().campus}</span>
+          <span style="font-size:12.5px;color:var(--muted)">${kmT().moreCampuses}</span>
         </div>
 
         <div class="km-controls">
-          <input class="km-search" id="kmSearchInput" type="search" value="${esc(searchQuery)}" placeholder="Bino, fakultet yoki yotoqxona qidirish (masalan: Turizm, 4-korpus, Kutubxona)">
+          <input class="km-search" id="kmSearchInput" type="search" value="${esc(searchQuery)}" placeholder="${kmT().searchPh}">
           <div class="km-tabs">
-            ${CATEGORIES.map(c => `<button type="button" class="km-tab ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">${esc(c.label)}</button>`).join('')}
+            ${CATEGORIES.map(c => `<button type="button" class="km-tab ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">${esc(kmT().cats[c.id] || c.label)}</button>`).join('')}
           </div>
         </div>
 
@@ -434,9 +491,9 @@
               ${buildingsSvg}
             </svg>
             <div class="km-legend">
-              <span><i class="km-dot" style="background:#1D4ED8"></i>O‘quv binolari (1, 2, 3, 4, 5, 7)</span>
-              <span><i class="km-dot" style="background:#D97706"></i>Kutubxona</span>
-              <span><i class="km-dot" style="background:#059669"></i>Yotoqxonalar (2, 7)</span>
+              <span><i class="km-dot" style="background:#1D4ED8"></i>${kmT().legOquv}</span>
+              <span><i class="km-dot" style="background:#D97706"></i>${kmT().legLib}</span>
+              <span><i class="km-dot" style="background:#059669"></i>${kmT().legDorm}</span>
             </div>
           </div>
 
@@ -450,12 +507,12 @@
               </div>
               <p>${esc(active.sub)}</p>
               <div class="km-meta">
-                <span><b>Manzil:</b> ${esc(active.address)}</span>
-                <span><b>Metro:</b> ${esc(active.metro)}</span>
+                <span><b>${kmT().addr}</b> ${esc(active.address)}</span>
+                <span><b>${kmT().metro}</b> ${esc(active.metro)}</span>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
-                <a class="action" href="${esc(yandexUrl)}" target="_blank" rel="noopener noreferrer" style="min-height:36px;padding:6px 12px;font-size:12.5px">Yandex Maps’da ochish</a>
-                <a class="action secondary" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer" style="min-height:36px;padding:6px 12px;font-size:12.5px">Google Maps’da ochish</a>
+                <a class="action" href="${esc(yandexUrl)}" target="_blank" rel="noopener noreferrer" style="min-height:36px;padding:6px 12px;font-size:12.5px">${kmT().yandex}</a>
+                <a class="action secondary" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer" style="min-height:36px;padding:6px 12px;font-size:12.5px">${kmT().gmaps}</a>
               </div>
             </div>
 
@@ -524,6 +581,6 @@
 
   new MutationObserver(() => renderMap()).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme']
+    attributeFilter: ['data-theme', 'lang']
   });
 })();

@@ -411,7 +411,7 @@
   floatingBtn.setAttribute('aria-controls', 'floatingAiCard');
   floatingBtn.setAttribute('aria-label', 'AI Yordamchi chatini ochish');
 
-  const btnIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z', 'floating-ai-icon');
+  const btnIcon = makeIcon('M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z', 'floating-ai-icon');
   const btnText = document.createElement('span');
   btnText.className = 'floating-ai-label';
   btnText.textContent = 'AI Yordamchi';
@@ -438,7 +438,7 @@
   edgeTab.setAttribute('aria-label', 'AI Yordamchini qayta ochish');
   edgeTab.title = 'AI Yordamchi';
   edgeTab.hidden = true;
-  const edgeIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z', 'floating-ai-edge-icon');
+  const edgeIcon = makeIcon('M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z', 'floating-ai-edge-icon');
   const edgeLabel = document.createElement('span');
   edgeLabel.textContent = 'AI';
   edgeTab.append(edgeIcon, edgeLabel);
@@ -456,7 +456,7 @@
 
   const cardTitleWrap = document.createElement('div');
   cardTitleWrap.className = 'floating-ai-head-brand';
-  const headIcon = makeIcon('M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z', 'floating-ai-head-icon');
+  const headIcon = makeIcon('M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z', 'floating-ai-head-icon');
   const headTextGroup = document.createElement('div');
   headTextGroup.className = 'floating-ai-head-titles';
   const headTitle = document.createElement('strong');
@@ -964,4 +964,205 @@
   }
 
   updateRoute();
+
+  const NAV_LABELS_I18N = {
+    kaa: {
+      'kalkulyator': 'Tólem-kontrakt',
+      'grant-prognozi': 'Grant boljawı',
+      'kredit-modul': 'Kredit-modul',
+      'stipendiya-taqqoslash': 'Stipendiya',
+      'super-kontrakt': 'Super-kontrakt',
+      'narxlar-jadvali': 'Maǵlıwmatlar',
+      'shaxsiy-kabinet': 'Jeke kabinet',
+      'fanlar-va-kreditlar': 'Pánler hám kreditler',
+      'dars-jadvali': 'Sabaq kestesi',
+      'kampuslar-xaritasi': 'Kampuslar kartası',
+      '#kalkulyator': 'Tez esap',
+      '#bosqichma-bosqich': 'Basqıshpa-basqısh',
+      '#tolov-kuzatuvchisi': 'Tólem baqlawshısı',
+      '#kredit-modul-asosiy': 'Kredit-modul',
+      '#gpa-retake': 'GPA hám Retake',
+      '#kredit-modul': 'Retake esabı',
+      '#narxlar-jadvali': 'Baha kestesi',
+      '#soliq-imtiyozi': '12% salıq jeńilligi',
+      '#talim-krediti': 'Bilim krediti',
+      '#statistika': 'Statistika',
+      'Tez orada': 'Tez arada',
+      'Asosiy bo‘limlar': 'Tiykarǵı bólimler',
+      'Rejadagi bo‘limlar': 'Qosımsha bólimler',
+      'Ilovani o‘rnatish': 'Qosımshanı ornatıw',
+      'Android (.apk) yuklab olish': 'Android (.apk) júklep alıw',
+      'Adminga murojaat': 'Adminǵa múrájaat',
+      'Menyu': 'Menyu'
+    },
+    ru: {
+      'kalkulyator': 'Контракт',
+      'grant-prognozi': 'Прогноз гранта',
+      'kredit-modul': 'Кредит-модуль',
+      'stipendiya-taqqoslash': 'Стипендия',
+      'super-kontrakt': 'Супер-контракт',
+      'narxlar-jadvali': 'Данные и льготы',
+      'shaxsiy-kabinet': 'Личный кабинет',
+      'fanlar-va-kreditlar': 'Предметы и кредиты',
+      'dars-jadvali': 'Расписание',
+      'kampuslar-xaritasi': 'Карта кампуса',
+      '#kalkulyator': 'Быстрый расчёт',
+      '#bosqichma-bosqich': 'Пошаговый выбор',
+      '#tolov-kuzatuvchisi': 'Трекер оплаты',
+      '#kredit-modul-asosiy': 'Кредит-модуль',
+      '#gpa-retake': 'GPA и Retake',
+      '#kredit-modul': 'Расчёт Retake',
+      '#narxlar-jadvali': 'Таблица цен',
+      '#soliq-imtiyozi': 'Налог 12%',
+      '#talim-krediti': 'Образовательный кредит',
+      '#statistika': 'Статистика',
+      'Tez orada': 'Скоро',
+      'Asosiy bo‘limlar': 'Основные разделы',
+      'Rejadagi bo‘limlar': 'Дополнительные разделы',
+      'Ilovani o‘rnatish': 'Установить приложение',
+      'Android (.apk) yuklab olish': 'Скачать Android (.apk)',
+      'Adminga murojaat': 'Написать админу',
+      'Menyu': 'Меню'
+    },
+    en: {
+      'kalkulyator': 'Tuition',
+      'grant-prognozi': 'Grant prognosis',
+      'kredit-modul': 'Credit-module',
+      'stipendiya-taqqoslash': 'Stipend',
+      'super-kontrakt': 'Super-contract',
+      'narxlar-jadvali': 'Info & Benefits',
+      'shaxsiy-kabinet': 'Personal cabinet',
+      'fanlar-va-kreditlar': 'Subjects & credits',
+      'dars-jadvali': 'Schedule',
+      'kampuslar-xaritasi': 'Campus map',
+      '#kalkulyator': 'Quick calc',
+      '#bosqichma-bosqich': 'Step-by-step',
+      '#tolov-kuzatuvchisi': 'Payment tracker',
+      '#kredit-modul-asosiy': 'Credit-module',
+      '#gpa-retake': 'GPA & Retake',
+      '#kredit-modul': 'Retake calc',
+      '#narxlar-jadvali': 'Price table',
+      '#soliq-imtiyozi': '12% tax refund',
+      '#talim-krediti': 'Education loan',
+      '#statistika': 'Statistics',
+      'Tez orada': 'Soon',
+      'Asosiy bo‘limlar': 'Main sections',
+      'Rejadagi bo‘limlar': 'More sections',
+      'Ilovani o‘rnatish': 'Install app',
+      'Android (.apk) yuklab olish': 'Download Android (.apk)',
+      'Adminga murojaat': 'Contact admin',
+      'Menyu': 'Menu'
+    }
+  };
+
+  const SECTION_TITLES_I18N = {
+    kaa: {
+      'section-gpa-retake': 'GPA hám Retake',
+      'section-grant-prognozi': 'Grant boljawı',
+      'section-stipendiya-taqqoslash': 'Stipendiya salıstırıw',
+      'section-shaxsiy-kabinet': 'Jeke kabinet',
+      'section-kampuslar-xaritasi': 'Kampuslar kartası',
+      'section-narxlar-jadvali': 'Kontrakt bahaları kestesi',
+      'section-kredit-modul-asosiy': 'Kredit-modul sisteması',
+      'section-kredit-modul': 'Retake tez esabı',
+      'section-tolov-kuzatuvchisi': 'Tólem baqlawshısı',
+      'section-talim-krediti': 'Bilim krediti',
+      'section-super-kontrakt': 'Super-kontrakt',
+      'section-soliq-imtiyozi': '12% salıq jeńilligi',
+      'section-statistika': 'Tarifler statistikası'
+    },
+    ru: {
+      'section-gpa-retake': 'GPA и Retake',
+      'section-grant-prognozi': 'Прогноз гранта',
+      'section-stipendiya-taqqoslash': 'Сравнение стипендий',
+      'section-shaxsiy-kabinet': 'Личный кабинет',
+      'section-kampuslar-xaritasi': 'Карта кампуса',
+      'section-narxlar-jadvali': 'Таблица цен контракта',
+      'section-kredit-modul-asosiy': 'Кредитно-модульная система',
+      'section-kredit-modul': 'Быстрый расчёт Retake',
+      'section-tolov-kuzatuvchisi': 'Трекер оплаты',
+      'section-talim-krediti': 'Образовательный кредит',
+      'section-super-kontrakt': 'Супер-контракт',
+      'section-soliq-imtiyozi': 'Налоговый вычет 12%',
+      'section-statistika': 'Статистика тарифов'
+    },
+    en: {
+      'section-gpa-retake': 'GPA & Retake',
+      'section-grant-prognozi': 'Grant prognosis',
+      'section-stipendiya-taqqoslash': 'Stipend comparison',
+      'section-shaxsiy-kabinet': 'Personal cabinet',
+      'section-kampuslar-xaritasi': 'Campus map',
+      'section-narxlar-jadvali': 'Tuition price table',
+      'section-kredit-modul-asosiy': 'Credit-module system',
+      'section-kredit-modul': 'Quick Retake calc',
+      'section-tolov-kuzatuvchisi': 'Payment tracker',
+      'section-talim-krediti': 'Education loan',
+      'section-super-kontrakt': 'Super-contract',
+      'section-soliq-imtiyozi': '12% tax refund',
+      'section-statistika': 'Tariff statistics'
+    },
+    uz: {
+      'section-gpa-retake': 'GPA va Retake',
+      'section-grant-prognozi': 'Grant prognozi',
+      'section-stipendiya-taqqoslash': 'Stipendiya taqqoslash',
+      'section-shaxsiy-kabinet': 'Shaxsiy kabinet',
+      'section-kampuslar-xaritasi': 'Kampuslar xaritasi',
+      'section-narxlar-jadvali': 'Kontrakt narxlari jadvali',
+      'section-kredit-modul-asosiy': 'Kredit-modul',
+      'section-kredit-modul': 'Retake tezkor hisobi',
+      'section-tolov-kuzatuvchisi': 'To‘lov kuzatuvchisi',
+      'section-talim-krediti': 'Ta’lim krediti',
+      'section-super-kontrakt': 'Super-kontrakt',
+      'section-soliq-imtiyozi': '12% soliq imtiyozi',
+      'section-statistika': 'Tariflar statistikasi'
+    }
+  };
+
+  function applyNavLanguage() {
+    const lang = document.documentElement.lang || 'uz';
+    const dict = NAV_LABELS_I18N[lang] || {};
+    const titleDict = SECTION_TITLES_I18N[lang] || SECTION_TITLES_I18N.uz;
+
+    for (const [secId, text] of Object.entries(titleDict)) {
+      const h2 = document.querySelector(`#${secId} > h2`);
+      if (h2) h2.textContent = text;
+    }
+
+    document.querySelectorAll('[data-nav-id]').forEach(el => {
+      const id = el.getAttribute('data-nav-id');
+      const item = ALL_ITEMS.find(i => i.id === id);
+      const labelSpan = el.querySelector('.rail-label, .drawer-label, .mobile-label');
+      if (labelSpan && item) {
+        if (el.classList.contains('mobile-bar-link')) {
+          labelSpan.textContent = dict[id] || item.mobileLabel || item.label;
+        } else {
+          labelSpan.textContent = dict[id] || item.label;
+        }
+      }
+    });
+
+    const aiTitles = {
+      uz: { title: 'AI Yordamchi', sub: 'TDIU virtual maslahatchi', ph: 'Savolingizni yozing...', clear: 'Tozalash', welcome: 'Assalomu alaykum! Men Student Accountant (TDIU) virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!' },
+      ru: { title: 'AI Помощник', sub: 'Виртуальный консультант ТГЭУ', ph: 'Напишите ваш вопрос...', clear: 'Очистить', welcome: 'Здравствуйте! Я виртуальный помощник Student Accountant (ТГЭУ). Спросите о контракте, прогнозе гранта, GPA/retake, стипендии, налоге 12% или карте кампуса!' },
+      kaa: { title: 'AI Járdemshi', sub: 'TMIU virtual másláhátshi', ph: 'Sorawıńızdı jazıń...', clear: 'Tazalaw', welcome: 'Assalawma áleykum! Men Student Accountant (TMIU) virtual másláhátshisimen. Kontrakt, grant boljawı, GPA/retake, stipendiya yamasa kampus kartası boyınsha sorawıńızdı jazıń!' },
+      en: { title: 'AI Assistant', sub: 'TSUE virtual advisor', ph: 'Ask your question...', clear: 'Clear', welcome: "Hello! I'm the Student Accountant (TSUE) virtual advisor. Ask me about tuition, grant prognosis, GPA/retake, stipends, 12% tax refund, or the campus map!" }
+    }[lang] || {};
+
+    const hTitle = document.querySelector('.floating-ai-head-titles strong');
+    const hSub = document.querySelector('.floating-ai-head-titles span');
+    const cInp = document.getElementById('floatingAiInput');
+    const cClear = document.querySelector('.floating-ai-clear');
+    const wMsg = document.querySelector('.floating-ai-msg.is-welcome');
+    if (hTitle && aiTitles.title) hTitle.textContent = aiTitles.title;
+    if (hSub && aiTitles.sub) hSub.textContent = aiTitles.sub;
+    if (cInp && aiTitles.ph) cInp.placeholder = aiTitles.ph;
+    if (cClear && aiTitles.clear) cClear.textContent = aiTitles.clear;
+    if (wMsg && aiTitles.welcome) wMsg.textContent = aiTitles.welcome;
+  }
+
+  new MutationObserver(() => applyNavLanguage()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
+  });
+  setTimeout(applyNavLanguage, 60);
 })();

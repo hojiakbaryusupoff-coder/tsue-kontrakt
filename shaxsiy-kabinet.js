@@ -25,6 +25,103 @@
     { id: 'n2', text: 'Navbatdagi kontrakt bosqichini muddatidan oldin tekshirish', done: false }
   ];
 
+
+  const SK_I18N = {
+    uz: {
+      gateTitle: 'Shaxsiy kabinet — faqat Google akkaunt orqali',
+      gateDesc: 'Shaxsiy moliyaviy pasportingiz, to‘lov cheklari arxivi, ota-onaga 1-klik hisobot va grant natijangizga mos shaxsiy maslahatlarni ko‘rish uchun Google orqali kiring.',
+      signInBtn: 'Google orqali kirish',
+      signOutBtn: 'Chiqish',
+      sec1: '1. Talaba moliyaviy pasporti',
+      changeGroup: 'Guruhni o‘zgartirish',
+      kContract: 'Yillik kontrakt',
+      kPaid: 'To‘langan summa',
+      kRemain: 'Qolgan qarz',
+      kTax: '12% soliq qaytarimi',
+      sec2: '2. Grant natijalari va shaxsiy maslahatlar',
+      editGrant: 'Grantni tahrirlash',
+      sec3: '3. To‘lov cheklari arxivi',
+      addReceipt: 'Chek qo‘shish',
+      sec4: '4. Ota-onaga 1-klik hisobot',
+      copyBtn: 'Matnni nusxalash',
+      copiedBtn: 'Nusxalandi ✓',
+      tgShare: 'Telegramda ulashish',
+      sec5: '5. Shaxsiy eslatmalar va zaxira',
+      notePh: 'Masalan: 1-dekabrgacha 50% to‘lovni yakunlash',
+      addNote: 'Qo‘shish'
+    },
+    ru: {
+      gateTitle: 'Личный кабинет — вход только через Google',
+      gateDesc: 'Войдите через Google, чтобы открыть финансовый паспорт, архив чеков, отчёт для родителей в 1 клик и персональные советы по гранту.',
+      signInBtn: 'Войти через Google',
+      signOutBtn: 'Выйти',
+      sec1: '1. Финансовый паспорт студента',
+      changeGroup: 'Изменить группу',
+      kContract: 'Годовой контракт',
+      kPaid: 'Оплачено',
+      kRemain: 'Остаток долга',
+      kTax: 'Налоговый вычет 12%',
+      sec2: '2. Результаты гранта и личные советы',
+      editGrant: 'Редактировать грант',
+      sec3: '3. Архив чеков оплаты',
+      addReceipt: 'Добавить чек',
+      sec4: '4. Отчёт родителям в 1 клик',
+      copyBtn: 'Скопировать текст',
+      copiedBtn: 'Скопировано ✓',
+      tgShare: 'Поделиться в Telegram',
+      sec5: '5. Личные заметки и резервная копия',
+      notePh: 'Например: закрыть 50% оплаты до 1 декабря',
+      addNote: 'Добавить'
+    },
+    kaa: {
+      gateTitle: 'Jeke kabinet — tek Google akkaunt arqalı',
+      gateDesc: 'Jeke finanslıq pasportıńız, tólem chekleri arxivi, ata-anaǵa 1-klik esabat hám grant nátiyjeńizge sáykes másláhátlerdi kóriw ushın Google arqalı kiriń.',
+      signInBtn: 'Google arqalı kiriw',
+      signOutBtn: 'Shıǵıw',
+      sec1: '1. Studenttiń finanslıq pasportı',
+      changeGroup: 'Topardı ózgertiw',
+      kContract: 'Jıllıq kontrakt',
+      kPaid: 'Tólengen summa',
+      kRemain: 'Qalǵan qarız',
+      kTax: '12% salıq qaytarımı',
+      sec2: '2. Grant nátiyjeleri hám jeke másláhátler',
+      editGrant: 'Granttı ózgertiw',
+      sec3: '3. Tólem chekleri arxivi',
+      addReceipt: 'Chek qosıw',
+      sec4: '4. Ata-anaǵa 1-klik esabat',
+      copyBtn: 'Tekstti kóshiriw',
+      copiedBtn: 'Kóshirildi ✓',
+      tgShare: 'Telegramda bólisiw',
+      sec5: '5. Jeke esletpeler hám rezerv',
+      notePh: 'Mısalı: 1-dekabrge shekem 50% tólemdi juwmaqlaw',
+      addNote: 'Qosıw'
+    },
+    en: {
+      gateTitle: 'Personal Cabinet — Google Sign-In Only',
+      gateDesc: 'Sign in with Google to access your financial passport, receipt archive, 1-click parent report, and personalized grant advice.',
+      signInBtn: 'Sign in with Google',
+      signOutBtn: 'Sign out',
+      sec1: '1. Student Financial Passport',
+      changeGroup: 'Change group',
+      kContract: 'Annual tuition',
+      kPaid: 'Paid so far',
+      kRemain: 'Remaining balance',
+      kTax: '12% tax refund',
+      sec2: '2. Grant Results & Smart Advice',
+      editGrant: 'Edit grant',
+      sec3: '3. Payment Receipt Archive',
+      addReceipt: 'Add receipt',
+      sec4: '4. 1-Click Parent Report',
+      copyBtn: 'Copy text',
+      copiedBtn: 'Copied ✓',
+      tgShare: 'Share on Telegram',
+      sec5: '5. Personal Notes & Backup',
+      notePh: 'e.g., Complete 50% payment before Dec 1',
+      addNote: 'Add'
+    }
+  };
+  const skT = () => SK_I18N[document.documentElement.lang || 'uz'] || SK_I18N.uz;
+
   const uzNum = new Intl.NumberFormat('uz-UZ');
   const fmtMoney = v => uzNum.format(Math.round(Number(v) || 0)) + ' so‘m';
 
@@ -443,8 +540,8 @@
             <div class="sk-gate-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
-            <h3>Shaxsiy kabinet — faqat Google akkaunt orqali</h3>
-            <p>Shaxsiy moliyaviy pasportingiz, to‘lov cheklari arxivi, ota-onaga 1-klik hisobot va grant natijangizga mos shaxsiy maslahatlarni ko‘rish uchun Google orqali kiring.</p>
+            <h3>${skT().gateTitle}</h3>
+            <p>${skT().gateDesc}</p>
             <div class="sk-gate-list">
               <span class="sk-chip">Moliyaviy pasport</span>
               <span class="sk-chip">Cheklar arxivi</span>
@@ -452,7 +549,7 @@
               <span class="sk-chip">Grant maslahatlari</span>
               <span class="sk-chip">Bulutli sinxronizatsiya</span>
             </div>
-            <button type="button" class="action" id="skSignInBtn">Google orqali kirish</button>
+            <button type="button" class="action" id="skSignInBtn">${skT().signInBtn}</button>
           </div>
         </div>
       `;
@@ -547,36 +644,36 @@
           </div>
           <div class="sk-btn-row">
             <span class="sk-sync-pill">${esc(syncText)}</span>
-            <button type="button" class="action secondary" id="skSignOutBtn" style="min-height:34px;padding:5px 12px;font-size:12.5px">Chiqish</button>
+            <button type="button" class="action secondary" id="skSignOutBtn" style="min-height:34px;padding:5px 12px;font-size:12.5px">${skT().signOutBtn}</button>
           </div>
         </div>
 
         <div class="sk-card">
           <div class="sk-card-head">
             <div>
-              <h3>1. Talaba moliyaviy pasporti</h3>
+              <h3>${skT().sec1}</h3>
               <span style="font-size:13px;color:var(--quiet)">${esc(groupTitle)} — ${esc(groupSub)}</span>
             </div>
-            <a class="action secondary" href="#kalkulyator" style="min-height:34px;padding:5px 12px;font-size:12.5px">Guruhni o‘zgartirish</a>
+            <a class="action secondary" href="#kalkulyator" style="min-height:34px;padding:5px 12px;font-size:12.5px">${skT().changeGroup}</a>
           </div>
           <div class="sk-kpi-grid">
             <div class="sk-kpi">
-              <small>Yillik kontrakt</small>
+              <small>${skT().kContract}</small>
               <strong>${fee > 0 ? esc(fmtMoney(fee)) : 'Tanlanmagan'}</strong>
               <em>2026/2027 o‘quv yili</em>
             </div>
             <div class="sk-kpi">
-              <small>To‘langan summa</small>
+              <small>${skT().kPaid}</small>
               <strong>${esc(fmtMoney(paidAmount))}</strong>
               <em>${paidPct}% bajarildi</em>
             </div>
             <div class="sk-kpi">
-              <small>Qolgan qarz</small>
+              <small>${skT().kRemain}</small>
               <strong>${esc(fmtMoney(remaining))}</strong>
               <em>${remaining === 0 && fee > 0 ? 'To‘liq yopilgan ✓' : 'To‘lov rejasi bo‘yicha'}</em>
             </div>
             <div class="sk-kpi">
-              <small>12% soliq qaytarimi</small>
+              <small>${skT().kTax}</small>
               <strong>${esc(fmtMoney(taxRefund))}</strong>
               <em>To‘langan summadan</em>
             </div>
@@ -585,8 +682,8 @@
 
         <div class="sk-card">
           <div class="sk-card-head">
-            <h3>2. Grant natijalari va shaxsiy maslahatlar</h3>
-            <a class="action secondary" href="#grant-prognozi" style="min-height:34px;padding:5px 12px;font-size:12.5px">Grantni tahrirlash</a>
+            <h3>${skT().sec2}</h3>
+            <a class="action secondary" href="#grant-prognozi" style="min-height:34px;padding:5px 12px;font-size:12.5px">${skT().editGrant}</a>
           </div>
           ${grantBlockHtml}
           <ul class="sk-advice-list">
@@ -596,18 +693,18 @@
 
         <div class="sk-card">
           <div class="sk-card-head">
-            <h3>3. To‘lov cheklari arxivi (${receipts.length})</h3>
-            <a class="action secondary" href="#tolov-kuzatuvchisi" style="min-height:34px;padding:5px 12px;font-size:12.5px">Chek qo‘shish</a>
+            <h3>${skT().sec3} (${receipts.length})</h3>
+            <a class="action secondary" href="#tolov-kuzatuvchisi" style="min-height:34px;padding:5px 12px;font-size:12.5px">${skT().addReceipt}</a>
           </div>
           <div class="sk-receipts-list">${receiptsHtml}</div>
         </div>
 
         <div class="sk-card">
           <div class="sk-card-head">
-            <h3>4. Ota-onaga 1-klik hisobot</h3>
+            <h3>${skT().sec4}</h3>
             <div class="sk-btn-row">
-              <button type="button" class="action" id="skCopyReportBtn" style="min-height:34px;padding:5px 12px;font-size:12.5px">Matnni nusxalash</button>
-              <a class="action secondary" id="skShareTgBtn" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(reportText)}" style="min-height:34px;padding:5px 12px;font-size:12.5px">Telegramda ulashish</a>
+              <button type="button" class="action" id="skCopyReportBtn" style="min-height:34px;padding:5px 12px;font-size:12.5px">${skT().copyBtn}</button>
+              <a class="action secondary" id="skShareTgBtn" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(reportText)}" style="min-height:34px;padding:5px 12px;font-size:12.5px">${skT().tgShare}</a>
             </div>
           </div>
           <pre class="sk-report-pre" id="skReportText">${esc(reportText)}</pre>
@@ -615,15 +712,15 @@
 
         <div class="sk-card">
           <div class="sk-card-head">
-            <h3>5. Shaxsiy eslatmalar va zaxira</h3>
+            <h3>${skT().sec5}</h3>
             <div class="sk-btn-row">
               <button type="button" class="action secondary" id="skExportTxtBtn" style="min-height:34px;padding:5px 12px;font-size:12.5px">Hisobot (.txt)</button>
               <button type="button" class="action secondary" id="skExportJsonBtn" style="min-height:34px;padding:5px 12px;font-size:12.5px">Zaxira (.json)</button>
             </div>
           </div>
           <form class="sk-notes-form" id="skNotesForm">
-            <input id="skNoteInput" type="text" maxlength="140" placeholder="Masalan: 1-dekabrgacha 50% to‘lovni yakunlash">
-            <button type="submit" class="action" style="min-height:38px;padding:6px 14px;font-size:13px">Qo‘shish</button>
+            <input id="skNoteInput" type="text" maxlength="140" placeholder="${skT().notePh}">
+            <button type="submit" class="action" style="min-height:38px;padding:6px 14px;font-size:13px">${skT().addNote}</button>
           </form>
           <div id="skNotesList" style="display:grid;gap:6px">
             ${notes.map(n => `
@@ -713,6 +810,8 @@
   for (const ev of ['tsue:auth-change', 'tsue:ready', 'tsue:selection', 'tsue:paid-change', 'tsue:tracker-change', 'tsue:gpa-change', 'tsue:grant-change', 'hashchange']) {
     window.addEventListener(ev, () => renderCabinet());
   }
+
+  new MutationObserver(() => renderCabinet()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   function watchAuthPill() {
     const pill = document.getElementById('authUserPill');
