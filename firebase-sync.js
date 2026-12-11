@@ -102,7 +102,18 @@ function showAuthNotice(message, tone = 'warn') {
   el._hideTimer = setTimeout(() => { el.hidden = true; }, 5500);
 }
 
+let lastSyncStatusText = '';
+
+function notifyAuthChange() {
+  try {
+    window.dispatchEvent(new CustomEvent('tsue:auth-change', {
+      detail: { user: currentUser, syncStatus: lastSyncStatusText }
+    }));
+  } catch {}
+}
+
 function setSyncStatus(text, tone = 'ok') {
+  lastSyncStatusText = text;
   const els = [
     document.getElementById('authSyncStatus'),
     document.getElementById('drawerSyncStatus')
@@ -112,6 +123,7 @@ function setSyncStatus(text, tone = 'ok') {
     el.textContent = text;
     el.dataset.tone = tone;
   }
+  notifyAuthChange();
 }
 
 function renderAuthUI(user) {
@@ -184,6 +196,7 @@ function renderAuthUI(user) {
       drawerFallback.hidden = false;
     }
   }
+  notifyAuthChange();
 }
 
 function collectLocalSyncData() {
@@ -376,6 +389,13 @@ function setupUiHandlers() {
     userPill?.setAttribute('aria-expanded', 'false');
     await signOut(auth);
   }
+
+  window.TSUEAuth = {
+    getUser: () => currentUser,
+    getSyncStatus: () => lastSyncStatusText,
+    signIn: () => handleSignIn(),
+    signOut: () => handleSignOut()
+  };
 
   signInBtn?.addEventListener('click', handleSignIn);
   drawerSignIn?.addEventListener('click', handleSignIn);

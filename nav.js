@@ -26,7 +26,7 @@
   ];
 
   const SECONDARY_ITEMS = [
-    { id: 'shaxsiy-kabinet', label: 'Shaxsiy kabinet', hash: '#shaxsiy-kabinet', badge: 'Tez orada' },
+    { id: 'shaxsiy-kabinet', label: 'Shaxsiy kabinet', hash: '#shaxsiy-kabinet' },
     { id: 'fanlar-va-kreditlar', label: 'Fanlar va kreditlar bazasi', hash: '#fanlar-va-kreditlar', badge: 'Tez orada' },
     { id: 'dars-jadvali', label: 'Dars jadvali', hash: '#dars-jadvali', badge: 'Tez orada' },
     { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi', badge: 'Tez orada' }
