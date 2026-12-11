@@ -21,6 +21,13 @@
     { id: 'c11', max: 5, def: 2, title: '11. Ma’naviy-ma’rifiy sohaga oid boshqa yo‘nalishlardagi faolligi', desc: 'Talabaning tengdoshlari o‘rtasida hamda ijtimoiy tarmoqlarda ijobiy faolligi, vatanparvarlik, taraqqiyparvarlik, ilm-ma’rifat, tarbiya yo‘nalishlaridagi targ‘ibot ishlarida ishtirok etishi va boshqa tashabbuskorligi asosida.' }
   ];
 
+  const DEFAULT_SUBJECTS = [
+    { id: 'gp1', name: 'Makroiqtisodiyot', credits: 6, score: 88 },
+    { id: 'gp2', name: 'Statistika', credits: 6, score: 82 },
+    { id: 'gp3', name: 'Moliya', credits: 4, score: 91 },
+    { id: 'gp4', name: 'Xorijiy til', credits: 4, score: 76 }
+  ];
+
   const uzNumber = new Intl.NumberFormat('uz-UZ');
   const formatMoney = value => uzNumber.format(Math.round(Number(value) || 0)) + ' so‘m';
   const formatCredits = value => {
