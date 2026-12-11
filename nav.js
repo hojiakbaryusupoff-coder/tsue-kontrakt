@@ -27,12 +27,18 @@
 
   const SECONDARY_ITEMS = [
     { id: 'shaxsiy-kabinet', label: 'Shaxsiy kabinet', hash: '#shaxsiy-kabinet' },
-    { id: 'fanlar-va-kreditlar', label: 'Fanlar va kreditlar bazasi', hash: '#fanlar-va-kreditlar', badge: 'Tez orada' },
-    { id: 'dars-jadvali', label: 'Dars jadvali', hash: '#dars-jadvali', badge: 'Tez orada' },
     { id: 'kampuslar-xaritasi', label: 'Kampuslar xaritasi', hash: '#kampuslar-xaritasi' }
   ];
 
-  const ALL_ITEMS = [...PRIMARY_ITEMS, ...SECONDARY_ITEMS];
+  const UPCOMING_ITEMS = [
+    { id: 'jonli-grant-reytingi', label: 'Jonli Grant Reytingi', hash: '#jonli-grant-reytingi', badge: 'Tez orada' },
+    { id: 'hemis-auto-sync', label: 'HEMIS Auto-Sync', hash: '#hemis-auto-sync', badge: 'Tez orada' },
+    { id: 'keshbek-imtiyozlar', label: '12% Keshbek va Imtiyozlar', hash: '#keshbek-imtiyozlar', badge: 'Tez orada' },
+    { id: 'fanlar-va-kreditlar', label: 'Fanlar va kreditlar bazasi', hash: '#fanlar-va-kreditlar', badge: 'Tez orada' },
+    { id: 'dars-jadvali', label: 'Dars jadvali', hash: '#dars-jadvali', badge: 'Tez orada' }
+  ];
+
+  const ALL_ITEMS = [...PRIMARY_ITEMS, ...SECONDARY_ITEMS, ...UPCOMING_ITEMS];
   const ROUTES = ALL_ITEMS.flatMap(item =>
     (item.tabs || [{ hash: item.hash, label: item.label }]).map(tab => ({ ...tab, parent: item }))
   );
@@ -53,7 +59,10 @@
     'kredit-modul': 'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10',
     'fanlar-va-kreditlar': 'M4 3h7a3 3 0 0 1 3 3v15a4 4 0 0 0-4-2H4z M14 6a3 3 0 0 1 3-3h5v16h-5a4 4 0 0 0-3 2',
     'dars-jadvali': 'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 14h3 M14 14h2 M8 17h3',
-    'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
+    'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    'jonli-grant-reytingi': 'M8 21h8 M12 17v4 M7 4h10v5a5 5 0 0 1-10 0V4z M4 6h3 M17 6h3',
+    'hemis-auto-sync': 'M21 12a9 9 0 0 0-15.5-6.3L3 8 M3 3v5h5 M3 12a9 9 0 0 0 15.5 6.3L21 16 M21 21v-5h-5',
+    'keshbek-imtiyozlar': 'M19 5L5 19 M7.5 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M16.5 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z'
   };
 
   function makeIcon(dPath, className = 'rail-icon') {
@@ -71,6 +80,7 @@
   function buildNavItem(item, drawer) {
     const node = document.createElement('a');
     node.className = 'section-menu-item';
+    node.dataset.navId = item.id;
     node.href = item.hash;
     node.title = item.badge ? `${item.label} (${item.badge})` : item.label;
     node.setAttribute('aria-label', item.badge ? `${item.label} — ${item.badge}` : item.label);
@@ -171,6 +181,16 @@
   secondaryNav.setAttribute('aria-label', 'Rejadagi bo‘limlar');
   secondaryNav.dataset.sectionMenu = '';
   for (const item of SECONDARY_ITEMS) secondaryNav.append(buildNavItem(item, drawer));
+
+  const upcomingTitle = document.createElement('div');
+  upcomingTitle.className = 'rail-section-title rail-section-upcoming';
+  upcomingTitle.textContent = 'Tez orada';
+
+  const upcomingNav = document.createElement('nav');
+  upcomingNav.className = 'rail-group';
+  upcomingNav.setAttribute('aria-label', 'Tez orada');
+  upcomingNav.dataset.sectionMenu = '';
+  for (const item of UPCOMING_ITEMS) upcomingNav.append(buildNavItem(item, drawer));
 
   function buildAdminContact() {
     const existing = document.getElementById('reportLink');
@@ -276,7 +296,7 @@
     return link;
   }
 
-  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav, buildRailInstallButton(), buildRailApkLink(), buildAdminContact());
+  rail.append(railBrandHeader, primaryTitle, primaryNav, secondaryTitle, secondaryNav, buildRailInstallButton(), buildRailApkLink(), upcomingTitle, upcomingNav, buildAdminContact());
   drawer.before(rail);
 
   // Mobile slide-over drawer navigation (includes Super-kontrakt and Tez orada items)
@@ -294,6 +314,13 @@
     sTitle.textContent = 'Rejadagi bo‘limlar';
     drawerMenu.append(sTitle);
     for (const item of SECONDARY_ITEMS) {
+      drawerMenu.append(buildNavItem(item, drawer));
+    }
+    const uTitle = document.createElement('span');
+    uTitle.className = 'drawer-sub-label drawer-sub-spaced drawer-sub-upcoming';
+    uTitle.textContent = 'Tez orada';
+    drawerMenu.append(uTitle);
+    for (const item of UPCOMING_ITEMS) {
       drawerMenu.append(buildNavItem(item, drawer));
     }
   }
@@ -980,6 +1007,9 @@
       'fanlar-va-kreditlar': 'Pánler hám kreditler',
       'dars-jadvali': 'Sabaq kestesi',
       'kampuslar-xaritasi': 'Kampuslar kartası',
+      'jonli-grant-reytingi': 'Janlı Grant Reytingi',
+      'hemis-auto-sync': 'HEMIS Auto-Sync',
+      'keshbek-imtiyozlar': '12% Keshbek hám Jeńillikler',
       '#kalkulyator': 'Tez esap',
       '#bosqichma-bosqich': 'Basqıshpa-basqısh',
       '#tolov-kuzatuvchisi': 'Tólem baqlawshısı',
@@ -1009,6 +1039,9 @@
       'fanlar-va-kreditlar': 'Предметы и кредиты',
       'dars-jadvali': 'Расписание',
       'kampuslar-xaritasi': 'Карта кампуса',
+      'jonli-grant-reytingi': 'Живой рейтинг грантов',
+      'hemis-auto-sync': 'HEMIS Auto-Sync',
+      'keshbek-imtiyozlar': 'Кешбэк 12% и льготы',
       '#kalkulyator': 'Быстрый расчёт',
       '#bosqichma-bosqich': 'Пошаговый выбор',
       '#tolov-kuzatuvchisi': 'Трекер оплаты',
@@ -1038,6 +1071,9 @@
       'fanlar-va-kreditlar': 'Subjects & credits',
       'dars-jadvali': 'Schedule',
       'kampuslar-xaritasi': 'Campus map',
+      'jonli-grant-reytingi': 'Live Grant Ranking',
+      'hemis-auto-sync': 'HEMIS Auto-Sync',
+      'keshbek-imtiyozlar': '12% Cashback & Perks',
       '#kalkulyator': 'Quick calc',
       '#bosqichma-bosqich': 'Step-by-step',
       '#tolov-kuzatuvchisi': 'Payment tracker',
@@ -1139,11 +1175,16 @@
     }
 
     document.querySelectorAll('.rail-section-title').forEach(el => {
-      if (el.classList.contains('rail-section-secondary')) {
+      if (el.classList.contains('rail-section-upcoming')) {
+        el.textContent = dict['Tez orada'] || 'Tez orada';
+      } else if (el.classList.contains('rail-section-secondary')) {
         el.textContent = dict['Rejadagi bo‘limlar'] || 'Rejadagi bo‘limlar';
       } else {
         el.textContent = dict['Asosiy bo‘limlar'] || 'Asosiy bo‘limlar';
       }
+    });
+    document.querySelectorAll('.rail-badge').forEach(el => {
+      el.textContent = dict['Tez orada'] || 'Tez orada';
     });
 
     document.querySelectorAll('[data-nav-id]').forEach(el => {
