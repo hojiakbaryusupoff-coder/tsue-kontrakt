@@ -431,7 +431,7 @@
   dismissBtn.title = 'Yashirish';
   dismissBtn.textContent = '×';
 
-  pillWrap.append(floatingBtn, dismissBtn);
+  pillWrap.append(floatingBtn);
 
   // Minimized right-edge restore tab
   const edgeTab = document.createElement('button');

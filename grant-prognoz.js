@@ -99,15 +99,50 @@
         margin-top: 12px;
       }
       .gp-cutoff-box {
-        padding: 12px 14px;
-        border-radius: 12px;
-        border: 1px solid var(--line);
-        background: var(--field, rgba(255,255,255,0.55));
+        padding: 13px 15px;
+        border-radius: 13px;
+        border: 1px solid rgba(37, 99, 235, 0.28);
+        border-left: 4px solid #2563EB;
+        background: linear-gradient(135deg, rgba(219, 234, 254, 0.55), rgba(239, 246, 255, 0.72));
         display: grid;
-        gap: 4px;
+        gap: 5px;
+      }
+      .gp-cutoff-box.is-half {
+        border-color: rgba(13, 148, 136, 0.28);
+        border-left-color: #0D9488;
+        background: linear-gradient(135deg, rgba(204, 251, 241, 0.5), rgba(240, 253, 250, 0.72));
       }
       [data-theme="dark"] .gp-cutoff-box {
-        background: rgba(255,255,255,0.04);
+        border-color: rgba(96, 165, 250, 0.3);
+        border-left-color: #60A5FA;
+        background: rgba(30, 58, 138, 0.22);
+      }
+      [data-theme="dark"] .gp-cutoff-box.is-half {
+        border-color: rgba(45, 212, 191, 0.3);
+        border-left-color: #2DD4BF;
+        background: rgba(17, 94, 89, 0.22);
+      }
+      .gp-info-tag {
+        display: inline-block;
+        width: fit-content;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.14);
+        color: #1D4ED8;
+      }
+      .gp-cutoff-box.is-half .gp-info-tag {
+        background: rgba(13, 148, 136, 0.14);
+        color: #0F766E;
+      }
+      [data-theme="dark"] .gp-info-tag {
+        background: rgba(96, 165, 250, 0.2);
+        color: #93C5FD;
+      }
+      [data-theme="dark"] .gp-cutoff-box.is-half .gp-info-tag {
+        background: rgba(45, 212, 191, 0.2);
+        color: #5EEAD4;
       }
       .gp-cutoff-title {
         font-size: 12.5px;
@@ -815,24 +850,35 @@
       const g100 = entry.grant100;
       const g50 = entry.grant50;
 
+      const lang = document.documentElement.lang || 'uz';
+      const infoLbl = {
+        uz: 'Ma’lumot uchun · O‘tgan yilgi minimal ball',
+        ru: 'Справочно · Мин. балл прошлого года',
+        en: 'Reference · Last year’s minimum score',
+        kaa: 'Maǵlıwmat ushın · Ótken jılǵı minimal ball'
+      }[lang] || 'Ma’lumot uchun · O‘tgan yilgi minimal ball';
+
       const box100 = document.createElement('div');
       box100.className = 'gp-cutoff-box';
       box100.innerHTML = `
+        <span class="gp-info-tag">${infoLbl}</span>
         <div class="gp-cutoff-title"><span>100% Grant (${entry.course}-kurs)</span><span class="gp-quota-pill">${g100.quota} ta kvota</span></div>
-        <strong class="gp-cutoff-score">${g100.minBall !== null ? g100.minBall + ' ball' : '—'}</strong>
-        <span class="gp-cutoff-meta">Oxirgi o‘tgan: O‘zlashtirish ${g100.ozlash ?? '—'} + Ijtimoiy ${g100.ijtimoiy ?? '—'}</span>
+        <strong class="gp-cutoff-score">${g100.minBall !== null ? 'Min: ' + g100.minBall + ' ball' : '—'}</strong>
+        <span class="gp-cutoff-meta">O‘tgan yili oxirgi o‘tgan: O‘zlashtirish ${g100.ozlash ?? '—'} + Ijtimoiy ${g100.ijtimoiy ?? '—'}</span>
       `;
 
       const box50 = document.createElement('div');
-      box50.className = 'gp-cutoff-box';
+      box50.className = 'gp-cutoff-box is-half';
       if (g50.quota > 0 && g50.minBall !== null) {
         box50.innerHTML = `
+          <span class="gp-info-tag">${infoLbl}</span>
           <div class="gp-cutoff-title"><span>50% Grant (${entry.course}-kurs)</span><span class="gp-quota-pill">${g50.quota} ta kvota</span></div>
-          <strong class="gp-cutoff-score">${g50.minBall} ball</strong>
-          <span class="gp-cutoff-meta">Oxirgi o‘tgan: O‘zlashtirish ${g50.ozlash ?? '—'} + Ijtimoiy ${g50.ijtimoiy ?? '—'}</span>
+          <strong class="gp-cutoff-score">Min: ${g50.minBall} ball</strong>
+          <span class="gp-cutoff-meta">O‘tgan yili oxirgi o‘tgan: O‘zlashtirish ${g50.ozlash ?? '—'} + Ijtimoiy ${g50.ijtimoiy ?? '—'}</span>
         `;
       } else {
         box50.innerHTML = `
+          <span class="gp-info-tag">${infoLbl}</span>
           <div class="gp-cutoff-title"><span>50% Grant (${entry.course}-kurs)</span><span class="gp-quota-pill">0 ta kvota</span></div>
           <strong class="gp-cutoff-score">Ajratilmagan</strong>
           <span class="gp-cutoff-meta">O‘tgan yili bu oqimda 50% grant ro‘yxati bo‘lmagan</span>
