@@ -978,24 +978,30 @@ body:not([data-section="kalkulyator"]) .mobile-summary {
   align-items: center;
   gap: 7px;
   min-height: 36px;
-  padding: 6px 11px;
+  padding: 6px 13px;
   border-radius: 12px;
-  border: 1px solid var(--line, rgba(203, 213, 225, 0.72));
-  background: var(--glass, rgba(255, 255, 255, 0.74));
-  color: var(--ink, #0F172A);
+  border: 1px solid rgba(59, 130, 246, 0.55);
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
 }
 
 .auth-header-btn:hover {
-  border-color: var(--blue-bright, #2563EB);
-  background: rgba(255, 255, 255, 0.92);
+  border-color: #60A5FA;
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42);
   transform: translateY(-1px);
+}
+
+.auth-login-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
 }
 
 .auth-google-icon {
@@ -1198,7 +1204,18 @@ body:not([data-section="kalkulyator"]) .mobile-summary {
   color: #B91C1C;
 }
 
-[data-theme="dark"] .auth-header-btn,
+[data-theme="dark"] .auth-header-btn {
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.42);
+}
+
+[data-theme="dark"] .auth-header-btn:hover {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  border-color: #93C5FD;
+}
+
 [data-theme="dark"] .auth-user-pill {
   background: rgba(15, 23, 42, 0.8);
   border-color: rgba(148, 163, 184, 0.3);
@@ -1358,3 +1375,29 @@ body:not([data-section="kalkulyator"]) .mobile-summary {
   }
   body[data-rail="collapsed"] .navigation-rail .admin-contact-copy {display:none}
 }
+
+/* Zoomrad payment card & 3-card responsive grid */
+.payment-apps-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.payment-app-zoomrad {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(0, 168, 89, 0.09));
+  border: 1px solid rgba(0, 168, 89, 0.28);
+}
+.payment-app-zoomrad:hover {
+  transform: translateY(-2px);
+  border-color: #00A859;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(0, 168, 89, 0.15));
+  box-shadow: 0 10px 24px rgba(0, 168, 89, 0.15);
+}
+.payment-app-zoomrad .payment-app-sub { color: #047857; }
+.payment-app-zoomrad:hover .payment-app-arrow { color: #00A859; }
+[data-theme="dark"] .payment-app-zoomrad {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(0, 168, 89, 0.16));
+  border-color: rgba(52, 211, 153, 0.36);
+}
+[data-theme="dark"] .payment-app-zoomrad:hover {
+  border-color: #10B981;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(0, 168, 89, 0.24));
+}
+[data-theme="dark"] .payment-app-zoomrad .payment-app-sub { color: #6EE7B7; }

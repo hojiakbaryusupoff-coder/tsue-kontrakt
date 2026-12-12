@@ -33,27 +33,47 @@
 
   function renderPaymentApps(root){
     if(!root)return;
+    const ua=navigator.userAgent||'';
+    const isAndroid=/Android/i.test(ua);
+    const isMobile=/Android|iPhone|iPad|iPod/i.test(ua);
+    const clickHref='https://my.click.uz/';
+    const paymeHref='https://payme.uz/';
+    const zoomradHref=isAndroid?'https://play.google.com/store/apps/details?id=uz.aloqabank.zoomrad':'https://zoomrad.uz/';
+    const clickSub=isMobile?'Click ilovasi · my.click.uz':'my.click.uz';
+    const paymeSub=isMobile?'Payme ilovasi · payme.uz':'payme.uz';
+    const zoomradSub=isAndroid?'Zoomrad ilovasi (Google Play)':(isMobile?'Zoomrad ilovasi · zoomrad.uz':'zoomrad.uz');
+    const zoomradSvg='<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#00A859"/><path d="M10.5 11.5h15l-10.5 13h10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const arrowSvg='<svg class="payment-app-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
     root.innerHTML=`
       <div class="payment-apps-shell">
         <h3>Tezkor to‘lov ilovalari</h3>
         <div class="payment-apps-grid">
-          <a class="bento-card payment-app payment-app-click" href="https://my.click.uz/" target="_blank" rel="noopener noreferrer">
+          <a class="bento-card payment-app payment-app-click" href="${clickHref}" target="_blank" rel="noopener noreferrer">
             <span class="payment-app-left">
               <span class="payment-app-badge"><img src="./assets/payments/click.png" alt="Click" loading="lazy"></span>
               <span class="payment-app-text">
                 <strong>Click orqali to‘lash</strong>
-                <span class="payment-app-sub">my.click.uz</span>
+                <span class="payment-app-sub">${clickSub}</span>
               </span>
             </span>
             ${arrowSvg}
           </a>
-          <a class="bento-card payment-app payment-app-payme" href="https://payme.uz/" target="_blank" rel="noopener noreferrer">
+          <a class="bento-card payment-app payment-app-payme" href="${paymeHref}" target="_blank" rel="noopener noreferrer">
             <span class="payment-app-left">
               <span class="payment-app-badge"><img src="./assets/payments/payme.png" alt="Payme" loading="lazy"></span>
               <span class="payment-app-text">
                 <strong>Payme orqali to‘lash</strong>
-                <span class="payment-app-sub">payme.uz</span>
+                <span class="payment-app-sub">${paymeSub}</span>
+              </span>
+            </span>
+            ${arrowSvg}
+          </a>
+          <a class="bento-card payment-app payment-app-zoomrad" href="${zoomradHref}" target="_blank" rel="noopener noreferrer">
+            <span class="payment-app-left">
+              <span class="payment-app-badge">${zoomradSvg}</span>
+              <span class="payment-app-text">
+                <strong>Zoomrad orqali to‘lash</strong>
+                <span class="payment-app-sub">${zoomradSub}</span>
               </span>
             </span>
             ${arrowSvg}
