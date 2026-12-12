@@ -1,5 +1,5 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + '2026-12-12-auth-btn-v39';
+const cacheName = cachePrefix + '2026-12-12-zoomrad-pay-v38';
 const paths = ['./index.html','./winter.js','./ai-assistant.js','./nav.js',
   './i18n-global.js','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js','./gpa-retake.js','./grant-prognoz.js','./shaxsiy-kabinet.js','./kampuslar-xaritasi.js','./grant-bazasi.json','./portal.js','./sheets-loader.js','./firebase-sync.js',
   './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
