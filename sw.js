@@ -1,10 +1,9 @@
 const cachePrefix = 'tsue-tuition-';
-const cacheName = cachePrefix + '2026-12-12-mate-logo-v47';
+const cacheName = cachePrefix + '2026-12-12-mate-inline-v48';
 const paths = ['./index.html','./winter.js','./ai-assistant.js','./nav.js',
   './i18n-global.js',
   './legal.js',
   './privacy.html',
-  './assets/talaba-mate-icon-512.png',
   './assets/talaba-mate-logo.png','./nav.css','./sections.css','./wizard.js','./stats.js','./tracker.js','./extras.js','./gpa-retake.js','./grant-prognoz.js','./shaxsiy-kabinet.js','./kampuslar-xaritasi.js','./grant-bazasi.json','./portal.js','./sheets-loader.js','./firebase-sync.js',
   './assets/payments/click.png','./assets/payments/payme.png','./assets/payments/zoomrad.png','./assets/payments/uzum.png','./tariflar.json','./guruhlar.json','./manifest.webmanifest',
   './assets/icon-192.png','./assets/icon-512.png'];
