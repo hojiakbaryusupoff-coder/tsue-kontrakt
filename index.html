@@ -2421,4 +2421,34 @@ bootCalculator().catch(error=>{
     if(el) el.textContent='Tariflarni yuklab bo‘lmadi. Internetga ulanib, sahifani qayta oching.';
   }
 });
-</script><script src="./ai-assistant.js"></script><script src="./nav.js"></script><script src="./i18n-global.js"></script><script src="./legal.js"></script><script src="./winter.js"></script><script src="./shaxsiy-kabinet.js"></script><script src="./kampuslar-xaritasi.js"></script><script type="module" src="./firebase-sync.js"></script></body></html>
+</script><script src="./ai-assistant.js"></script><script src="./nav.js"></script><script src="./i18n-global.js"></script><script src="./legal.js"></script><script src="./winter.js"></script><script src="./shaxsiy-kabinet.js"></script><script src="./kampuslar-xaritasi.js"></script><script type="module" src="./firebase-sync.js"></script><script>(()=>{
+  if(typeof window.gtag!=='function')return;
+  let lastSec='';
+  const sendSec=()=>{
+    const sec=(location.hash||'#kalkulyator').replace(/^#/,'')||'kalkulyator';
+    if(sec===lastSec)return;
+    lastSec=sec;
+    gtag('event','section_view',{section_name:sec});
+  };
+  window.addEventListener('hashchange',sendSec);
+  setTimeout(sendSec,400);
+
+  let lastLang=document.documentElement.lang||'uz';
+  new MutationObserver(()=>{
+    const l=document.documentElement.lang||'uz';
+    if(l!==lastLang){lastLang=l;gtag('event','language_select',{lang_code:l});}
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    if(!t||!t.closest)return;
+    if(t.closest('#floatingAiBtn')){gtag('event','ai_assistant_open');return;}
+    const pay=t.closest('.payment-app');
+    if(pay){
+      const app=pay.classList.contains('payment-app-click')?'click':pay.classList.contains('payment-app-payme')?'payme':'zoomrad';
+      gtag('event','payment_app_click',{app_name:app});return;
+    }
+    if(t.closest('a[href*="Student-Accountant.apk"]')){gtag('event','apk_download_click');return;}
+    if(t.closest('#authSignInBtn,[data-drawer-signin]')){gtag('event','auth_signin_click');}
+  });
+})();</script></body></html>
