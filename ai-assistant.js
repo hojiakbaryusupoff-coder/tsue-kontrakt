@@ -192,10 +192,10 @@
 
     if (isGreeting || isAboutBot) {
       const sel = selectedSummary(ctx, lang);
-      if (lang === 'ru') return `Здравствуйте! Я виртуальный ассистент **Student Accountant (ТГЭУ)**. Помогу рассчитать контракт и этапы оплаты, прогноз гранта (GPA + 11 критериев активности), retake, стипендии, налоговый вычет 12% и сориентироваться по кампусу.${sel}`;
-      if (lang === 'en') return `Hello! I'm the **Student Accountant (TSUE)** assistant. I can help with tuition plans, payment deadlines, grant prognosis (GPA + 11 social criteria), retake costs, stipends, 12% tax refunds, and the campus map.${sel}`;
-      if (lang === 'kaa') return `Assalawma áleykum! Men **Student Accountant (TMIU)** virtual járdemshisimen. Kontrakt bahası, 4 basqıshlı tólem, Grant boljawı (GPA + 11 mezon), Retake, stipendiya, 12% salıq jeńilligi, Jeke kabinet hám Kampuslar kartası boyınsha járdem beremen.${sel}`;
-      return `Assalomu alaykum! Men **Student Accountant (TDIU)** virtual yordamchisiman. Sizga kontrakt narxi, 4 bosqichli to‘lov, Grant prognozi (GPA + 11 mezon), Retake, stipendiya, 12% soliq qaytarimi, Shaxsiy kabinet va Kampuslar xaritasi bo‘yicha yordam beraman.${sel}`;
+      if (lang === 'ru') return `Здравствуйте! Я виртуальный ассистент **Talaba Mate (ТГЭУ)**. Помогу рассчитать контракт и этапы оплаты, прогноз гранта (GPA + 11 критериев активности), retake, стипендии, налоговый вычет 12% и сориентироваться по кампусу.${sel}`;
+      if (lang === 'en') return `Hello! I'm the **Talaba Mate (TSUE)** assistant. I can help with tuition plans, payment deadlines, grant prognosis (GPA + 11 social criteria), retake costs, stipends, 12% tax refunds, and the campus map.${sel}`;
+      if (lang === 'kaa') return `Assalawma áleykum! Men **Talaba Mate (TMIU)** virtual járdemshisimen. Kontrakt bahası, 4 basqıshlı tólem, Grant boljawı (GPA + 11 mezon), Retake, stipendiya, 12% salıq jeńilligi, Jeke kabinet hám Kampuslar kartası boyınsha járdem beremen.${sel}`;
+      return `Assalomu alaykum! Men **Talaba Mate (TDIU)** virtual yordamchisiman. Sizga kontrakt narxi, 4 bosqichli to‘lov, Grant prognozi (GPA + 11 mezon), Retake, stipendiya, 12% soliq qaytarimi, Shaxsiy kabinet va Kampuslar xaritasi bo‘yicha yordam beraman.${sel}`;
     }
 
     const sel = selectedSummary(ctx, lang);

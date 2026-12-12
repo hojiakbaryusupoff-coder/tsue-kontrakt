@@ -119,7 +119,7 @@
   const railBrandLink = document.createElement('a');
   railBrandLink.className = 'rail-brand-link';
   railBrandLink.href = '#kalkulyator';
-  railBrandLink.setAttribute('aria-label', 'Toshkent davlat iqtisodiyot universiteti — Bosh sahifa');
+  railBrandLink.setAttribute('aria-label', 'Talaba Mate — Bosh sahifa');
 
   if (headerLogoSrc) {
     const logoImg = document.createElement('img');
@@ -127,14 +127,14 @@
     logoImg.src = headerLogoSrc;
     logoImg.width = 36;
     logoImg.height = 36;
-    logoImg.alt = 'TDIU logotipi';
+    logoImg.alt = 'Talaba Mate';
     railBrandLink.append(logoImg);
   }
 
   const railBrandText = document.createElement('span');
   railBrandText.className = 'rail-brand-title';
   railBrandText.dataset.i18n = 'university';
-  railBrandText.textContent = 'Toshkent davlat iqtisodiyot universiteti';
+  railBrandText.textContent = 'Talaba Mate';
   railBrandLink.append(railBrandText);
 
   const collapseBtn = document.createElement('button');
@@ -272,10 +272,10 @@
     const link = document.createElement('a');
     link.id = 'railApkLink';
     link.className = 'section-menu-item';
-    link.href = 'https://github.com/hojiakbaryusupoff-coder/tsue-kontrakt/releases/latest/download/Student-Accountant.apk';
+    link.href = 'https://github.com/hojiakbaryusupoff-coder/tsue-kontrakt/releases/latest/download/Talaba-Mate.apk';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.setAttribute('download', 'Student-Accountant.apk');
+    link.setAttribute('download', 'Talaba-Mate.apk');
     const label = document.createElement('span');
     label.className = 'rail-label';
     link.append(makeIcon('M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18h.01 M9 9l3 3 3-3 M12 6v6'), label);
