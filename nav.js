@@ -34,6 +34,7 @@
     { id: 'jonli-grant-reytingi', label: 'Jonli Grant Reytingi', hash: '#jonli-grant-reytingi', badge: 'Tez orada' },
     { id: 'hemis-auto-sync', label: 'HEMIS Auto-Sync', hash: '#hemis-auto-sync', badge: 'Tez orada' },
     { id: 'keshbek-imtiyozlar', label: '12% Keshbek va Imtiyozlar', hash: '#keshbek-imtiyozlar', badge: 'Tez orada' },
+    { id: 'stajirovka-radar', label: 'TDIU Stajirovka & Grantlar Radari', hash: '#stajirovka-radar', badge: 'Tez orada' },
     { id: 'fanlar-va-kreditlar', label: 'Fanlar va kreditlar bazasi', hash: '#fanlar-va-kreditlar', badge: 'Tez orada' },
     { id: 'dars-jadvali', label: 'Dars jadvali', hash: '#dars-jadvali', badge: 'Tez orada' }
   ];
@@ -62,7 +63,8 @@
     'kampuslar-xaritasi': 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
     'jonli-grant-reytingi': 'M8 21h8 M12 17v4 M7 4h10v5a5 5 0 0 1-10 0V4z M4 6h3 M17 6h3',
     'hemis-auto-sync': 'M21 12a9 9 0 0 0-15.5-6.3L3 8 M3 3v5h5 M3 12a9 9 0 0 0 15.5 6.3L21 16 M21 21v-5h-5',
-    'keshbek-imtiyozlar': 'M19 5L5 19 M7.5 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M16.5 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z'
+    'keshbek-imtiyozlar': 'M19 5L5 19 M7.5 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M16.5 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+    'stajirovka-radar': 'M12 2a10 10 0 1 0 10 10 M12 6a6 6 0 1 0 6 6 M12 12l7-7 M12 12h.01'
   };
 
   function makeIcon(dPath, className = 'rail-icon') {
@@ -1010,6 +1012,7 @@
       'jonli-grant-reytingi': 'Janlı Grant Reytingi',
       'hemis-auto-sync': 'HEMIS Auto-Sync',
       'keshbek-imtiyozlar': '12% Keshbek hám Jeńillikler',
+      'stajirovka-radar': 'TMIU Stajirovka & Grantlar Radarı',
       '#kalkulyator': 'Tez esap',
       '#bosqichma-bosqich': 'Basqıshpa-basqısh',
       '#tolov-kuzatuvchisi': 'Tólem baqlawshısı',
@@ -1042,6 +1045,7 @@
       'jonli-grant-reytingi': 'Живой рейтинг грантов',
       'hemis-auto-sync': 'HEMIS Auto-Sync',
       'keshbek-imtiyozlar': 'Кешбэк 12% и льготы',
+      'stajirovka-radar': 'Стажировки и Гранты ТГЭУ',
       '#kalkulyator': 'Быстрый расчёт',
       '#bosqichma-bosqich': 'Пошаговый выбор',
       '#tolov-kuzatuvchisi': 'Трекер оплаты',
@@ -1074,6 +1078,7 @@
       'jonli-grant-reytingi': 'Live Grant Ranking',
       'hemis-auto-sync': 'HEMIS Auto-Sync',
       'keshbek-imtiyozlar': '12% Cashback & Perks',
+      'stajirovka-radar': 'TSUE Internships & Grants',
       '#kalkulyator': 'Quick calc',
       '#bosqichma-bosqich': 'Step-by-step',
       '#tolov-kuzatuvchisi': 'Payment tracker',
