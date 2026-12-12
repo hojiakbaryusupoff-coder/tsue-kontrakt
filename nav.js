@@ -557,7 +557,7 @@
     if (!chatHistory.length) {
       const welcome = document.createElement('div');
       welcome.className = 'floating-ai-msg is-model is-welcome';
-      welcome.textContent = 'Assalomu alaykum! Men Student Accountant (TDIU) virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!';
+      welcome.textContent = 'Assalomu alaykum! Men Talaba Mate virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!';
       messagesBox.append(welcome);
     } else {
       for (const item of chatHistory) {
@@ -1206,10 +1206,10 @@
     });
 
     const aiTitles = {
-      uz: { title: 'AI Yordamchi', sub: 'TDIU virtual maslahatchi', ph: 'Savolingizni yozing...', clear: 'Tozalash', welcome: 'Assalomu alaykum! Men Student Accountant (TDIU) virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!' },
-      ru: { title: 'AI Помощник', sub: 'Виртуальный консультант ТГЭУ', ph: 'Напишите ваш вопрос...', clear: 'Очистить', welcome: 'Здравствуйте! Я виртуальный помощник Student Accountant (ТГЭУ). Спросите о контракте, прогнозе гранта, GPA/retake, стипендии, налоге 12% или карте кампуса!' },
-      kaa: { title: 'AI Járdemshi', sub: 'TMIU virtual másláhátshi', ph: 'Sorawıńızdı jazıń...', clear: 'Tazalaw', welcome: 'Assalawma áleykum! Men Student Accountant (TMIU) virtual másláhátshisimen. Kontrakt, grant boljawı, GPA/retake, stipendiya yamasa kampus kartası boyınsha sorawıńızdı jazıń!' },
-      en: { title: 'AI Assistant', sub: 'TSUE virtual advisor', ph: 'Ask your question...', clear: 'Clear', welcome: "Hello! I'm the Student Accountant (TSUE) virtual advisor. Ask me about tuition, grant prognosis, GPA/retake, stipends, 12% tax refund, or the campus map!" }
+      uz: { title: 'AI Yordamchi', sub: 'TDIU virtual maslahatchi', ph: 'Savolingizni yozing...', clear: 'Tozalash', welcome: 'Assalomu alaykum! Men Talaba Mate virtual maslahatchisiman. Kontrakt, grant prognozi, GPA/retake, stipendiya, soliq imtiyozi yoki ilova haqida istalgan savolingizni yozing!' },
+      ru: { title: 'AI Помощник', sub: 'Виртуальный консультант ТГЭУ', ph: 'Напишите ваш вопрос...', clear: 'Очистить', welcome: 'Здравствуйте! Я виртуальный помощник Talaba Mate. Спросите о контракте, прогнозе гранта, GPA/retake, стипендии, налоге 12% или карте кампуса!' },
+      kaa: { title: 'AI Járdemshi', sub: 'TMIU virtual másláhátshi', ph: 'Sorawıńızdı jazıń...', clear: 'Tazalaw', welcome: 'Assalawma áleykum! Men Talaba Mate virtual másláhátshisimen. Kontrakt, grant boljawı, GPA/retake, stipendiya yamasa kampus kartası boyınsha sorawıńızdı jazıń!' },
+      en: { title: 'AI Assistant', sub: 'TSUE virtual advisor', ph: 'Ask your question...', clear: 'Clear', welcome: "Hello! I'm the Talaba Mate virtual advisor. Ask me about tuition, grant prognosis, GPA/retake, stipends, 12% tax refund, or the campus map!" }
     }[lang] || {};
 
     const hTitle = document.querySelector('.floating-ai-head-titles strong');

@@ -10,7 +10,7 @@
       close: 'Yopish',
       disclaimerTitle: 'Rasmiy emaslik ogohlantirishi',
       disclaimerBody: [
-        '«Student Accountant — TDIU» talabalar uchun yaratilgan mustaqil axborot-kalkulyator loyihasi bo‘lib, Toshkent davlat iqtisodiyot universiteti (TDIU)ning rasmiy sayti yoki buxgalteriya bo‘limi emas.',
+        '«Talaba Mate» talabalar uchun yaratilgan mustaqil axborot-kalkulyator loyihasi bo‘lib, Toshkent davlat iqtisodiyot universiteti (TDIU)ning rasmiy sayti yoki buxgalteriya bo‘limi emas.',
         'Kontrakt summalari, grant prognozlari, GPA/retake va soliq imtiyozi hisob-kitoblari faqat taxminiy-ma’lumot beruvchi xarakterga ega. Yakuniy qaror va to‘lovlarda talabaning rasmiy shartnomasi hamda universitet buxgalteriyasi ma’lumotlari ustuvor hisoblanadi.'
       ],
       privacyTitle: 'Maxfiylik siyosati',
@@ -32,7 +32,7 @@
       close: 'Закрыть',
       disclaimerTitle: 'Отказ от ответственности',
       disclaimerBody: [
-        '«Student Accountant — TDIU» — независимый студенческий информационный калькулятор. Он не является официальным сайтом или бухгалтерией Ташкентского государственного экономического университета (ТГЭУ).',
+        '«Talaba Mate» — независимый студенческий информационный калькулятор. Он не является официальным сайтом или бухгалтерией Ташкентского государственного экономического университета (ТГЭУ).',
         'Все расчёты контракта, прогноза гранта, GPA/retake и налоговых льгот носят справочный характер. Приоритет имеют ваш официальный договор и данные бухгалтерии университета.'
       ],
       privacyTitle: 'Политика конфиденциальности',
@@ -54,7 +54,7 @@
       close: 'Close',
       disclaimerTitle: 'Non-Official Disclaimer',
       disclaimerBody: [
-        '“Student Accountant — TDIU” is an independent student-built informational tool and is not an official website or accounting office of Tashkent State University of Economics (TSUE).',
+        '“Talaba Mate” is an independent student-built informational tool and is not an official website or accounting office of Tashkent State University of Economics (TSUE).',
         'All tuition, grant prognosis, GPA/retake, and tax refund estimates are for reference only. Your official tuition contract and university accounting records always take priority.'
       ],
       privacyTitle: 'Privacy Policy',
@@ -76,7 +76,7 @@
       close: 'Jabıw',
       disclaimerTitle: 'Rásmiy emeslik eskertiw',
       disclaimerBody: [
-        '«Student Accountant — TDIU» studentler ushın jaratılǵan ǵárezsiz málimleme-kalkulyator joybarı bolıp, Tashkent mámleketlik ekonomika universitetiniń rásmiy saytı emes.',
+        '«Talaba Mate» studentler ushın jaratılǵan ǵárezsiz málimleme-kalkulyator joybarı bolıp, Tashkent mámleketlik ekonomika universitetiniń rásmiy saytı emes.',
         'Barlıq kontrakt, grant boljawı, GPA/retake esap-kitapları tek maǵlıwmat ushın berilgen; tiykarǵı kúshke studenttiń rásmiy shártnaması iye.'
       ],
       privacyTitle: 'Qupıyalıq siyasatı',
@@ -107,9 +107,11 @@
     bar.innerHTML = `
       <span class="legal-footer-note" data-legal-note></span>
       <nav class="legal-footer-links" aria-label="Legal">
-        <button type="button" class="legal-link-btn" data-legal-open="disclaimer"></button>
-        <a class="legal-link-btn" href="./privacy.html" data-legal-privacy></a>
-        <button type="button" class="legal-link-btn" data-legal-open="terms"></button>
+        <a href="#disclaimer" class="legal-link-btn" data-legal-open="disclaimer"></a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="./privacy.html" class="legal-link-btn" data-legal-privacy></a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="#terms" class="legal-link-btn" data-legal-open="terms"></a>
       </nav>
     `;
     main.append(bar);
@@ -162,7 +164,8 @@
     }
 
     bar.querySelectorAll('[data-legal-open]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
         renderDialog(btn.getAttribute('data-legal-open'));
         dialog.showModal();
       });
