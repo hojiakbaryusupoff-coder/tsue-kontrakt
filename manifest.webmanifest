@@ -8,5 +8,13 @@
   "display": "standalone",
   "background_color": "#EEF3FA",
   "theme_color": "#1D4ED8",
-  "lang": "uz"
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "./assets/talaba-mate-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
